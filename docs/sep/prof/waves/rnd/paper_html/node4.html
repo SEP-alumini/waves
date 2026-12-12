@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Measuring the time-bandwidth product</TITLE>
+<META NAME="description" CONTENT="Measuring the time-bandwidth product">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node5.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node5.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html84"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node5.html">The uncertainty principle in</A>
+<B> Up:</B> <A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">TIME-FREQUENCY RESOLUTION</A>
+<B> Previous:</B> <A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node3.html">A misinterpretation of the</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00112000000000000000">
+Measuring the time-bandwidth product</A>
+</H2>
+<P><P>
+Now examine Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node4.html#fig:uncertain">2</A>, which contains
+sampled <B>Gaussian</B> functions and their Fourier transforms.
+The Fourier transform of a Gaussian
+is well known to be another Gaussian function, as the plot confirms.
+I adjusted the width of each Gaussian so that the widths
+would be about equal in both domains.
+The Gaussians were sampled at various values of <I>n</I>,
+increasing in steps by a factor of 4.
+You can measure the width dropping by a factor of 2 at each step.
+For those of you who have already learned about the
+uncertainty principle,
+it may seem paradoxical that the function's width is dropping
+in both time and frequency domains.
+<P><P><CENTER>
+<A NAME="fig:uncertain">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/uncertain.gif">uncertain</A>
+<BR>
+Figure 2</STRONG> 
+	Sampled Gaussian functions and their Fourier transforms
+	for vectors of length <I>n</I> = 16, 64, and 256.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/uncertain.gif" width=225 ALT = "uncertain"></TD>
+</TABLE>
+ <A HREF="../Gif/uncertain_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+The resolution of the paradox is that the
+physical length of the time axis or the frequency axis
+is varying as we change <I>n</I>
+(even though the plot length is scaled to a constant on the page).
+We need to associate a physical mesh with the computational mesh.
+In real physical space as well as in Fourier transform space,
+the object remains a constant size as the mesh is refined.
+<P><P>
+Let us read from Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node4.html#fig:uncertain">2</A> values for
+the widths <IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img10.gif"
+ ALT="$\Lambda F$"> and <IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$">.On the top row, where <I>N</I>=16, I pick a width of about 4 points,
+and this seems to include about 90%
+of the area under the function.
+For this signal (with the widths roughly equal in both domains)
+it seems that
+<IMG WIDTH="83" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img15.gif"
+ ALT="$\Lambda T = \sqrt{N} dt$"> and <IMG WIDTH="87" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img16.gif"
+ ALT="$\Lambda F = \sqrt{N}df$">.Using the relation between <I>dt</I> and <I>df</I> found
+in equation (<A HREF="#cs_eqn:dtdf"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>),
+which says that <IMG WIDTH="81" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img17.gif"
+ ALT="$dt\,df= 1/N$">,the product becomes
+<IMG WIDTH="46" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img18.gif"
+ ALT="$\Lambda T \Lambda F$"> = 1.
+<P><P>
+We could also confirm the inequality (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html#eqn:4-1-1">1</A>) by
+considering simple functions
+for which we know the analytic transforms--for example,
+an impulse function in time.
+Then <IMG WIDTH="56" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img19.gif"
+ ALT="$\Lambda T = dt$">, and the Fourier transform occupies
+the entire frequency band
+from minus to plus the Nyquist frequency <IMG WIDTH="44" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img20.gif"
+ ALT="$\pm.5/dt$"> Hz,
+i.e.,&nbsp;<IMG WIDTH="72" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img21.gif"
+ ALT="$\Lambda F = 1/dt$">.Thus again, the product is <IMG WIDTH="46" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img18.gif"
+ ALT="$\Lambda T \Lambda F$"> =  1.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html84"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node5.html">The uncertainty principle in</A>
+<B> Up:</B> <A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">TIME-FREQUENCY RESOLUTION</A>
+<B> Previous:</B> <A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node3.html">A misinterpretation of the</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

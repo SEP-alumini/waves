@@ -1,0 +1,278 @@
+%\def\SEPCLASSLIB{../../../../sepclasslib}
+\def\CAKEDIR{.}
+
+\chapter{Kirchhoff migration}
+\label{paper:krch}
+
+\sx{Kirchhoff migration}
+\sx{migration!Kirchhoff}
+
+Migration is the basic image making process in reflection seismology.
+A simplified conceptual basis is (1) the superposition principle,
+(2) Pythagoras theorem,
+and (3) a subtle and amazing analogy
+called the
+\bx{exploding reflector concept}.
+After we see this analogy we'll look
+at the most basic \bx{migration} method, the Kirchhoff method.
+
+\section{THE EXPLODING REFLECTOR CONCEPT}
+\par
+Figure~\ref{fig:expref} shows two wave-propagation situations. %
+The first is realistic field sounding.
+A shot $s$ and a receiving geophone $g$ attached together
+go to all places on the earth surface
+and record for us the echo function of $t$.
+The second is a thought experiment in which
+the reflectors in the earth suddenly explode.
+Waves from the hypothetical explosion propagate
+up to the earth's surface where they are
+observed by a hypothetical string of geophones.
+\activeplot{expref}{width=5.0in}{NR}{
+        Echoes collected with a source-receiver pair
+        moved to all points on the earth's surface (left)
+        and the ``exploding-reflectors'' conceptual model (right).
+        }%
+\par
+Notice in the figure that the ray paths in the
+field-recording case seem to be the
+same as those in the \bxbx{exploding-reflector}{exploding reflector} case.
+It is a great conceptual advantage to imagine that the two wavefields,
+the observed and the hypothetical, are indeed the same.
+If they are the same,
+the many thousands of experiments
+that have really been done can be ignored,
+and attention can be focused on the one hypothetical experiment.
+One obvious difference between the two cases is that in the
+field geometry waves must first go down
+and then return upward along the same path,
+whereas in the hypothetical experiment they just go up.
+Travel time in field experiments could be divided by two.
+In practice, the data of the field experiments (two-way time)
+is analyzed assuming the sound velocity to be half its true value.
+
+
+\section{THE KIRCHHOFF IMAGING METHOD}
+
+There are two basic tasks to be done:
+(1) make data from a model, and (2) make models from data.
+The latter is often called \bx{imaging}.
+
+
+\par
+Imagine the earth had just one point reflector at $(x_0,z_0)$.
+This reflector explodes at $t=0$.
+The data at $z=0$ is a function of location $x$ and travel time $t$
+would be an impulsive signal along 
+the hyperbolic trajectory $t^2 = ((x-x_0)^2+z_0^2)/v^2$.
+Imagine the earth had more point reflectors in it.
+The data would then be a superposition of more hyperbolic arrivals.
+A dipping bed could be represented as points along a line in $(x,z)$.
+The data from that dipping bed must be
+a superposition of many hyperbolic arrivals.
+
+\par
+Now let us take the opposite point of view:
+we have data and we want to compute a model.
+This is called ``\bx{migration}''.
+Conceptually, 
+the simplest approach to migration is also based on the idea of
+an impulse response.
+Suppose we recorded data that was zero everywhere
+except at one point $(x_0,t_0)$.
+Then the earth model should be a spherical mirror
+centered at $(x_0,z_0)$ because this model produces the required data,
+namely, no received signal except when the sender-receiver pair
+are in the center of the semicircle.
+
+\par
+This observation plus the superposition principle
+suggests an algorithm for making earth images:
+For each location $(x,t)$ on the data mesh $d(x,t)$ add in
+a semicircular mirror of strength $d$ into the model $m(x,z)$.
+You need to add in a semicircle for every value of $(t,x)$.
+Notice again we use the same equation $t^2 = (x^2+z^2)/v^2$.
+This equation is the ``conic section''.
+A slice at constant $t$ is a circle in $(x,z)$.
+A slice at constant $z$ is a hyperbola in $(x,t)$.
+%This is the ``semicircle superposition'' method.
+
+
+\par
+Examples are shown in Figure~\ref{fig:dip}.
+Points making up a line reflector diffract to a line reflection, and
+how points making up a line reflection migrate to a line reflector.
+\activeplot{dip}{width=6in}{ER}{
+        Left is a superposition of many hyperbolas.
+        The top of each hyperbola lies along a straight line.
+        That line is like a reflector, but instead of using a continuous line,
+        it is a sequence of points.
+        Constructive interference gives an apparent reflection off to the side.
+        Right shows a superposition of semicircles.
+        The bottom of each semicircle lies along a line that
+        could be the line of an observed plane wave.
+        Instead the plane wave is broken into point arrivals,
+        each being interpreted as coming from a semicircular mirror.
+        Adding the mirrors yields a more steeply dipping reflector.
+        }
+
+\par
+Besides the semicircle superposition migration method,
+there is another migration method
+that produces a similar result conceptually,
+but it has more desirable results numerically.
+This is the ``\bx{adjoint modeling}'' idea.
+In it, we sum the data over a hyperbolic
+trajectory to find a value in model space that is located
+at the apex of the hyperbola.
+This is also called the ``\bx{pull}'' method of migration.
+
+\subsection{Tutorial Kirchhoff code}
+\par
+Subroutine {\tt kirchslow()} below is the best tutorial
+\bx{Kirchhoff migration}-modeling program I could devise.
+Think of data as a function of traveltime $t$ and the horizontal axis $x$.
+Think of model (or image) as a function of traveltime $t$
+and the horizontal axis $x$.
+The program copies information from data space {\tt data(it,iy)}
+to model space {\tt modl(iz,ix)} or vice versa.
+%The choice between modeling and imaging is made with
+%the input switch {\tt adj}.
+%(You don't need to know that {\tt adj} has the meaning
+%of ``adjoint'' or matrix transpose.)
+
+\par
+Data space and model space each have two axes.
+Of the four axes, three are independent (stated by loops)
+and the fourth is derived by the circle-hyperbola
+relation $t^2=\tau^2+x^2/v^2$.
+Subroutine {\tt kirchslow()}
+for {\tt adj=0} copies
+information from model space to data space,
+i.e.~from the hyperbola top to its flanks.
+For {\tt adj=1}, data summed over the hyperbola flanks
+is put at the hyperbola top.
+
+\progdex{kirchslow}{hyperbola sum}
+
+%\par
+%The three loops in subroutine {\tt kirchslow()}
+%may be interchanged at will without changing the result.
+%To emphasize this flexibility, the loops are set at the same
+%indentation level.
+%We tend to think of fixed values of the outer two loops
+%and then describe what happens on the inner loop.
+%For example, if the outer two loops are those of the model space
+%{\tt modl(iz,ix)}, then
+%for {\tt adj=1} the program sums data along the hyperbola into
+%the ``fixed'' point of model space.
+%When loops are reordered,
+%we think differently
+%and opportunities arise for speed improvements.
+\par
+Figure~\ref{fig:kfgood} shows an example.
+The model includes dipping beds, syncline, anticline, fault,
+unconformity, and buried focus.
+The result is as expected with a ``\bx{bow tie}'' at the buried focus.
+On a video screen, I can see hyperbolic events originating
+from the unconformity and the fault.
+At the right edge are a few faint \bx{edge artifacts}.
+We could have reduced or eliminated these edge \bx{artifacts}
+if we had extended the model to the sides with some empty space.
+\activeplot{kfgood}{width=6.00in,height=2.25in}{ER}{
+	Left is the model.
+	Right is diffraction to synthetic data.
+	We notice the ``syncline'' (depression) turns into
+	a ``bow tie'' whereas the anticline (bulge up) broadens.
+	}
+
+\subsection{Kirchhoff artifacts}
+\sx{artifacts}
+
+Given one of our pair of Kirchoff operations,
+we can manufacture data from models.
+With the other, we try to reconstruct the original model.
+This is called imaging.
+It does not work perfectly.
+Observed departures from perfection are called ``artifacts''.
+
+\par
+Reconstructing the earth model with the adjoint option
+%in \texttt{kirchfast()} \vpageref{/prog:kirchfast}
+yields the result in Figure~\ref{fig:skmig}. %
+\activeplot{skmig}{width=6.00in,height=2.25in}{ER}{
+        Left is the original model.
+        Right is the reconstruction.
+        }%
+The reconstruction generally succeeds
+but is imperfect in a number of interesting ways.
+Near the bottom and right side, the reconstruction fades away,
+especially where the dips are steeper.
+Bottom fading results because in modeling the data
+we abandoned arrivals after a certain maximum time.
+Thus energy needed to reconstruct dipping beds near the bottom
+was abandoned.
+Likewise along the side we abandoned rays shooting off the frame.
+
+\par
+Unlike the example shown here,
+real data is notorious for producing \bx{semicircular artifacts}.
+The simplest explanation is that real data has impulsive noises
+that are unrelated to primary reflections.
+Here we have controlled everything fairly well so no such semicircles
+are obvious, but on a video screen I can see some semicircles.
+
+\section{SAMPLING AND ALIASING}
+
+\sx{spatial aliasing}
+Spatial aliasing is a vexing issue of numerical analysis.
+The Kirchhoff codes shown here do not work as expected
+unless the space mesh size is suitably more refined than the time mesh.
+
+%Figure~\ref{fig:skmod} shows an example of forward modeling
+%with an $x$ mesh of 50 and 100 points. %
+%\activeplot{skmod}{width=6.00in}{ER}{
+%        Left is model.
+%        Right is synthetic data from the model.
+%        Top has 50 points on the $x$-axis,
+%        bottom has 100.
+%        } %
+%(Previous figures used 200 points on space.
+%All use 200 mesh points on the time.)
+%%Subroutine \texttt{kirchfast()} \vpageref{/prog:kirchfast}
+%These Kirchhoff modeling and migration programs do
+%interpolation by moving values
+%to the nearest neighbor of the theoretical location.
+%Had we taken the trouble to interpolate the two nearest points,
+%our results would have been a little better,
+%but the basic problem, called ``operator aliasing''
+%requires more careful numerical work explained in my BEI book
+%(free on the web).
+
+\par
+{\em 
+Spatial \bx{alias}ing
+}
+means insufficient sampling of the data along the space axis.
+This difficulty is so universal,
+that all migration methods must consider it.
+\par
+Data should be sampled at more than two points per wavelength.
+Otherwise the wave arrival direction becomes ambiguous.
+Figure~\ref{fig:alias} shows synthetic data that is
+sampled with insufficient density along the $x$-axis.
+\activesideplot{alias}{width=3.0in}{ER}{
+        Insufficient spatial sampling of synthetic data.
+        To better perceive the ambiguity of arrival angle,
+        view the figures at a grazing angle from the side.
+        }
+You can see that the problem becomes more acute at high frequencies 
+and steep dips.
+\par
+There is no generally-accepted, automatic method for migrating
+spatially aliased data.
+In such cases, human beings may do better than machines,
+because of their skill in recognizing true slopes.
+When the data is adequately sampled however, computer migrations
+give better results than manual methods.
+

@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Two ways to compute a spectrum</TITLE>
+<META NAME="description" CONTENT="Two ways to compute a spectrum">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node24.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node22.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node24.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html292"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html290"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html284"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html293"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node24.html">The comb function</A>
+<B> Up:</B> <A NAME="tex2html291"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">CORRELATION AND SPECTRA</A>
+<B> Previous:</B> <A NAME="tex2html285"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node22.html">Spectra in terms of</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00162000000000000000">
+Two ways to compute a spectrum</A>
+</H2>
+There are two computationally distinct methods 
+by which we can
+compute a spectrum: (1) compute all the <I>s</I><SUB><I>k</I></SUB> coefficients
+from (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node22.html#eqn:1-5-9">43</A>) and
+then form the cosine sum (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node22.html#eqn:1-5-13">47</A>) for each <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img24.gif"
+ ALT="$\omega$">; and
+alternately, (2) evaluate <I>B</I>(<I>Z</I>) for some value of Z on the unit circle,
+and multiply the resulting number by its complex conjugate.
+Repeat for many values of <I>Z</I> on the unit circle.
+When there are more than about twenty lags,
+method (2) is cheaper, because
+the fast Fourier transform discussed in chapter <A HREF="#dft_paper:dft"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> can be used.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html292"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html290"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html284"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html293"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node24.html">The comb function</A>
+<B> Up:</B> <A NAME="tex2html291"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">CORRELATION AND SPECTRA</A>
+<B> Previous:</B> <A NAME="tex2html285"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node22.html">Spectra in terms of</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,154 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>WHY GEOPHYSICS USES FOURIER ANALYSIS</TITLE>
+<META NAME="description" CONTENT="WHY GEOPHYSICS USES FOURIER ANALYSIS">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node4.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html31"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node4.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node1.html">Introduction</A>
+<B> Previous:</B> <A NAME="tex2html28"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node2.html">THEMES</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+WHY GEOPHYSICS USES FOURIER ANALYSIS</A>
+</H1>
+When earth material properties are constant in any of the cartesian variables
+(<I>t</I>,<I>x</I>,<I>y</I>,<I>z</I>)
+then it is useful to Fourier transform (FT) that variable.
+<P><P>
+In seismology, the earth does not change with time (the ocean does!)
+so for the earth, we can generally gain by Fourier transforming the time axis
+thereby converting time-dependent differential equations (hard)
+to algebraic equations (easier) in frequency (temporal frequency).
+<P><P>
+In seismology, the earth generally changes rather strongly with depth,
+so we cannot usefully Fourier transform the depth <I>z</I> axis
+and we are stuck with differential equations in <I>z</I>.
+On the other hand, we can model a layered earth
+where each layer has material properties that are constant in <I>z</I>.
+Then we get analytic solutions in layers
+and we need to patch them together.
+<P><P>
+Thirty years ago, computers were so weak that we always
+Fourier transformed the <I>x</I> and <I>y</I> coordinates.
+That meant that their analyses were limited to earth models
+in which velocity was horizontally layered.
+Today we still often Fourier transform <I>t</I>,<I>x</I>,<I>y</I> but not <I>z</I>,
+so we reduce the partial differential equations
+of physics to ordinary differential equations (ODEs).
+A big advantage of knowing FT theory is that it enables us to visualize
+physical behavior without us needing to use a computer.
+<P><P>
+The Fourier transform variables are called frequencies.
+For each axis (<I>t</I>,<I>x</I>,<I>y</I>,<I>z</I>) we have a corresponding frequency
+<IMG WIDTH="73" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/img1.gif"
+ ALT="$(\omega,k_x,k_y,k_z)$">.The <I>k</I>'s are spatial frequencies,
+<IMG WIDTH="9" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/img2.gif"
+ ALT="$\omega$"> is the temporal frequency.
+<P><P>
+The frequency is inverse to the wavelength.
+Question:  A seismic wave from the fast earth goes into the slow ocean.
+The temporal frequency stays the same.
+What happens to the spatial frequency (inverse spatial wavelength)?
+<P><P>
+In a layered earth, the horizonal spatial frequency is
+a constant function of depth.
+We will find this to be Snell's law.
+<P><P>
+In a spherical coordinate system or a cylindrical coordinate system,
+Fourier transforms are useless but they are closely related
+to ``spherical harmonic functions'' and Bessel transformations
+which play a role similar to FT.
+<P><P>
+After we develop some techniques for 2-D Fourier transform
+of surface seismic data, we'll see how to use wave theory to take
+these observations made on the
+earth's surface and ``downward continue'' them,
+to extrapolate them into the earth.
+This is a central tool in earth imaging.
+<P><P>
+Then we introduce the concepts of reflection coefficient
+and layered media.
+The main difference between wave theory found in physics
+books and geophysics books is due
+to the near omnipresent gravitational stratification of earth materials.
+<P><P>
+A succeeding chapter considers two-dimensional spectra
+of any function, how such functions can be modeled,
+what it means to deconvolve 2-D functions,
+and an all-purpose method of filling in missing
+data in a 2-D function based on its spectrum.
+<P><P>
+The final chapter returns us to one dimension
+for the ``uncertainty principle,''
+for the basic concepts of resolution and statistical fluctuation.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html31"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node4.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node1.html">Introduction</A>
+<B> Previous:</B> <A NAME="tex2html28"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/intro_html/node2.html">THEMES</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

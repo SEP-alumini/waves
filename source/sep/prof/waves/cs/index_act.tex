@@ -1,0 +1,1707 @@
+\inputdir{/homes/sep/prof/waves/Adm}
+\batchmode
+\def\figdir{zplane/./../Fig}
+\def\Re{{\rm Re\;}}
+\def\Im{{\rm Im\;}}
+\chapter{Convolution and Spectra}
+
+\pagenumbering{arabic}  %this causes page 1 to be on Chapter 1 page.
+
+%\section{Impulse response and ODEs}
+
+When Fourier transforms are applicable,
+it means the ``earth response'' now is
+the same as the earth response later.
+Switching our point of view from time to space,
+the applicability of Fourier transformation means that
+the ``\bx{impulse response}'' here is
+the same as the impulse response there.
+An {\it impulse} is a column vector full of zeros
+with somewhere a one, say $(0,0,1,0,0,\cdots)'$
+(where the prime $()'$ means transpose the row into a column.)
+An {\it impulse response} is a column from the matrix
+
+\begin{equation}
+\bold q \eq
+\left[ 
+\begin{array}{c}
+  q_0 \\ 
+  q_1 \\ 
+  q_2 \\ 
+  q_3 \\ 
+  q_4 \\ 
+  q_5 \\ 
+  q_6 \\ 
+  q_7
+  \end{array} \right] 
+\eq
+\left[ 
+\begin{array}{cccccc}
+  b_0 & 0   & 0    & 0   & 0   & 0   \\
+  b_1 & b_0 & 0    & 0   & 0   & 0   \\
+  b_2 & b_1 & b_0  & 0   & 0   & 0   \\
+  0   & b_2 & b_1  & b_0 & 0   & 0   \\
+  0   & 0   & b_2  & b_1 & b_0 & 0   \\
+  0   & 0   & 0    & b_2 & b_1 & b_0 \\
+  0   & 0   & 0    & 0   & b_2 & b_1 \\
+  0   & 0   & 0    & 0   & 0   & b_2 
+  \end{array} \right] 
+\; \left[ 
+\begin{array}{c}
+  p_0 \\ 
+  p_1 \\ 
+  p_2 \\ 
+  p_3 \\ 
+  p_4 \\ 
+  p_5
+  \end{array} \right]
+\eq \bold B \bold p
+\label{eqn:contran1}
+\end{equation}
+The impulse response is
+the $\bold q$ that
+comes out when the input $\bold p$
+is an impulse.
+In a typical application, the matrix would be about $1000\times 1000$
+and not the simple $8\times 6$ example that I show you above.
+Notice that each column in the matrix contains the same waveform
+$(b_0,b_1,b_2)$.
+This waveform is called the ``impulse response''.
+The collection of impulse responses in
+equation (\ref{eqn:contran1})
+defines the the {\it convolution} operation.
+
+\par
+Not only do the columns of the matrix contain the same impulse response,
+but each row likewise contains the same thing,
+and that thing is the backwards impulse response
+$(b_2,b_1,b_0)$.
+Suppose
+$(b_2,b_1,b_0)$
+were numerically equal to
+$(1,-2,1)/\Delta t^2$.
+Then equation (\ref{eqn:contran1}) would be like the differential equation
+${d^2\over dt^2}p=q$.
+Equation (\ref{eqn:contran1}) would be a finite-difference representation
+of a differential equation.
+Two important ideas are equivalent;
+either they are both true or they are both false:
+\begin{enumerate}
+\item The columns of the matrix all hold the same impulse response.
+\item The differential equation has constant coefficients.
+\end{enumerate}
+
+\par
+Let us take a quick peek ahead.
+The relationship of equation (\ref{eqn:contran1}) with Fourier transforms
+is that the $k$-th row in (\ref{eqn:contran1}) is the $k$-th power
+of $Z$ in a polynomial multiplication $Q(Z)=B(Z)P(Z)$.
+The relationship of any polynomial such as $Q(Z)$ to Fourier Transforms
+results from the relation $Z=e^{i\omega\Delta t}$, as we will see.
+
+%The story gets more complicated when we look at the boundaries,
+%the top and bottom few equations.  We'll postpone that.
+
+%\subsection{Z transforms (omit)}
+%There is another way to think about equation (\ref{eqn:contran1})
+%which is even more basic.
+%It does not involve physics, differential equations, or impulse responses;
+%it merely involves polynomials.
+%(That takes me back to middle school.)\ \ 
+%Let us define three polynomials.
+%\begin{eqnarray}
+%P(Z) &=& p_0 + p_1 Z + p_2 Z^2 + p_3 Z^3 + p_4 Z^4 + p_5 Z^5 + p_6 Z^6 
+%\\
+%B(Z) &=& b_0 + b_1 Z + b_2 Z^2
+%\\
+%Q(Z) &=& q_0 + p_1 Z + q_2 Z^2 + q_3 Z^3 + q_4 Z^4 + q_5 Z^5 + q_6 Z^6 + q_7 Z^7 + q_8 Z^8
+%\end{eqnarray}
+%\par
+%Are you able to multiply $P(Z)B(Z)$?
+%If you are, then you can examine the coefficient of $Z^5$.
+%You will discover that it is exactly the fifth row of
+%equation (\ref{eqn:contran1})!
+%Actually it is the sixth row because we started from zero.
+%For each power of $Z$ in $Q(Z)=P(Z)B(Z)$
+%we get one of the rows in equation (\ref{eqn:contran1}).
+%Convolution is defined to be
+%the operation on polynomial coefficients
+%when we multiply polynomials.
+%
+%\subsection{Frequency (omit)}
+%The numerical value of $Z$ doesn't matter.
+%It could have any numerical value.
+%We haven't needed $Z$ to have any particular value.
+%It happens that real values of $Z$ lead to what are called
+%Laplace transforms and complex values of $Z$ lead to Fourier transforms.
+%\par
+%Let us test some numerical values of $Z$.
+%Taking $Z=1/10$ we notice the {\it earliest} coefficient
+%in each of the polynomials
+%is strongly emphasized in creating the numerical value of the polynomial,
+%i.e., $P(1/10)= p_0 +p_1/10 +p_2/100+\cdots$.
+%Likewise taking $Z=10$, the {\it latest} value is strongly emphasized.
+%This undesirable weighting of early or late is avoided
+%if we use the Fourier approach
+%and use numerical values of $Z$ that fulfill
+%the condition $|Z|=1$.
+%Other than $Z=\pm 1$ that forces us to use complex values of $Z$,
+%but there are plenty of those.
+%
+%\par
+%Recall the complex plane where the real axis is horizontal
+%and the imaginary axis is vertical.
+%For Fourier transforms, we are interested in
+%complex numerical values of $Z$ which have unit magnitude,
+%namely,  $|Z|=1$.
+%Examples are
+%$Z=\pm 1$,
+%$Z=\pm i$ or
+%$Z=(1\pm i)/\sqrt{2}$.
+%
+%\par
+%The numerical value $Z=1$ gives what is called the zero frequency.
+%Evaluating
+%$P(Z=1)=p_0+ p_1+ p_2+ p_3+ p_4+ p_5+ p_6$,
+%finds the zero-frequency component of $p_t$.
+%The value $Z=-1$ gives what is called the ``Nyquist frequency''.
+%$P(Z=-1)=p_0- p_1+ p_2- p_3+ p_4- p_5+ p_6$.
+%The Nyquist frequency is the highest frequency that we can represent
+%with sampled time functions.
+%If our signal $p_t$ were
+%$p_t=(1,-1,+1,-1,+1,-1,+1)$ then all the terms in
+%$P(Z=-1)$ would add together with the same polarity
+%so that signal has a strong frequency component at the Nyquist frequency.
+%
+%\par
+%How about frequencies inbetween zero and Nyquist?
+%These require us to use complex numbers.
+%Consider $Z=i$, where $i=\sqrt{-1}$.
+%The signal
+%$(1,i,i^2,i^3,i^4,i^5,\cdots)$ could be segregated into its real
+%and imaginary parts.
+%The real part is $(1,0,-1,0,1,0,\cdots)$.
+%Its wavelength is twice as long as that of the Nyquist frequency
+%so its frequency is exactly half.
+%The values for $Z$ used by Fourier transform are
+%$Z=\cos\omega+i\sin\omega$.
+
+\section{SAMPLED DATA AND Z-TRANSFORMS}
+
+\par
+Time and space are ordinarily thought of as continuous,
+but for the purposes of computer analysis we must discretize these axes.
+This is also called
+``\bx{sampling}'' or ``\bx{digitizing}.''
+You might worry that discretization is a practical evil
+that muddies all later theoretical analysis.
+Actually, physical concepts have representations
+that are exact in the world of discrete mathematics.
+
+\par
+Consider the idealized and simplified signal in Figure~\ref{fig:triv1}.%
+\activesideplot{triv1}{width=2in,height=1in}{ER}{
+	A continuous signal sampled at uniform time intervals.
+	}
+To analyze such an observed signal in a computer,
+it is necessary to approximate it in some way by a list of numbers.
+The usual way to do this is to evaluate or observe $b(t)$
+at a uniform spacing of points in time,
+call this discretized signal $b_t$.
+For Figure~\ref{fig:triv1},
+such a discrete approximation to the continuous
+function could be denoted by the vector
+\begin{equation}
+b_t \eq (\ldots\ 0,\, 0,\, 1,\, 2,\, 0,\, -1,\, -1,\, 0,\, 0,\, \ldots)
+\end{equation}
+Naturally, if time points were closer together,
+the approximation would be more accurate.
+What we have done, then, is represent
+a signal by an abstract $n$-dimensional vector.
+
+\par
+Another way to represent a signal
+is as a polynomial, where the {\em  coefficients}
+of the polynomial represent the value of $b_t$ at successive times.
+For example,
+\begin{equation}
+B(Z) \eq 1 + 2Z + 0Z^2 - Z^3 - Z^4 \label{eqn:1-1-1}
+\end{equation}
+This polynomial is called a ``\bx{$Z$-transform}.''
+What is the meaning of $Z$ here?
+$Z$ should not take on some numerical value;
+it is instead the \bx{unit-delay operator}.
+For example, the coefficients of $ZB(Z) = Z + 2Z^2 - Z^4 -Z^5$
+are plotted in Figure~\ref{fig:triv2}.%
+\activesideplot{triv2}{width=2in, height=1in}{ER}{
+	The coefficients of $ZB(Z)$ are the shifted
+	version of the coefficients of $B(Z)$.
+	}
+Figure~\ref{fig:triv2} shows
+the same waveform as Figure~\ref{fig:triv1},
+but now the waveform has been delayed.
+So the signal $b_t$ is delayed $n$ time units
+by multiplying $B(Z)$ by $Z^n$.
+The delay operator $Z$ is important
+in analyzing waves simply because waves take a certain amount of
+time to move from place to place.
+\par
+Another value of the delay operator is that it may be used
+to build up more complicated signals from simpler ones.
+Suppose $b_t$ represents the acoustic pressure function
+or the seismogram observed after a distant explosion.
+Then $b_t$ is called the ``\bx{impulse response}.''
+If another explosion occurred at $t = 10$ time units after the first,
+we would expect the pressure function
+$y(t)$ depicted in Figure~\ref{fig:triv3}.
+In terms of $Z$-transforms,
+this pressure function would be expressed as $Y(Z) = B(Z) + Z^{10} B(Z)$.%
+\activesideplot{triv3}{width=3in, height=1in}{ER}{
+	Response to two explosions.
+	}
+
+\subsection{Linear superposition}
+\sx{superpose}
+If the first explosion were followed by an implosion of half-strength,
+we would have $B(Z) - {1\over 2}Z^{10}B(Z)$.
+If pulses overlapped one another in time (as would be the case if $B(Z)$
+had degree greater than 10),
+the waveforms would simply add together in the region of overlap.
+The supposition that they would just add
+together without any interaction is called the ``\bx{linearity}'' property.
+In seismology we find that---although the earth
+is a heterogeneous conglomeration of rocks of different shapes
+and types---when seismic waves travel through the earth,
+they do not interfere with one another.
+They satisfy linear \bxbx{superposition}{superpose}.
+The plague of \bx{nonlinearity}
+arises from large amplitude disturbances.
+Nonlinearity is a dominating feature in hydrodynamics,
+where flow velocities are a noticeable fraction of the wave velocity.
+Nonlinearity is absent from reflection seismology
+except within a few meters from the source.
+Nonlinearity does not arise from geometrical complications
+in the propagation path.
+An example of two
+\bx{plane wave}s
+superposing is shown in
+Figure~\ref{fig:super}.%
+\activesideplot{super}{width=3in}{ER}{
+	Crossing plane waves superposing
+	viewed on the left as ``wiggle traces''
+	and on the right as ``raster.''
+	}
+
+\subsection{Convolution with Z-transform}
+Now suppose there was an explosion at $t = 0$,
+a half-strength implosion at $t = 1$,
+and another, quarter-strength explosion at $t = 3$.
+This sequence of events determines a ``source'' time series,
+$x_t = (1, -{1 \over 2}, 0, {1 \over 4})$.
+The $Z$-transform of the source is
+$X(Z) = 1 - {1 \over 2}Z + {1 \over 4}Z^3$.
+The observed $y_t$ for this sequence of explosions and implosions
+through the seismometer has a $Z$-transform $Y(Z)$, given by
+\begin{eqnarray}
+Y(Z) &\eq & B(Z) - {Z \over 2}\, B(Z) + {Z^3 \over 4}\, B(Z)  \nonumber \\
+     &\eq & \left( 1 - {Z \over 2} + {Z^3 \over 4} \right)\, B(Z) \nonumber \\
+     &\eq & X(Z)\, B(Z) \label{eqn:1-1-2}
+\end{eqnarray}
+The last equation
+shows \bx{polynomial multiplication} as the
+underlying basis of time-invariant linear-system theory,
+namely that the output $Y(Z)$ can be expressed as the input $X(Z)$ times
+the impulse-response \bx{filter} $B(Z)$.
+When signal values are insignificant
+except in a ``small'' region on the time axis,
+the signals are called ``\bx{wavelet}s.''
+
+\subsection{Convolution equation and program}
+What do we actually do in a computer
+when we multiply two $Z$-transforms together?
+The filter $2 + Z$ would be represented in a computer by the
+storage in memory of the coefficients $(2, 1)$.
+Likewise, for $1 - Z$, the numbers $(1, -1)$ would be stored.
+The polynomial multiplication program should
+take these inputs and produce the sequence $(2, -1, -1)$.
+Let us see how the computation proceeds in a general case, say
+\begin{eqnarray}
+X(Z)\, B(Z) &\eq & Y(Z) \label{eqn:1-1-5} \\
+(x_0 + x_1 Z + x_2 Z^2 + \cdots )\, (b_0 + b_1 Z + b_2 Z^2) &\eq &
+y_0 + y_1 Z + y_2 Z^2 + \cdots  \label{eqn:1-1-6}
+\end{eqnarray}
+Identifying coefficients of successive powers of $Z$, we get
+\begin{eqnarray}
+y_0 &\eq & x_0 b_0 \nonumber \\
+y_1 &\eq & x_1 b_0  + x_0 b_1 \nonumber \\
+y_2 &\eq & x_2 b_0 + x_1 b_1 + x_0 b_2 \label{eqn:1-1-7} \\
+y_3 &\eq & x_3 b_0 + x_2 b_1 + x_1 b_2 \nonumber \\
+y_4 &\eq & x_4 b_0 + x_3 b_1 + x_2 b_2 \nonumber \\
+    &\eq & \cdots\cdots\cdots\cdots\cdots\cdots  \nonumber
+\end{eqnarray}
+In matrix form this looks like
+\begin{equation}
+\left[ 
+\begin{array}{c}
+  y_0 \\ 
+  y_1 \\ 
+  y_2 \\ 
+  y_3 \\ 
+  y_4 \\ 
+  y_5 \\ 
+  y_6
+  \end{array} \right] 
+\eq
+\left[ 
+\begin{array}{ccc}
+  x_0 & 0   & 0    \\
+  x_1 & x_0 & 0    \\
+  x_2 & x_1 & x_0  \\
+  x_3 & x_2 & x_1  \\
+  x_4 & x_3 & x_2  \\
+  0   & x_4 & x_3  \\
+  0   & 0   & x_4
+  \end{array} \right] 
+\; \left[ 
+\begin{array}{c}
+  b_0 \\ 
+  b_1 \\ 
+  b_2 \end{array} \right]
+\label{eqn:contran2}
+\end{equation}
+The following equation, called the
+``convolution equation,''
+carries the spirit of the group shown in (\ref{eqn:1-1-7}):
+\begin{equation}
+y_k \eq  \sum^{N_b}_{i = 0} x_{k - i} b_i
+\label{eqn:conv}
+\end{equation}
+To be correct in detail when we associate equation
+(\ref{eqn:conv})
+with the group
+(\ref{eqn:1-1-7}),
+we should also assert that either
+the input $x_k$ vanishes before $k=0$ or
+$N_b$ must be adjusted so that the sum does not extend before $x_0$.
+These end conditions are expressed more conveniently
+by defining $j=k-i$ in equation (\ref{eqn:conv})
+and eliminating $k$ getting
+\begin{equation}
+y_{j+i} \eq  \sum^{N_b}_{i = 0} x_j b_i
+\label{eqn:convprog}
+\end{equation}
+A convolution program based on equation (\ref{eqn:convprog})
+including end effects on both ends,
+is {\tt convolve()}.
+\progdex{convolve}{convolve}%
+This program is written in a language called Ratfor,
+a ``rational'' dialect of Fortran.
+It is similar to the Matlab language.
+You are not responsible for anything in this program,
+but, if you are interested,
+more details in the last chapter of PVI\footnote{
+	http://sepwww.stanford.edu/sep/prof/
+	},
+the book that I condensed this from.
+
+\subsection{Negative time}
+Notice that $X(Z)$ and $Y(Z)$ need not strictly be polynomials;
+they may contain both positive and negative powers of $Z$,
+such as
+\begin{eqnarray}
+X(Z) &=& \cdots + {x_{-2} \over Z^2} + {x_{-1} \over Z} + x_0 + x_1 Z + \cdots
+%    \nonumber
+\\
+% &  &  \EQNLABEL{1-1-9} \\
+Y(Z) &=& \cdots + {y_{-2} \over Z^2} + {y_{-1} \over Z} + y_0 + y_1 Z +\cdots
+%   \nonumber
+\end{eqnarray}
+The negative powers of $Z$ in $X(Z)$ and $Y(Z)$ show
+that the {\em  data} is defined before $t = 0$.
+The effect of using negative powers of $Z$
+in the {\em  filter} is different.
+Inspection of~(\ref{eqn:conv}) shows
+that the output $y_k$ that occurs at time $k$ is a linear combination of
+current and previous inputs;
+that is, $(x_i,\, i \leq k)$.
+If the filter $B(Z)$ had included a term like $b_{-1}/Z$,
+then the output $y_k$ at time
+$k$ would be a linear combination of current and previous inputs and $x_{k+1}$,
+an input that really has not arrived at time $k$.
+Such a filter is called a
+``\bx{nonrealizable}'' filter,
+\sx{realizable}
+\sx{filter ! nonrealizable}
+because it could not operate in the real world
+where nothing can respond now to an excitation that has not yet occurred.
+However, nonrealizable filters are occasionally useful in computer 
+simulations where all the data is prerecorded.
+
+\section{FOURIER SUMS}
+
+\par
+The world is filled with sines and cosines.
+The coordinates of a point on a spinning wheel are
+$(x,y) = (\cos(\omega t+\phi), \sin(\omega t+\phi))$,
+where $\omega$ is the angular frequency of revolution
+and $\phi$ is the phase angle.
+The purest tones and the purest colors are sinusoidal.
+The movement of a pendulum is nearly sinusoidal,
+the approximation going to perfection in the limit
+of small amplitude motions.
+The sum of all the tones in any signal is its ``spectrum.''
+
+\par
+Small amplitude signals are widespread in nature,
+from the vibrations of atoms to the sound vibrations
+we create and observe in the earth.
+Sound typically compresses air by a volume fraction of $10^{-3}$ to $10^{-6}$.
+In water or solid, the compression is typically $10^{-6}$ to $10^{-9}$.
+A mathematical reason why sinusoids are so common in nature is that
+laws of nature are typically expressible as partial differential equations.
+Whenever the coefficients of the differentials
+(which are functions of material properties)
+are constant in time and space,
+the equations have exponential and sinusoidal solutions that
+correspond to waves propagating in all directions.
+
+\subsection{Superposition of sinusoids}
+
+\par
+Fourier analysis is built from the complex exponential
+\begin{equation}
+e^{-i \omega t} \eq \cos\omega t - i\,\sin \omega t
+\end{equation}
+A Fourier component of a time signal is a complex number,
+a sum of real and imaginary parts,
+say
+\begin{equation}
+B  \eq \Re B + i \Im B
+\end{equation}
+which is attached to some frequency.
+Let $j$ be an integer
+and $\omega_j$ be a set of frequencies.
+A signal $b(t)$ can be manufactured
+by adding a collection of complex exponential signals,
+each complex exponential being scaled by a complex coefficient $B_j$,
+namely,
+\begin{equation}
+b(t) \eq  \sum_j B_j \ e^{-i\omega_j t}
+\label{eqn:inverseFT}
+\end{equation}
+This manufactures a \bx{complex-valued signal}.
+How do we arrange for $b(t)$ to be real?
+We can throw away the imaginary part, which is like
+adding $b(t)$ to its complex conjugate $\overline{b}(t)$,
+and then dividing by two:
+\begin{equation}
+\Re\,b(t) \eq {1 \over 2}
+\sum_j \ 
+(      B_j \ e^{-i\omega_j t} +
+  \bar B_j \ e^{ i\omega_j t}
+  )
+\label{eqn:real}
+\end{equation}
+In other words, for each positive $\omega_j$  with amplitude $B_j$,
+we add a negative $-\omega_j$ with amplitude $\bar B_j$
+(likewise, for every negative $\omega_j$ ...).
+The $B_j$ are called the
+``frequency function,''
+or the ``Fourier transform.''
+Loosely, the $B_j$ are called the ``\bx{spectrum},'' though
+in formal mathematics,
+the word
+``spectrum'' is reserved for the product
+$\bar B_j B_j$.
+The words ``\bx{amplitude spectrum}'' universally mean
+\sx{spectrum ! amplitude}
+$\sqrt{ \bar B_j B_j}$.
+
+\par
+In practice, the collection of frequencies is almost always evenly spaced.
+Let $j$ be an integer $\omega = j \ \Delta \omega$ so that
+\begin{equation}
+b(t) \eq \sum_j \, B_j \, e^{-i(j \, \Delta\omega) t}
+\end{equation}
+Representing a signal by a sum of sinusoids
+is technically known as
+``inverse Fourier transformation.''
+An example of this is shown in Figure~\ref{fig:cosines}.%
+\activeplot{cosines}{width=6in}{NR}{
+	Superposition of two sinusoids.
+	}
+
+\subsection{Sampled time and Nyquist frequency}
+In the world of computers,
+time is generally mapped into integers too,
+say $t= n \Delta t$.
+This is called ``discretizing'' or ``sampling.''
+The highest possible frequency expressible on a
+\bx{mesh}
+is
+$(\cdots ,1,-1,+1,-1,+1,-1, \cdots )$,
+which is the same as $e^{i\pi n}$.
+Setting $e^{i \omega_{\rm max} t} = e^{i\pi n}$,
+we see that the maximum frequency is
+\begin{equation}
+\omega_{\rm max} \eq {\pi \over \Delta t}
+\end{equation}
+Time is commonly given in either seconds or sample units,
+which are the same when $\Delta t=1$.
+In applications, frequency is usually expressed in cycles per second,
+which is the same as 
+\bx{Hertz},
+abbreviated
+\bx{Hz}.
+In computer work, frequency is usually specified in cycles per sample.
+In theoretical work,
+frequency is usually expressed in \bx{radian}s
+where
+the relation between radians and cycles is $\omega=2\pi f$.
+We use radians because, otherwise, equations are filled with $2\pi$'s.
+When time is given in sample units,
+the maximum frequency has a name:
+it is the ``\bx{Nyquist frequency},''
+which is $\pi$ radians or $1/2$ cycle per sample.
+
+\subsection{Fourier sum}
+In the previous section we superposed uniformly spaced  frequencies.
+Now we will \bx{superpose} delayed impulses.
+The frequency function of a delayed impulse at time delay $t_0$
+is $e^{i\omega t_0}$.
+Adding some pulses yields the ``\bx{Fourier sum}'':
+\begin{equation}
+B(\omega) \eq \sum_n \ b_n \ e^{i\omega t_n}
+          \eq \sum_n \ b_n \ e^{i\omega n \Delta t}  
+\label{eqn:3}
+\end{equation}
+The Fourier sum transforms the signal $b_t$
+to the frequency function $B(\omega)$.
+Time will often be denoted by $t$, even though
+its units are sample units instead of physical units.
+Thus we often see $b_t$ in equations like~(\ref{eqn:3}) instead of $b_n$,
+resulting in an implied $\Delta t = 1$.
+
+\section{FOURIER AND Z-TRANSFORM}
+\sx{Fourier transform ! and $Z$-transform}
+\sx{$Z$-transform ! and Fourier transform}
+The frequency function of a pulse at time
+$t_n=n\Delta t$ is
+$e^{i\omega n \Delta t} = (e^{i\omega \Delta t})^ n$.
+The factor $e^{i\omega\Delta t}$ occurs so often in applied work
+that it has a name:
+\begin{equation}
+Z \eq e^{i\omega \, \Delta t} 
+\label{eqn:Z}
+\end{equation}
+With this $Z$, the pulse at time $t_n$ is compactly represented as $Z^n$.
+The variable $Z$ makes
+\bx{Fourier transform}s
+look like polynomials,
+the subject of a literature called
+``\bx{$Z$-transform}s.''
+The $Z$-transform is a variant form of the Fourier transform
+that is particularly useful for time-discretized (sampled) functions.
+
+\par
+From the definition (\ref{eqn:Z}), we have
+$Z^2=e^{i\omega 2\Delta t }$, 
+$Z^3=e^{i\omega 3\Delta t }$,
+etc.
+Using these equivalencies,
+equation (\ref{eqn:3}) becomes
+\begin{equation}
+B(\omega)    \eq
+B(\omega (Z)) \eq
+\sum_n \ b_n \ Z^n 
+\label{eqn:4}
+\end{equation}
+
+\subsection{Unit circle}
+\par
+In this chapter, $\omega$ is a real variable, so
+$Z=e^{i\omega \Delta t}=\cos\omega \Delta t+i\sin\omega \Delta t$
+is a complex variable.
+It has unit magnitude because $\sin^2 + \cos^2 =1$.
+As $\omega$ ranges on the real axis, $Z$ ranges on the unit circle $|Z|=1$.
+
+\subsection{Differentiator}
+\par
+Calculus defines the differential of a time function like this
+$$
+{d\ \over dt}\ f(t) \eq  \lim_{\Delta t \rightarrow 0}
+		{ f(t) \ - \ f(t-\Delta t) \over \Delta t}
+$$
+Computationally, we think of a differential
+as a finite difference,
+namely, a function is delayed a bit
+and then subtracted from its original self.
+Expressed as a $Z$-transform,
+the finite difference operator is $(1-Z)$
+with an implicit $\Delta t = 1$.
+In the language of filters,
+the time derivative is the filter $(+1,-1)$.
+
+%The time-derivative filter destroys
+%\bx{zero frequency}
+%in the input signal.
+%The zero frequency is $(\cdots,1,1,1,\cdots )$
+%with a $Z$-transform $(\cdots + Z^2 + Z^3 + Z^4 + \cdots )$.
+%To see that the filter $(1-Z)$ destroys zero frequency,
+%notice that $(1-Z)(\cdots + Z^2 + Z^3 + Z^4 + \cdots )=0$.
+%More formally,
+%consider output $Y(Z)=(1-Z)X(Z)$ made from the filter $(1-Z)$
+%and any input $X(Z)$.
+%Since $(1-Z)$ vanishes at $Z=1$,
+%then likewise $Y(Z)$ must vanish at $Z=1$.
+%Vanishing at $Z=1$ is vanishing at frequency $\omega = 0$
+%because $Z=\exp(i\omega \Delta t)$ from~(\ref{eqn:Z}).
+%Now we can recognize that multiplication of two functions of $Z$
+%or of $\omega$ is the equivalent of convolving the associated
+%time functions.
+%\par
+%\boxit{Multiplication in the frequency domain is \bx{convolution}
+%	in the time domain.}
+%A popular mathematical abbreviation for the convolution operator is
+%an asterisk:
+%equation~(\ref{eqn:conv}), for example,
+%could be denoted by
+%$y_t = x_t {\rm * } b_t$.
+%I do not disagree with asterisk notation,
+%but I prefer the equivalent expression $Y(Z)=X(Z)B(Z)$,
+%which simultaneously exhibits
+%the time domain and the frequency domain.
+%
+
+\par
+The filter $(1-Z)$ is often simply called a
+``\bxbx{differentiator}{differentiate}.''
+It is displayed in Figure~\ref{fig:ddt}.
+Notice its amplitude spectrum increases with frequency.
+\activeplot{ddt}{width=6in}{NR}{
+	A discrete representation of the first-derivative operator.
+	The filter $(1,-1)$ is plotted on the left, and
+	on the right is an amplitude response, i.e.,
+	$|1-Z|$ versus $\omega$.
+	}
+Theoretically, the amplitude spectrum of a time derivative
+operator increases linearly with frequency.
+Here is why.
+Begin from Fourier representation of a time function (\ref{eqn:inverseFT}).
+\begin{eqnarray}
+b(t) &=& \sum_j \,               B_j \, e^{-i\omega_j t}
+\\
+{d\ \over dt}\ 
+b(t) &=& \sum_j \, -i \omega_j   B_j \, e^{-i\omega_j t}
+\end{eqnarray}
+and notice that where the original function
+has Fourier coefficients $B_j$,
+the time derivative
+has Fourier coefficients $-i\omega B_j$.
+\par
+In Figure~\ref{fig:ddt} we notice the spectrum
+begins looking like a linear function of $\omega$,
+but at higher frequencies, it curves.
+This is because at high frequencies,
+a finite difference is different from a differential.
+
+\subsection{Gaussian examples}
+\par
+The filter $(1+Z)/2$ is a running average of two adjacent time points.
+Applying this filter $N$ times yields the filter $(1+Z)^N/2^N$.
+The coefficients of the filter $(1+Z)^N$ are generally known as
+\bx{Pascal's triangle}.
+For large $N$ the coefficients tend to a mathematical limit
+known as a \bx{Gaussian} function,
+$\exp (-\alpha (t-t_0)^2)$, where $\alpha$
+and $t_0$ are constants that we will not determine here.
+We will not prove it here,
+but this Gaussian-shaped signal
+has a Fourier transform that also has a Gaussian shape,
+$\exp ( -\beta \omega^2)$.
+The Gaussian shape is often called a ``bell shape.''
+Figure~\ref{fig:gauss} shows an example for $N \approx 15$.
+Note that, except for the rounded ends,
+the bell shape seems a good fit to a triangle function.
+
+\activeplot{gauss}{width=6in}{NR}{
+	A Gaussian approximated by many powers of $(1+Z)$.
+	}
+Curiously, the filter $(.75+.25Z)^N$ also tends to the same Gaussian
+but with a different $t_0$.
+A mathematical theorem
+says
+that almost any polynomial raised to the $N$-th power yields a Gaussian.
+\par
+In seismology we generally fail to observe the
+\bx{zero frequency}.
+Thus the idealized seismic pulse cannot be a Gaussian.
+An analytic waveform of longstanding popularity in seismology
+is the 
+second derivative of a Gaussian,
+also known as a ``\bx{Ricker wavelet}.''
+\sx{wavelet ! Ricker}
+Starting from the Gaussian and multiplying by
+$(1-Z)^2=1-2Z+Z^2$
+produces this old, favorite wavelet,
+shown in Figure~\ref{fig:ricker}.%
+\activeplot{ricker}{width=6in}{NR}{
+	Ricker wavelet.
+	}
+
+\section{FT AS AN INVERTIBLE MATRIX}
+Happily, Fourier sums are exactly invertible:
+given the output, the input can be quickly found.
+Because signals can be transformed to the frequency domain,
+manipulated there, and then returned to the time domain,
+convolution and correlation can be done faster.
+Time derivatives can also be computed with more accuracy
+in the frequency domain
+than in the time domain.
+Signals can be shifted a fraction of the time sample,
+and they can be shifted back again exactly.
+In this chapter we will see how
+many operations we associate with the time domain can often
+be done better in the frequency domain.
+We will also examine some two-dimensional Fourier transforms.
+
+\par
+A \bx{Fourier sum} may be written
+\begin{equation}
+B(\omega) \eq  \sum_t \ b_t \ e^{i\omega t}
+	  \eq  \sum_t \ b_t \ Z^t
+\end{equation}
+where the complex value $Z$
+is related to the real frequency
+$\omega$ by $Z=e^{i\omega}$.
+This Fourier sum is a way of building
+a continuous function of $\omega$
+from discrete signal values $b_t$ in the time domain.
+Here we specify both time and frequency domains by a set of points.
+Begin with an example of a signal
+that is nonzero at four successive instants,
+$( b_0, b_1, b_2, b_3)$.
+The transform is
+\begin{equation}
+B(\omega) \eq  b_0 + b_1 Z + b_2 Z^2 + b_3 Z^3
+\end{equation}
+The evaluation of this polynomial can be organized as a matrix times a vector,
+such as
+\begin{equation}
+  \left[ \begin{array}{c}
+   B_0 \\
+   B_1 \\
+   B_2 \\
+   B_3  \end{array} \right]
+\eq   \left[ \begin{array}{cccc}
+   1 & 1 & 1 & 1 \\
+   1 & W & W^2 & W^3 \\
+   1  & W^2 & W^4 & W^6 \\
+   1  & W^3 & W^6 & W^9  \end{array} \right]  \;
+  \left[ \begin{array}{c}
+   b_0 \\
+   b_1 \\
+   b_2 \\
+   b_3  \end{array} \right]   
+\label{eqn:3-3}
+\end{equation}
+Observe that the top row of the matrix evaluates the polynomial at $Z=1$,
+a point where also
+$\omega=0$.
+The second row evaluates $B_1=B(Z=W=e^{i\omega_0})$,
+where $\omega_0$ is some base frequency.
+The third row evaluates the Fourier transform for $2\omega_0$,
+and the bottom row for $3\omega_0$.
+The matrix could have more than four rows for more frequencies
+and more columns for more time points.
+I have made the matrix square in order to show you next
+how we can find the inverse matrix.
+The size of the matrix in (\ref{eqn:3-3}) is $N=4$.
+If we choose the base frequency $\omega_0$ and hence $W$ correctly,
+the inverse matrix will be
+\begin{equation}
+  \left[ \begin{array}{c}
+   b_0 \\
+   b_1 \\
+   b_2 \\
+   b_3  \end{array} \right]
+\eq   1/N \; 
+\left[ \begin{array}{cccc}
+   1 & 1 & 1 & 1 \\
+   1 & 1/W & 1/W^2 & 1/W^3 \\
+   1  & 1/W^2 & 1/W^4 & 1/W^6 \\
+   1  & 1/W^3 & 1/W^6 & 1/W^9  \end{array} \right]  \;
+  \left[ \begin{array}{c}
+   B_0 \\
+   B_1 \\
+   B_2 \\
+   B_3 \end{array} \right]   
+\label{eqn:3-5}
+\end{equation}
+Multiplying the matrix of
+(\ref{eqn:3-5}) with that of 
+(\ref{eqn:3-3}),
+we first see that the diagonals are +1 as desired.
+To have the off diagonals vanish,
+we need various sums,
+such as $1+W  +W^2+W^3$
+and     $1+W^2+W^4+W^6$, to vanish.
+Every element ($W^6$, for example,
+or $1/W^9$) is a unit vector in the complex plane.
+In order for the sums of the unit vectors to vanish,
+we must ensure that the vectors pull symmetrically away from the origin.
+A uniform distribution of directions meets this requirement.
+In other words, $W$ should be the $N$-th root of unity, i.e.,
+\begin{equation}
+W \eq
+\sqrt[N]{1} \eq
+e^{2\pi i/N} 
+\label{eqn:3-4}
+\end{equation}
+\par
+The lowest frequency is zero, corresponding to the top row of
+(\ref{eqn:3-3}).
+The next-to-the-lowest frequency we find by setting $W$ in
+(\ref{eqn:3-4}) to $Z=e^{i\omega_0}$.
+So $\omega_0=2\pi /N$; and
+for (\ref{eqn:3-5}) to be inverse to (\ref{eqn:3-3}),
+the frequencies required are
+\begin{equation}
+\omega_k \eq { (0, 1, 2, \ldots , N- 1) \, 2\pi \over N} 
+\label{eqn:3-2}
+\end{equation}
+
+\subsection{The Nyquist frequency}
+The highest frequency
+in equation~(\ref{eqn:3-2}),
+$\omega=2\pi (N-1)/N$,
+is almost $2\pi$.
+This frequency is twice as high as the Nyquist frequency $\omega=\pi$.
+The \bx{Nyquist frequency}
+is normally thought of as the ``highest possible'' frequency,
+because $e^{i\pi t}$, for integer $t$,
+plots as $(\cdots ,1,-1,1,-1,1,-1,\cdots)$.
+The double Nyquist frequency function,
+$e^{i2\pi t}$, for integer $t$,
+plots as $(\cdots ,1,1,1,1,1,\cdots)$.
+So this frequency above the highest frequency is really zero frequency!
+We need to recall that $B(\omega)=B(\omega -2\pi )$.
+Thus, all the frequencies near the upper end of the range equation~(\ref{eqn:3-2})
+are really small negative frequencies.
+Negative frequencies on the interval $(-\pi,0)$
+were moved to interval $(\pi,2\pi)$
+by the matrix form of Fourier summation.
+\par
+A picture of the Fourier transform matrix
+of equation
+(\ref{eqn:3-3})
+is shown in Figure \ref{fig:matrix}.
+Notice the Nyquist frequency is the center row
+and center column of each matrix.
+\activeplot{matrix}{width=6in, height=6in}{ER}{
+	Two different graphical means of showing the
+        real and imaginary parts of the Fourier transform
+	matrix of size $32\times 32$.
+	}
+\newslide
+
+\subsection{Convolution in one domain...}
+$Z$-transforms taught us that a multiplication of polynomials
+is a convolution of their coefficients.
+Interpreting $Z=e^{i\omega}$ as having numerical values
+for real numerical values of $\omega$, we have the idea
+that
+\par
+\boxit{Convolution in the time domain is multiplication
+in the frequency domain.}
+\par
+Expressing Fourier transformation as a matrix,
+we see that except for a choice of sign,
+Fourier transform is essentially the same process as
+as inverse fourier transform.
+This creates an underlying symmetry between the time domain
+and the frequency domain.
+We therefore deduce the symmetrical principle that
+\par
+\boxit{Convolution in the frequency domain
+is multiplication in the time domain.}
+\par
+
+\subsection{Inverse Z-transform}
+Fourier analysis is widely used in mathematics, physics, and engineering
+as a \bx{Fourier integral} transformation pair:
+\begin{eqnarray}
+B(\omega)&=&\int^{+\infty}_{-\infty} b(t)\, e^{i\omega t}\, dt
+\label{eqn:ft} \\
+\bar b(t)&=&
+\int^{+\infty}_{-\infty} B(\omega)\, e^{-i\omega t}\, d\omega
+\label{eqn:ift}
+\end{eqnarray}
+These integrals correspond to the sums we are working with here
+except for some minor details.
+Books in electrical engineering redefine
+$e^{i\omega t }$
+as
+$e^{-i\omega t }$.
+That is like switching $\omega$ to $-\omega$.
+Instead,
+we have chosen the \bx{sign convention}
+of physics,
+which is better for wave-propagation studies (as explained in IEI).
+The infinite limits on the integrals
+result from expressing the
+\bx{Nyquist frequency}
+in \bx{radian}s/second as $\pi/\Delta t$.
+Thus,
+as $\Delta t$ tends to zero,
+the \bx{Fourier sum}
+tends to the integral.
+It can be shown that
+if a scaling divisor of $2\pi$ is introduced
+into either (\ref{eqn:ft}) or (\ref{eqn:ift}),
+then $b(t)$ will equal $\bar b (t)$.
+
+%\par
+%The $Z$-transform is always easy to make,
+%but the Fourier integral could be difficult to perform,
+%which is paradoxical,
+%because the transforms are really the same.
+%To make a $Z$-transform, we merely attach
+%powers of $Z$ to successive data points.
+%When we have $B(Z)$, we can refer to it either as a time
+%function or a frequency function.
+%If we graph the polynomial coefficients, then it is a time function.
+%It is a frequency function
+%if we evaluate and graph the polynomial $B(Z = e^{i\omega})$ for
+%various frequencies $\omega$.
+
+%\par
+%If the $Z$-transform amounts to attaching powers of $Z$ to successive
+%points of a time function,
+%then the \bx{inverse $Z$-transform} \sx{$Z$-transform ! inverse}
+%must be merely
+%identifying coefficients of various powers of $Z$ with different points in time.
+%How can this mere ``identification of coefficients'' be the same as the
+%apparently more complicated operation of inverse Fourier integration?
+%Below is a proof that answers the question.
+%\par
+%The 
+%\bxbx{inverse Fourier integral}{Fourier integral ! inverse}
+%(\ref{eqn:ift})
+%for integer values of time is
+%\begin{equation}
+%b_t \eq {1 \over 2\pi} \int^{+\pi}_{-\pi} B(\omega)\, e^{-i\omega t}\,
+% d\omega 
+%\label{eqn:dift}
+%\end{equation}
+%Substituting (\ref{eqn:4}) into (\ref{eqn:dift}), we get
+%\begin{equation}
+%b_t \eq {1 \over 2\pi} \int^{\pi}_{-\pi} (\cdots + b_{-1}e^{-i\omega} + b_0
+%     + b_1 e^{+i\omega} + \cdots)\, e^{-i\omega t}\, d\omega 
+%\label{eqn:7}
+%\end{equation}
+%Since sinusoids have as much area above the axis as below,
+%the integration of 
+%$e^{in\omega}$
+%over ${-}\pi \leq \omega < {+}\pi$
+%gives zero unless $n = 0$, that is,
+%\begin{eqnarray}
+% {1 \over 2\pi} \int^{\pi}_{-\pi} e^{in\omega} \, d\omega &= & {1 \over 2\pi}
+%   \int^{\pi}_{-\pi}(\cos n\omega + i\sin n\omega)\, d\omega \nonumber \\
+%   &= & \left\{ \begin{array}{ll}
+%      1 & \mbox{if $n = 0$} \\
+%      0 & \mbox{if $n =$ non-zero integer}
+%          \end{array}  \right.     
+%\label{eqn:6}
+%\end{eqnarray}
+%Of all the terms in the integrand~(\ref{eqn:7}),
+%we see from~(\ref{eqn:6}) that only the term
+%with $b_t$ will contribute to the integral;
+%all the rest oscillate and cancel.
+%In other words, it is only the coefficient of $Z$
+%to the zero power that contributes to the integral,
+%so (\ref{eqn:7}) reduces to
+%\begin{equation}
+%b_t \eq {1 \over 2\pi}  \int^{+\pi}_{-\pi} \ b_t \ e^{-i0} \  d\omega 
+%\label{eqn:eight}
+%\end{equation}
+%This shows how inverse Fourier transformation is just like identifying 
+%coefficients of powers of $Z$.
+%It also shows why the scale factor in equation (\ref{eqn:dift}) is $2\pi$.
+
+\begin{exer}
+\item
+Let $B(Z) = 1 + Z + Z^2 + Z^3 + Z^4$.
+Graph the coefficients of $B(Z)$ as a function of the powers of $Z$.
+Graph the coefficients of $\left[ B(Z) \right]^2$.
+%\item
+%If $x_t = \cos \omega_0 t$,
+%where $t$ takes on integral values,
+%$b_t = (b_0,b_1)$, and $Y(Z) = X(Z)B(Z)$,
+%what are $A$ and $B$ in $y_t = A \cos \omega_0 t + B \sin \omega_0 t$ ?
+%\item
+%Deduce that, if $x_t = \cos \omega_0 t$ and
+%$b_t = (b_0,\, b_1,\, \ldots,\, b_n)$, then $y_t$ always takes
+%the form $A \cos \omega_0 t + B \sin \omega_0 t$.
+\item
+As $\omega$ moves from zero to positive frequencies,
+where is $Z$ and which way does it rotate around the unit circle,
+clockwise or counterclockwise?
+\item
+Identify locations
+on the unit circle
+of the following frequencies:
+(1) the zero frequency,
+(2) the Nyquist frequency,
+(3) negative frequencies,
+and
+(4) a frequency sampled at 10 points per wavelength.
+\item
+Sketch the amplitude spectrum of Figure~\ref{fig:ricker}
+from 0 to $4\pi$.
+\end{exer}
+
+\section{SYMMETRIES}
+Next we examine odd/even \bxbx{symmetries}{symmetry}
+to see how they are affected in Fourier transform.
+The even part $e_t$ of a signal $b_t$ is defined as
+\begin{equation}
+e_t \eq {b_t + b_{-t} \over 2}  
+\label{eqn:10}
+\end{equation}
+The odd part is
+\begin{equation}
+o_t \eq {b_t - b_{-t} \over 2} 
+\label{eqn:11}
+\end{equation}
+By adding (\ref{eqn:10}) and (\ref{eqn:11}), we see that
+a function is the sum of its even and odd parts:
+\begin{equation}
+b_t \eq e_t + o_t 
+\label{eqn:12}
+\end{equation}
+\par
+Consider a simple, real, even signal
+such as $(b_{-1}, b_0, b_1) = (1, 0, 1)$.
+Its transform
+$Z + 1/Z = e^{i\omega}+e^{-i\omega} = 2\cos \omega$
+is an even function of 
+$\omega$, since $\cos \omega = \cos (-\omega)$.
+\par
+Consider the real, odd signal $(b_{-1}, b_0, b_1) = (-1, 0, 1)$.
+Its transform $Z - 1/Z = 2i\sin\omega$ is imaginary and odd,
+since $\sin \omega = -\sin(-\omega)$.
+\par
+Likewise, the transform of the imaginary even function $(i, 0, i)$
+is the imaginary even function $i2 \cos \omega$.
+Finally, the transform of the imaginary odd function $(-i, 0, i)$
+is real and odd.
+\par
+Let $r$ and $i$ refer to real and imaginary,
+$e$ and $o$ to even and odd,
+and lower-case and upper-case letters to time and frequency functions.
+A summary of the symmetries
+of Fourier transform is shown in Figure~\ref{fig:reRE}.%
+\activesideplot{reRE}{width=2in}{NR}{
+	Odd functions swap real and imaginary.
+	Even functions do not get mixed up with complex numbers.}
+\par
+More elaborate signals can be made
+by adding together the three-point functions we have considered.
+Since sums of even functions are even,
+and so on,
+the diagram in Figure~\ref{fig:reRE}
+applies to all signals.
+An arbitrary signal is made from these four parts only,
+i.e., the function has the form
+$b_t = ( {\rm re} +  {\rm ro})_t + i ( {\rm ie} +  {\rm io})_t$.
+On transformation of $b_t$,
+each of the four individual parts transforms according to the table.
+
+\par
+Most ``industry standard'' methods of Fourier transform
+set the zero frequency
+as the first element in the vector array holding the transformed signal,
+as implied by equation~(\ref{eqn:3-3}).
+This is a little inconvenient, as we saw a few pages back.
+The Nyquist frequency is then the first point past the middle
+of the even-length array,
+and the negative frequencies lie beyond.
+Figure~\ref{fig:even}
+shows an example of an \bx{even function} as it is customarily stored.%
+\activeplot{even}{width=6in}{NR}{
+	Even functions as customarily stored
+	by ``industry standard'' FT programs.
+	}
+
+\begin{exer}
+\item
+You can learn about Fourier transformation by studying
+math equations in a book.
+You can also learn by experimenting with a program
+where you can ``draw'' a function in the time domain
+(or frequency domain) and instantly see
+the result in the other domain.
+The best way to learn about FT is to combine the
+above two methods.
+Spend at least an hour at the web site:
+\par\noindent
+        \texttt{http://sepwww.stanford.edu/oldsep/hale/FftLab.html}
+\par\noindent
+which contains the interactive Java FT laboratory written by Dave Hale.
+This program applies equations
+(\ref{eqn:3-3}) and   %XXX
+(\ref{eqn:3-5}).
+\end{exer}
+
+\subsection{Laying out a mesh}
+\par
+In theoretical work and in programs,
+the definition $Z=e^{i\omega \Delta t}$
+is often simplified to $\Delta t = 1$,
+leaving us with $ Z = e^{i\omega} $.
+How do we know whether $\omega$
+is given in radians per second or radians per sample?
+We may not invoke a cosine or an exponential unless
+the argument has no physical dimensions.
+So where we see $\omega$ without $\Delta t$,
+we know it is in units of radians per sample.
+\par
+In practical work, frequency is typically given in cycles or \bx{Hertz}, $f$,
+rather than radians, $\omega$
+(where $\omega = 2\pi f$).
+Here we will now switch to $f$.
+We will design a computer \bx{mesh} on a physical object
+(such as a waveform or a function of space).
+\label{'mesh'}
+We often take the mesh to begin at $t=0$,
+and continue till the end $t_{\rm max}$ of the object,
+so the time range $t_{\rm range} = t_{\rm max}$.
+Then we decide how many points we want to use.
+This will be the $N$ used in the discrete Fourier-transform program.
+Dividing the range by the number gives a mesh interval $\Delta t$.
+\par
+Now let us see what this choice implies in the frequency domain.
+We customarily take the maximum frequency to be the Nyquist,
+either $f_{\rm max} = .5 /\Delta t$ Hz or
+$\omega_{\rm max} = \pi /\Delta t$ radians/sec.
+The frequency range $f_{\rm range}$ goes from $-.5/\Delta t$ to $.5/\Delta t$.
+In summary:
+\begin{itemize}
+\item $\Delta t \eq t_{\rm range} / N \quad$ is time \bx{resolution}.
+\item $f_{\rm range} \eq 1/\Delta t \eq N /t_{\rm range} \quad$
+	is frequency range.
+\item $\Delta f \eq f_{\rm range}/N \eq 1/t_{\rm range} \quad$
+	is frequency \bx{resolution}.
+\end{itemize}
+In principle, we can always increase $N$ to refine the calculation.
+For an experiment of a fixed size $t_{\rm range}$,
+notice that increasing $N$ sharpens the time resolution
+(makes $\Delta t$ smaller)
+but does not sharpen the frequency resolution
+$\Delta f$, which remains fixed.
+Increasing $N$ increases the frequency
+{\em  range,}
+but not the frequency
+{\em  resolution.}
+\par
+What if we want to increase the frequency resolution?
+Then we need to choose $t_{\rm range}$ larger than required to
+cover our object of interest.
+Thus we either record data over a larger range,
+or we assert that such measurements would be zero.
+Three equations summarize the facts:
+\begin{eqnarray}
+\Delta t \ f_{\rm range} &=& 1			\\
+\Delta f \ t_{\rm range} &=& 1			\\
+\Delta f \ \Delta t        &=& {1 \over N}
+\label{eqn:dtdf}
+\end{eqnarray}
+\par
+\boxit{Increasing {\em  range} in the time domain increases
+	{\em  resolution} in the frequency domain and vice versa.
+	Increasing \bx{resolution} in one domain
+	does not increase \bx{resolution} in the other.
+	}
+
+\section{CORRELATION AND SPECTRA}
+The spectrum of a signal is a positive function of frequency
+that says how much of each tone is present.
+The Fourier transform of a spectrum yields an interesting function
+called an ``\bx{autocorrelation},''
+which measures the similarity of a signal to itself shifted.
+
+\subsection{Spectra in terms of Z-transforms}
+Let us look at spectra in terms of $Z$-transforms.
+Let a \bx{spectrum} be denoted $S(\omega)$, where
+\begin{equation}
+S(\omega) \eq |B(\omega)|^2 \eq \overline{B(\omega)}B(\omega)
+\label{eqn:1-5-3}
+\end{equation}
+Expressing this in terms of a three-point $Z$-transform, we have
+\begin{eqnarray}
+S(\omega) & = & (\bar{b}_0+\bar{b}_1 e^{-i\omega} + 
+		\bar{b}_2 e^{-i2\omega})
+		(b_0 + b_1e^{i\omega} +b_2 e^{i2\omega})
+							\\
+S(Z) & = & \left(\bar{b}_0 +\frac{\bar{b}_1}{Z} +
+		\frac{\bar{b}_2}{Z^2} \right)
+		(b_0 + b_1Z + b_2Z^2 )			\\
+S(Z) & = & \overline{B} \left(\frac{1}{Z}\right) B(Z)
+\end{eqnarray}
+It is interesting to multiply out
+the polynomial $\bar{B}(1/Z)$ with $B(Z)$ in order
+to examine the coefficients of $S(Z)$:
+\begin{eqnarray}
+S(Z) &=& \frac{\bar{b}_2b_0}{Z^2}  + 
+	\frac{(\bar{b}_1b_0 + \bar{b}_2b_1)}{Z} +
+	(\bar{b}_0b_0 + \bar{b}_1b_1 + \bar{b}_2 b_2)
+    + (\bar{b}_0 b_1 + \bar{b}_1b_2)Z + \bar{b}_0 b_2 Z^2 \nonumber \\
+S(Z) &=& \frac{s_{-2}}{Z^2} + \frac{s_{-1}}{Z} + s_0 + s_1Z + s_2 Z^2
+\label{eqn:1-5-8}
+\end{eqnarray}
+The coefficient $s_k$ of $Z^k$ is given by
+\begin{equation}
+s_k \eq \sum_{i} \bar{b}_i b_{i+k}
+\label{eqn:1-5-9}
+\end{equation}
+Equation (\ref{eqn:1-5-9}) is the
+\bx{autocorrelation} formula.
+The autocorrelation
+value $s_k$ at lag $10$ is $s_{10}$.
+It is a measure of the similarity of $b_i$
+with itself shifted $10$ units in time.
+In the most
+frequently occurring case, $b_i$ is real; 
+then, by inspection of (\ref{eqn:1-5-9}),
+we see that the autocorrelation coefficients are real,
+and $s_k=s_{-k}$.
+\par
+Specializing to a real time series gives
+\begin{eqnarray}
+S(Z) & = & s_0 + s_1\left(Z+\frac{1}{Z}     \right) +
+		 s_2\left(Z^2 +\frac{1}{Z^2}\right) 		\\
+S(Z(\omega )) & = & s_0 + s_1(e^{i\omega} + e^{-i\omega}) +
+		s_2(e^{i2\omega} + e^{-i2\omega})		\\
+S(\omega ) & = & s_0 + 2s_1\cos \omega + 2s_2 \cos 2\omega	\\
+S(\omega ) & = & \sum_{k} s_k \cos k\omega
+						\label{eqn:1-5-13} \\
+S(\omega ) & = & \mbox{cosine transform of }\;\; s_k
+\label{eqn:1-5-14}
+\end{eqnarray}
+This proves a classic theorem that for real-valued signals
+can be simply stated as follows:
+\par
+\boxit{ For any real signal, the cosine transform of the \bx{autocorrelation}
+	equals the magnitude squared of the Fourier transform.
+	}
+
+\subsection{Two ways to compute a spectrum}
+There are two computationally distinct methods 
+by which we can
+compute a spectrum: (1) compute all the $s_k$ coefficients
+from (\ref{eqn:1-5-9}) and
+then form the cosine sum (\ref{eqn:1-5-13}) for each $\omega$; and
+alternately, (2) evaluate $B(Z)$ for some value of Z on the unit circle,
+and multiply the resulting number by its complex conjugate.
+Repeat for many values of $Z$ on the unit circle.
+When there are more than about twenty lags,
+method (2) is cheaper, because
+the fast Fourier transform discussed in chapter \ref{dft/paper:dft} can be used.
+
+\subsection{The comb function}
+\par
+Consider a constant function of time.
+In the frequency domain, it is an impulse at zero frequency.
+The \bx{comb} function is defined to be zero at alternate time points.
+Multiply this constant function by the comb function.
+The resulting signal contains equal amounts of two frequencies;
+half is zero frequency, and half is Nyquist frequency.
+We see this in the second row in Figure~\ref{fig:comb},
+where the Nyquist energy is in the middle of the frequency axis.
+In the third row, 3 out of 4 points are zeroed by another comb.
+We now see something like a new Nyquist frequency
+at half the Nyquist frequency visible on the second row.%
+\activesideplot{comb}{width=3in}{NR}{
+	A zero-frequency function and its cosine transform.
+	Successive rows show increasingly sparse sampling
+	of the zero-frequency function.
+	}
+\subsection{Undersampled field data}
+Figure~\ref{fig:undersample}
+shows a recording of an \bx{airgun} along with its spectrum.%
+\activeplot{undersample}{width=6in}{ER}{
+	Raw data is shown on the top left, of about a half-second duration.
+	Right shows amplitude spectra (magnitude of FT).
+	In successive rows the data is sampled less densely.
+	}
+The original data is sampled at an interval of 4 milliseconds,
+which is 250 times per second.
+Thus, the \bx{Nyquist frequency} $1/(2\Delta t)$ is 125 Hz.
+Negative frequencies are not shown,
+since the amplitude spectrum
+at negative frequency is identical
+with that at positive frequency.
+Think of extending the top row of spectra
+in Figure~\ref{fig:undersample}
+to range from minus 125 Hz to plus 125 Hz.
+Imagine the even function of frequency
+centered at zero frequency---we will soon see it.
+In the second row of the plot, 
+I decimated the data to 8 ms.
+This drops the Nyquist frequency to 62.5 Hz.
+Energy that was at $-10$ Hz appears at
+$125-10$ Hz in the {\em  second} row spectrum.
+The appearance of what were formerly small negative frequencies
+near the Nyquist frequency is called ``\bx{fold}ing'' of the spectrum.
+In the next row
+the data is sampled at 16 ms intervals, and in the last row
+at 32 ms intervals.
+The 8 ms sampling seems OK,
+whereas the 32 ms sampling looks poor.
+Study how the spectrum changes
+from one row to the next.
+\par
+The spectrum suffers no visible harm in the drop from 4 ms to 8 ms.
+The 8 ms data could be used to construct the original 4 ms data
+by transforming the 8 ms data to the frequency domain,
+replacing values at frequencies above 125/2 Hz by zero,
+and then inverse transforming to the time domain.
+\par
+(Airguns usually have a higher frequency content
+than we see here.
+Some high-frequency energy was removed by the recording geometry,
+and I also removed some when preparing the data.)
+%\par
+%Equation (\ref{eqn:3-3}) for N=32 can be done at
+%http://sepwww.stanford.edu/oldsep/hale/FftLab.html
+%Experiment until you understand it.
+
+\subsection{Common signals}
+Figure~\ref{fig:autocor} shows some common signals and their
+\bx{autocorrelation}s.
+Figure~\ref{fig:spectra} shows the cosine transforms of
+the autocorrelations.
+Cosine transform takes us from time to frequency and it also takes
+us from frequency to time.
+Thus, transform pairs in Figure~\ref{fig:spectra}
+are sometimes more comprehensible
+if you interchange time and frequency.
+The various signals are given names in the figures,
+and a description of each follows:
+\activeplot{autocor}{width=6in}{ER}{
+	Common signals and one side of their autocorrelations.
+	}
+\activeplot{spectra}{width=6in}{ER}{
+	Autocorrelations and their cosine transforms,
+	i.e.,~the (energy) spectra of the common signals.
+	}
+\begin{description}
+\item [cos]
+The theoretical spectrum of a sinusoid is an impulse,
+but the sinusoid was truncated (multiplied by a rectangle function).
+The autocorrelation is a sinusoid under a triangle,
+and its spectrum is a broadened impulse
+(which can be shown to be a narrow sinc-squared function).
+\item [sinc]
+The \bx{sinc} function is $\sin(\omega_0 t)/(\omega_0 t)$.
+Its autocorrelation is another sinc function, and its spectrum
+is a rectangle function.
+Here the rectangle is  corrupted slightly by
+``\bx{Gibbs sidelobes},''
+which result from the time truncation of the original sinc.
+\item [wide box]
+A wide
+\bx{rectangle function}
+has a wide triangle function for
+an autocorrelation and a narrow sinc-squared spectrum.
+\item [narrow box]
+A narrow rectangle has a wide sinc-squared spectrum.
+\item [twin] Two pulses.
+\item [2 boxes]
+Two separated narrow boxes have the spectrum of one of them,
+but this spectrum is modulated (multiplied) by a sinusoidal function
+of frequency, where the modulation frequency measures the
+time separation of the narrow boxes.
+(An oscillation seen in the frequency domain
+is sometimes called a ``\bx{quefrency}.'')
+\item [comb]
+Fine-toothed-\bx{comb}
+functions are like rectangle functions with a lower Nyquist frequency.
+Coarse-toothed-comb functions have a spectrum which is a fine-toothed comb.
+\item [exponential]
+The autocorrelation of a transient \bx{exponential} function
+is a \bx{double-sided exponential} function.
+\sx{exponential ! double-sided}
+The spectrum (energy) is a Cauchy function, $1/(\omega^2+\omega_0^2)$.
+The curious thing about the
+\bx{Cauchy function}
+is that the amplitude spectrum
+diminishes inversely with frequency to the {\em  first} power;
+hence, over an infinite frequency axis, the function has infinite integral.
+The sharp edge at the onset of the transient exponential
+has much high-frequency energy.
+\item [Gauss]
+The autocorrelation of a \bx{Gaussian}
+function is another Gaussian,
+and the spectrum is also a Gaussian.
+\item [random]
+\bxbx{Random}{random}
+numbers have an autocorrelation that is an impulse
+surrounded by some short grass.
+The spectrum is positive random numbers.
+\item [smoothed random]
+Smoothed random numbers are much the same as random numbers, 
+but their spectral bandwidth is limited.
+\end{description}
+
+%\subsection{Spectra of complex-valued signals}
+%The \bx{spectrum} of a signal is the magnitude squared 
+%of the Fourier transform of the function.
+%Consider the real signal that is a delayed impulse.
+%Its $Z$-transform is simply $Z$; so the real part is
+%$\cos\omega$, and the imaginary part is $\sin\omega$.
+%The real part is thus an \bx{even function}
+%of frequency
+%and the imaginary part an \bx{odd function}
+%of frequency.
+%This is also true of $Z^2$ and any sum of powers
+%(weighted by real numbers),
+%and thus it is true of any time function.
+%For any real signal, therefore,
+%the Fourier transform has an even real part RE
+%and an imaginary odd part IO.
+%Taking the squared magnitude gives
+%(RE+$i$IO)(RE$-i$IO)= (RE$)^2$ + (IO$)^2$.
+%The square of an even function is obviously
+%even, and the square of an odd function is
+%also even.
+%Thus, because the spectrum of a real-time
+%function is even, its values at plus 
+%frequencies are the same as its values at minus frequencies.
+%In other words, no special meaning should be
+%attached to negative frequencies.
+%This is not so of
+%complex-valued signals.
+%\par
+%Although most signals which arise
+%in applications are real signals,
+%a discussion of correlation and spectra is not mathematically
+%complete without considering
+%\bx{complex-valued signal}s.
+%\sx{signal ! complex-valued}
+%Furthermore, complex-valued signals arise in many different contexts.
+%In seismology, they
+%arise in imaging studies when the space axis is Fourier transformed,
+%i.e.,~when a two-dimensional function $p(t,x)$
+%is Fourier transformed over space to $P(t,k_x)$.
+%More generally,
+%complex-valued signals arise where rotation occurs.
+%For example, consider two vector-component wind-speed 
+%indicators:
+%one pointing north, recording $n_t$, and the
+%other pointing west, recording $w_t$.
+%Now, if we make a complex-valued time series $v_t=n_t+iw_t$,
+%the magnitude and phase angle of the complex numbers
+%have an obvious physical interpretation:
+%$+\omega$ corresponds to rotation
+%in one direction (counterclockwise),
+%and $(-\omega)$ to rotation in the other direction.
+%To see why, suppose $n_t= \cos(\omega_0 t + \phi)$
+%and $w_t= -\sin (\omega_0 t +\phi)$.
+%Then $v_t = e^{-i(\omega_0 t +\phi)}$.
+%The Fourier transform is 
+%\begin{equation}
+%V(\omega) \eq \int_{-\infty}^{+\infty} 
+%		e^{-i(\omega_0 t + \phi)} e^{i\omega t} dt 
+%			\label{eqn:1-5-1}
+%\end{equation}
+%The integrand oscillates and averages out to zero, except
+%for the frequency $\omega=\omega_0$.
+%So the frequency function is a pulse at $\omega=\omega_0$:
+%\begin{equation}
+%V(\omega)   \eq \delta (\omega - \omega _0) e^{-i\phi}
+%			\label{eqn:1-5-2}
+%\end{equation}
+%Conversely, if $w_t$ were $\sin (\omega_0 t + \phi)$,
+%then the frequency function would be a pulse at $-\omega_0$,
+%meaning that the wind velocity vector is rotating the other way.
+%%Other examples of complex time series in geophysics follow:
+%%
+%%\begin{enumerate}
+%%\item
+%%Yielding of the elastic earth to the gravitational 
+%%attraction of the moon, causing local ground tilt.
+%%The east-west
+%%tilt could determine an $x_t$ time series.
+%%The north-south
+%%tilt could determine a $y_t$ time series.
+%%Then $x_t+iy_t$
+%%would tend to have one rotational direction in the northern 
+%%hemisphere and the opposite direction in the southern hemisphere.
+%%\item
+%%Vertical and horizontal seismograph motions,
+%%which could make up a complex time series.
+%%\item
+%%\bxbx{Nutation}{nutation}
+%%of the earth's figure axis about the angular 
+%%momentum axis (called ``\bx{Chandler Wobble}'').
+%%\item
+%%Rotational polarizations of an
+%%electromagnetic wave.
+%%\end{enumerate}
+%
+%\subsection{Time-domain conjugate}
+%A \bx{complex-valued signal}
+%\sx{signal ! complex-valued}
+%such as $e^{i\omega_0 t}$ can be
+%imagined as a
+%\bx{corkscrew},
+%where the real and imaginary parts are
+%plotted on the $x$- and $y$-axes, and time $t$ runs down the axis
+%of the screw.
+%The complex conjugate of this signal reverses the $y$-axis
+%and gives the screw an opposite handedness.
+%\label{'cs.conj'}
+%In $Z$-transform notation,
+%the \bx{time-domain conjugate}
+%\sx{conjugate signal in time-domain}
+%is written
+%\begin{equation}
+%\overline{B}(Z) \eq
+%\overline{b_0} +
+%\overline{b_1} e^{i\omega} +
+%\overline{b_2} e^{i2\omega} + \cdots	\label{eqn:tconj}
+%\end{equation}
+%Now consider the complex conjugate of a frequency function.
+%In $Z$-transform notation this is written
+%\begin{equation}
+%\overline{B(\omega )} \eq
+%\overline{B} \left( {1\over Z} \right) \eq
+%\overline{b_0} +
+%\overline{b_1} e^{-i\omega} +
+%\overline{b_2} e^{-i2\omega} + \cdots 
+%\label{eqn:wconj}
+%\end{equation}
+%To see that it makes a difference in which domain we take a conjugate,
+%contrast the two equations (\ref{eqn:tconj}) and (\ref{eqn:wconj}).
+%The function $\overline{B}({1\over Z}) B(Z)$ is a spectrum,
+%whereas the function $ \overline{b_t} \, b_t$
+%is called an ``\bx{envelope} function.''
+%%\par
+%%For example, given complex-valued $b_t$ vanishing for $t<0$,
+%%the composite filter $B(Z) \bar B(Z)$ is
+%%a causal filter with a real time function,
+%%whereas the filter $B(Z)\bar B(1/Z)$ is noncausal
+%%and also a real-valued function of time.
+%%(The latter filter would turn out to be symmetric in time
+%%only if all $b_t$ were real.)
+%\par
+%You might be tempted to think that $\overline{Z}=1/Z$,
+%but that is true only if $\omega$ is real,
+%and often it is not.
+%
+
+\subsection{Spectral transfer function}
+Filters
+are often used to change the spectra of given data.
+With input $X(Z)$,
+filters $B(Z)$, and output $Y(Z)$, we have
+$Y(Z) = B(Z)X(Z)$ and the Fourier conjugate 
+$\overline{Y}(1/Z) = \overline{B}(1/Z) \overline{X}(1/Z)$.  
+Multiplying these two relations together, we get
+\begin{equation}
+\overline {Y} Y \eq (\overline{B} B)(\overline{X} X)  \nonumber
+\end{equation}
+which says that the spectrum of the input times the spectrum
+of the filter equals the spectrum of the output.
+Filters are often characterized by the shape of their spectra;
+this shape is the same as the
+\bx{spectral ratio}
+of the output over the input:
+\begin{equation}
+\overline{B} B \eq
+{\overline {Y} Y \over \overline{X} X }
+\end{equation}
+
+%\subsection{Crosscorrelation}
+%The concept of \bx{autocorrelation} and spectra is
+%easily generalized to
+%\bxbx{crosscorrelation}{crosscorrelate}
+%and \bxbx{cross-spectra}{cross-spectrum}.
+%\sx{spectrum ! cross}
+%Consider two $Z$-transforms $X(Z)$ and $Y(Z)$.
+%The cross-spectrum $C(Z)$ is defined by
+%\begin{equation}
+%C(Z)  \eq  \overline{X} \left( \frac{1}{Z} \right) \ Y(Z)
+%\label{eqn:1-5-15}
+%\end{equation}
+%The crosscorrelation function is the coefficients $c_k$.
+%If some particular coefficient $c_k$ in $C(Z)$
+%is greater than any of the others,
+%then it is said that the waveform $x_t$ most resembles the waveform $y_t$ 
+%if either $x_t$ or $y_t$
+%is delayed $k$ time units with respect to the other.
+%
+%\subsection{Matched filtering}
+%Figure~\ref{fig:match} shows a
+%\bx{deep-water seismogram}
+%where the bottom is unusually hard.
+%The second signal is the wavelet that results from
+%windowing about the first water-bottom reflection.
+%Notice that the wavelet has a comparatively simple spectrum,
+%its principal feature being that it vanishes at low frequencies
+%and high frequencies.
+%The input has a spectrum that is like that of the wavelet,
+%but multiplied by a fine-toothed \bx{comb}
+%reminiscent of ``cmb5'' in Figure~\ref{fig:spectra}.
+%\activeplot{match}{width=6.0in}{ER}{
+%	Example of matched filtering with water-bottom reflection.
+%	Top shows signals and bottom shows corresponding spectra.
+%	The result was time shifted to best align with the input.
+%	}
+%\par
+%``\bxbx{Matched filtering}{matched filter}''
+%\sx{filter ! matched}
+%is crosscorrelating with a wavelet.
+%Equivalently, it is convolving with the time-reversed wavelet.
+%Matched filtering uses $Y(Z)=F(1/Z)X(Z)$
+%instead of $Y(Z)=F(Z)X(Z)$.
+%The third signal in Figure~\ref{fig:match}
+%shows the data crosscorrelated with the sea-floor reflection.
+%Notice that the output sea-floor reflection is symmetric
+%like an \bx{autocorrelation}
+%function.
+%Later bounces are
+%\bxbx{crosscorrelation}{crosscorrelate}s,
+%but they resemble the autocorrelation.
+%Ideally, alternate water-bottom reflections have alternating
+%\bxbx{polarities}{polarity}.
+%From the figure you can see that matched filtering makes this idealization
+%more apparent.
+%An annoying feature of the matched filter is that it is
+%noncausal, i.e.,~there is an output before there is an input.
+%You can see this in Figure~\ref{fig:match}
+%just before the water-bottom reflection.
+
+\begin{exer}
+\item
+Suppose a wavelet is made up of complex numbers.
+Is the autocorrelation relation $s_k = s_{-k}$ true?
+Is $s_k$ real or complex? Is $S(\omega)$ real or complex?
+%\item
+%If concepts of time and frequency are interchanged, what does 
+%the meaning of spectrum become?
+%\item
+%Suggest a reason why the spectrum of the wavelet
+%in Figure~\ref{fig:match} contains more low-frequency energy than
+%the whole seismogram.
+%\item
+%Suggest a reason why the spectrum of the wavelet
+%in Figure~\ref{fig:match} contains more high-frequency energy than
+%the whole seismogram.
+\end{exer}
+
+\newpage
+\par
+

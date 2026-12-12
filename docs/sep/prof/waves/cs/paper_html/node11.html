@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>FOURIER AND Z-TRANSFORM</TITLE>
+<META NAME="description" CONTENT="FOURIER AND Z-TRANSFORM">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node12.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html167"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html165"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node12.html">Unit circle</A>
+<B> Up:</B> <A NAME="tex2html166"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">Convolution and Spectra</A>
+<B> Previous:</B> <A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html">Fourier sum</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+FOURIER AND Z-TRANSFORM</A>
+</H1>
+<P>
+The frequency function of a pulse at time
+<IMG WIDTH="56" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img50.gif"
+ ALT="$t_n=n\Delta t$"> is
+<IMG WIDTH="105" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img51.gif"
+ ALT="$e^{i\omega n \Delta t} = (e^{i\omega \Delta t})^ n$">.The factor <IMG WIDTH="30" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img52.gif"
+ ALT="$e^{i\omega\Delta t}$"> occurs so often in applied work
+that it has a name:
+<A NAME="eqn:Z">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:Z">&#160;</A><IMG WIDTH="101" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img53.gif"
+ ALT="\begin{displaymath}
+Z \eq e^{i\omega \, \Delta t}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+With this <I>Z</I>, the pulse at time <I>t</I><SUB><I>n</I></SUB> is compactly represented as <I>Z</I><SUP><I>n</I></SUP>.
+The variable <I>Z</I> makes
+<B>Fourier transform</B>s
+look like polynomials,
+the subject of a literature called
+``<B><I>Z</I>-transform</B>s.''
+The <I>Z</I>-transform is a variant form of the Fourier transform
+that is particularly useful for time-discretized (sampled) functions.
+<P><P>
+From the definition (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html#eqn:Z">20</A>), we have
+<IMG WIDTH="73" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img54.gif"
+ ALT="$Z^2=e^{i\omega 2\Delta t }$">, 
+<IMG WIDTH="73" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img55.gif"
+ ALT="$Z^3=e^{i\omega 3\Delta t }$">,etc.
+Using these equivalencies,
+equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html#eqn:3">19</A>) becomes
+<A NAME="eqn:4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4">&#160;</A><IMG WIDTH="275" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img56.gif"
+ ALT="\begin{displaymath}
+B(\omega) \eq
+B(\omega (Z)) \eq
+\sum_n \ b_n \ Z^n\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html169"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node12.html#SECTION00131000000000000000">
+Unit circle</A>
+<LI><A NAME="tex2html170"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node13.html#SECTION00132000000000000000">
+Differentiator</A>
+<LI><A NAME="tex2html171"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html#SECTION00133000000000000000">
+Gaussian examples</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html167"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html165"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node12.html">Unit circle</A>
+<B> Up:</B> <A NAME="tex2html166"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">Convolution and Spectra</A>
+<B> Previous:</B> <A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html">Fourier sum</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,133 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Bandlimited noise </TITLE>
+<META NAME="description" CONTENT="Bandlimited noise ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html148"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html142"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">TIME-STATISTICAL RESOLUTION</A>
+<B> Up:</B> <A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html">FT OF RANDOM NUMBERS</A>
+<B> Previous:</B> <A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html">FT OF RANDOM NUMBERS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00121000000000000000">
+Bandlimited noise </A>
+</H2>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node10.html#fig:shift">5</A> shows bursts of 25 random numbers at various shifts,
+and their Fourier transforms.
+You can think of either side of the figure as the time domain
+and the other side as the frequency domain.
+I like to think of the left side as the Fourier domain and the right
+side as the signals.
+Then the signals seem to be sinusoids of a constant frequency
+(called the ``center&quot; frequency)
+and of an amplitude that is modulated at a slower rate
+(called the ``<B>beat</B>'' frequency).
+Observe that the center frequency is
+related to the <EM>location</EM> of the random bursts,
+and that the beat frequency
+is related to the <EM>bandwidth</EM> of the noise burst.<P><CENTER>
+<A NAME="fig:shift">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/shift.gif" width=450 ALT = "shift"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/shift.gif">shift</A>
+<BR>
+Figure 5</STRONG> 
+	Shifted, zero-padded random numbers
+	in bursts of 25 numbers.
+	Left and right related by cosine transform.
+1
+<BR>
+ <A HREF="../Gif/shift_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+You can also think of Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node10.html#fig:shift">5</A> as having one-sided
+frequency functions on the left, and the right side
+as being the <EM>real part</EM> of the signal.
+The real parts are cosinelike, whereas the imaginary parts
+(not shown) are sinelike and have the same envelope function
+as the cosinelike part.
+<P><P>
+You might have noticed that the bottom plot in 
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node10.html#fig:shift">5</A>,
+which has Nyquist-frequency modulated beats,
+seems to have about
+twice as many beats as the two plots above it.
+This can be explained as an end effect.
+The noise burst near the <B>Nyquist</B> frequency
+is really twice as wide as shown,
+because it is mirrored about the Nyquist frequency
+into negative frequencies.
+Likewise, the top figure is not modulated at all,
+but the signal itself has a frequency
+that matches the beats on the bottom figure.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html148"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html142"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">TIME-STATISTICAL RESOLUTION</A>
+<B> Up:</B> <A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html">FT OF RANDOM NUMBERS</A>
+<B> Previous:</B> <A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html">FT OF RANDOM NUMBERS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

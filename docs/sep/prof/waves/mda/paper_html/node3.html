@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>DATA RESTORATION</TITLE>
+<META NAME="description" CONTENT="DATA RESTORATION">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node4.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html31"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node4.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">Multidimensional deconvolution examples</A>
+<B> Previous:</B> <A NAME="tex2html28"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html">2-D MODELING AND DECON</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+DATA RESTORATION</A>
+</H1>
+<P>
+Figures
+<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node3.html#fig:herr-hole-fill">8</A>-<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node3.html#fig:WGstack-hole-fill">11</A>
+demonstrate the success
+and lack of success of a process
+to replace missing data
+by data of the correct spectrum.
+Although real data is always better than synthetic data,
+especially synthetic data produced with
+a primitive theory involving only spectra,
+the fact is that synthetic data is
+often better than zero data.
+<P><P>
+In geophysical parameter fitting (inversion)
+you would not want to fit parameters to synthetic data,
+but in imaging processes like migration,
+synthetic data is better than zero data.
+This would be true for Figure <A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node3.html#fig:WGstack-hole-fill">11</A>.
+<P><P><CENTER>
+<A NAME="fig:herr-hole-fill">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/herr-hole-fill.gif" width=450 height=131 ALT = "herr-hole-fill"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/herr-hole-fill.gif">herr-hole-fill</A>
+<BR>
+Figure 8</STRONG> 
+	The herringbone texture is a patchwork of two textures.
+	We notice that data missing from the hole tends
+	to fill with the texture at the edge of the hole.
+	The spine of the herring fish, however, is not modeled at all.
+<P>
+<BR>
+<A HREF="http://sepwww.stanford.edu/our/cgi-bin/sergey/blinker.pl/++/Gif/herr-hole-fill/"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/movie.gif"></A>  <A HREF="../Gif/herr-hole-fill_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P><CENTER>
+<A NAME="fig:brick-hole-fill">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/brick-hole-fill.gif" width=450 height=131 ALT = "brick-hole-fill"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/brick-hole-fill.gif">brick-hole-fill</A>
+<BR>
+Figure 9</STRONG> 
+	The brick texture has a mortar part
+	(both vertical and horizontal joins) and a brick surface part.
+	These three parts enter the empty area
+	but do not end where they should.
+<P>
+<BR>
+<A HREF="http://sepwww.stanford.edu/our/cgi-bin/sergey/blinker.pl/++/Gif/brick-hole-fill/"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/movie.gif"></A>  <A HREF="../Gif/brick-hole-fill_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P><CENTER>
+<A NAME="fig:ridges-hole-fill">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/ridges-hole-fill.gif" width=450 height=131 ALT = "ridges-hole-fill"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/ridges-hole-fill.gif">ridges-hole-fill</A>
+<BR>
+Figure 10</STRONG> 
+	The theoretical model
+	is a poor fit to the ridge data
+	since the prediction must try to match ridges
+	of all possible orientations.
+	This data requires a broader theory which incorporates
+	the possibility of nonstationarity (space variable slope).
+<P>
+<BR>
+<A HREF="http://sepwww.stanford.edu/our/cgi-bin/sergey/blinker.pl/++/Gif/ridges-hole-fill/"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/movie.gif"></A>  <A HREF="../Gif/ridges-hole-fill_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P><CENTER>
+<A NAME="fig:WGstack-hole-fill">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/WGstack-hole-fill.gif" width=450 height=262 ALT = "WGstack-hole-fill"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/WGstack-hole-fill.gif">WGstack-hole-fill</A>
+<BR>
+Figure 11</STRONG> 
+	Filling the missing seismic data.
+	The imaging process known as ``migration'' would
+	suffer diffraction artifacts in the gapped data
+	that it would not suffer on the restored data.
+<P>
+<BR>
+<A HREF="http://sepwww.stanford.edu/our/cgi-bin/sergey/blinker.pl/++/Gif/WGstack-hole-fill/"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/movie.gif"></A>  <A HREF="../Gif/WGstack-hole-fill_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html31"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node4.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">Multidimensional deconvolution examples</A>
+<B> Previous:</B> <A NAME="tex2html28"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html">2-D MODELING AND DECON</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

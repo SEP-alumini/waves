@@ -1,0 +1,274 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Resolution and random signals</TITLE>
+<META NAME="description" CONTENT="Resolution and random signals">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node24.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">TIME-FREQUENCY RESOLUTION</A>
+<B> Up:</B> <A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>Resolution and random signals</H1>
+<A NAME="paper:rand">&#160;</A>
+<A NAME="tex2html1"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/footnode.html#8"><SUP><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/foot_motif.gif"></SUP></A>The
+accuracy of measurements on observed signals
+is limited not only by practical realities,
+but also by certain fundamental principles.
+The most famous example included in this chapter
+is the <B>time-bandwidth</B> product
+in Fourier-transformation theory,
+called the ``<B>uncertainty principle</B>.''
+<P><P>
+Observed signals often look random
+and are often modeled by filtered random numbers.
+In this chapter we will see many examples of signals
+built from random numbers
+and discover how the nomenclature of statistics applies
+to them.
+Fundamentally, this chapter characterizes ``<B>resolution</B>,''
+resolution of frequency and arrival time,
+and the statistical resolution of signal amplitude and power
+as functions of time and frequency.
+<P><P>
+We will see <IMG WIDTH="22" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img1.gif"
+ ALT="$\sqrt{n}$"> popping up everywhere.
+This <IMG WIDTH="22" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img1.gif"
+ ALT="$\sqrt{n}$"> enters our discussion when we look at spectra
+of signals built from random numbers.
+Also, signals that are theoretically uncorrelated
+generally appear to be weakly correlated
+at a level of <IMG WIDTH="37" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img2.gif"
+ ALT="$1/\sqrt{n}$">, where <I>n</I>
+is the number of independent points in the signal.
+<P><P>
+Measures of resolution
+(which are variously called
+<B>variance</B>s,
+<B>tolerance</B>s,
+uncertainties,
+<B>bandwidth</B>s,
+<B>duration</B>s,
+<B>spread</B>s,
+<B>rise time</B>s,
+spans, etc.)
+often interact with one another, so that
+experimental change to reduce one
+must necessarily increase another or some combination of the others.
+In this chapter we examine basic cases
+where such conflicting interactions occur.
+<P><P>
+To avoid confusion I introduce the unusual notation <IMG WIDTH="10" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img3.gif"
+ ALT="$\Lambda$">where <IMG WIDTH="11" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img4.gif"
+ ALT="$\Delta$"> is commonly used.
+Notice that the letter <IMG WIDTH="10" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img3.gif"
+ ALT="$\Lambda$"> resembles the letter <IMG WIDTH="11" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img4.gif"
+ ALT="$\Delta$">,and <IMG WIDTH="10" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img3.gif"
+ ALT="$\Lambda$"> connotes length without being confused with wavelength.
+Lengths on the time and frequency axes are defined as follows:
+<PRE><TT>
+		<I>dt</I>, <I>df</I> 		mesh intervals in time and frequency
+		<IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img5.gif"
+ ALT="$\Delta t$">, <IMG WIDTH="21" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img6.gif"
+ ALT="$\Delta f$"> 		mesh intervals in time and frequency
+		<IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img7.gif"
+ ALT="$\Delta T$"> <IMG WIDTH="23" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img8.gif"
+ ALT="$\Delta F$"> 		extent of time and frequency axis
+		<IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$">, <IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img10.gif"
+ ALT="$\Lambda F$"> time duration and     spectral <B>bandwidth</B> of a signal
+</TT></PRE>
+<P><P>
+There is no mathematically tractable
+and universally acceptable definition
+for time span <IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$">and <B>spectral bandwidth</B> <IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img10.gif"
+ ALT="$\Lambda F$">.A variety of defining equations are easy to write,
+and many are in general use.
+The main idea is that the time span
+<IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$"> or the frequency span <IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img10.gif"
+ ALT="$\Lambda F$">should be able to include most of the energy
+but need not contain it all.
+The time duration of a damped exponential function is infinite
+if by duration we mean the span of nonzero function values.
+However, for practical purposes
+the time span is generally defined as the time required
+for the amplitude to decay to <I>e<SUP>-1</SUP></I> of its original value.
+For many functions the span is defined
+by the span between points
+on the time or frequency axis
+where the curve (or its envelope) drops to half of the maximum value.
+Strange as it may sound,
+there are certain concepts about the behavior of
+<IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$"> and
+<IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img10.gif"
+ ALT="$\Lambda F$">that seem appropriate for ``all'' mathematical choices
+of their definitions,
+yet these concepts can be proven only for special choices.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html#SECTION00110000000000000000">
+TIME-FREQUENCY RESOLUTION</A>
+<UL>
+<LI><A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node3.html#SECTION00111000000000000000">
+A misinterpretation of the uncertainty principle</A>
+<LI><A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node4.html#SECTION00112000000000000000">
+Measuring the time-bandwidth product</A>
+<LI><A NAME="tex2html39"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node5.html#SECTION00113000000000000000">
+The uncertainty principle in physics</A>
+<LI><A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node6.html#SECTION00114000000000000000">
+Gabor's proof of the uncertainty principle</A>
+<LI><A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node7.html#SECTION00115000000000000000">
+My rise-time form of the uncertainty principle</A>
+<UL>
+<LI><A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node8.html#SECTION00115100000000000000">
+Proof</A>
+</UL>
+</UL>
+<LI><A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html#SECTION00120000000000000000">
+FT OF RANDOM NUMBERS</A>
+<UL>
+<LI><A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node10.html#SECTION00121000000000000000">
+Bandlimited noise </A>
+</UL>
+<LI><A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html#SECTION00130000000000000000">
+TIME-STATISTICAL RESOLUTION</A>
+<UL>
+<LI><A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node12.html#SECTION00131000000000000000">
+Ensemble</A>
+<LI><A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node13.html#SECTION00132000000000000000">
+Expectation and variance</A>
+<LI><A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node14.html#SECTION00133000000000000000">
+Probability and independence</A>
+<LI><A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node15.html#SECTION00134000000000000000">
+Sample mean</A>
+<LI><A NAME="tex2html50"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html#SECTION00135000000000000000">
+Variance of the sample mean</A>
+</UL>
+<LI><A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html#SECTION00140000000000000000">
+SPECTRAL FLUCTUATIONS</A>
+<UL>
+<LI><A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html#SECTION00141000000000000000">
+Paradox: large n vs. the ensemble average</A>
+<LI><A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node19.html#SECTION00142000000000000000">
+An example of the bandwidth/reliability tradeoff</A>
+<LI><A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node20.html#SECTION00143000000000000000">
+Spectral estimation</A>
+</UL>
+<LI><A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html#SECTION00150000000000000000">
+CROSSCORRELATION AND COHERENCY</A>
+<UL>
+<LI><A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node22.html#SECTION00151000000000000000">
+Correlation</A>
+<LI><A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node23.html#SECTION00152000000000000000">
+Coherency</A>
+</UL></UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">TIME-FREQUENCY RESOLUTION</A>
+<B> Up:</B> <A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

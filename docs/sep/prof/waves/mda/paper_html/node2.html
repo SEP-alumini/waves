@@ -1,0 +1,249 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>2-D MODELING AND DECON</TITLE>
+<META NAME="description" CONTENT="2-D MODELING AND DECON">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node3.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html25"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html23"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html17"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html26"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node3.html">DATA RESTORATION</A>
+<B> Up:</B> <A NAME="tex2html24"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">Multidimensional deconvolution examples</A>
+<B> Previous:</B> <A NAME="tex2html18"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">Multidimensional deconvolution examples</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+2-D MODELING AND DECON</A>
+</H1>
+<P><P>
+This chapter shows many examples to give some feeling
+for multidimensional spectra, deconvolution, and modeling.
+In each of Figures 
+<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html#fig:wood">2</A>-<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html#fig:WGstack">7</A>
+we see three panels.
+The left panel is a two-dimensional data set
+which is an image of something that might be familiar.
+Let this data <I>d</I>(<I>x</I>,<I>y</I>) have <B>Fourier Transform</B>
+<I>D</I>(<I>k</I><SUB><I>x</I></SUB>,<I>k</I><SUB><I>y</I></SUB>).
+<P><P>
+Define noise <I>n</I>(<I>x</I>,<I>y</I>) to be a plane of random numbers.
+In Fourier space,
+these numbers are
+<I>N</I>(<I>k</I><SUB><I>x</I></SUB>,<I>k</I><SUB><I>y</I></SUB>).
+Now compute an amplitude spectrum by smoothing
+<IMG WIDTH="157" HEIGHT="29" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/img1.gif"
+ ALT="$A=\sqrt{\overline{N(k_x,k_y)} N(k_x,k_y})$">.Using this noise we compute the synthetic data in the center frame.
+It has the 2-D spectrum <IMG WIDTH="40" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/img2.gif"
+ ALT="$N\times A$">which is the same 2-D
+<EM>amplitude</EM>
+spectrum of the given data
+but a different
+<EM>phase</EM>
+spectrum.
+<P><P>
+For each illustration, notice the similarities
+and differences between the real data and the synthetic data.
+<P><P>
+The rightmost frame has Fourier Transform <I>D</I>/<I>A</I>,
+the original data with its spectrum divided out.
+What we see is called ``deconvolved data''.
+It is also called ``<B>prediction error</B>''.
+Theoretically, its output is ``white''.
+Actually its spectrum is only approximately white
+because the spectrum is smoothed before it is
+divided out.
+(The name prediction error derives from a simple model
+that can be applied to all data.  This simple model
+is that all data can be modeled as white noise into a filter
+where the filter has a spectrum that is a smoothed version
+of that of the data.)
+<P><P><CENTER>
+<A NAME="fig:granite">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/granite.gif" width=450 height=131 ALT = "granite"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/granite.gif">granite</A>
+<BR>
+Figure 1</STRONG> 
+ Synthetic granite matches the training image quite well.
+ The prediction error is large at crystal grain boundaries
+ and almost seems to outline the grains.
+<P>
+<BR>
+ <A HREF="../Gif/granite_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P><CENTER>
+<A NAME="fig:wood">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/wood.gif" width=450 height=131 ALT = "wood"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/wood.gif">wood</A>
+<BR>
+Figure 2</STRONG> 
+ Synthetic wood grain has too little white.
+ This is because of the nonsymmetric brightness histogram of natural wood.
+ Again, the deconvolution looks random as expected.
+<P>
+<BR>
+ <A HREF="../Gif/wood_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P><CENTER>
+<A NAME="fig:herr">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/herr.gif" width=450 height=131 ALT = "herr"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/herr.gif">herr</A>
+<BR>
+Figure 3</STRONG> 
+ A banker's suit (left).  A student's suit (center).  My suit (right).
+ The deconvolution is large where the weave changes direction
+ (herring bone spine).
+<P>
+<BR>
+ <A HREF="../Gif/herr_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P><CENTER>
+<A NAME="fig:basket">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/basket.gif" width=450 height=127 ALT = "basket"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/basket.gif">basket</A>
+<BR>
+Figure 4</STRONG> 
+ Basket weave.
+ The synthetic data fails to segregate the two dips into a checkerboard pattern.
+ The deconvolution looks structured.
+<P>
+<BR>
+ <A HREF="../Gif/basket_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P><CENTER>
+<A NAME="fig:brick">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/brick.gif" width=450 height=127 ALT = "brick"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/brick.gif">brick</A>
+<BR>
+Figure 5</STRONG> 
+ Brick.
+ Synthetic brick edges are everywhere
+ and do not enclose blocks containing a fixed color.
+ PEF output highlights the mortar.
+<P>
+<BR>
+ <A HREF="../Gif/brick_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P><CENTER>
+<A NAME="fig:ridges">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/ridges.gif" width=450 height=127 ALT = "ridges"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/ridges.gif">ridges</A>
+<BR>
+Figure 6</STRONG> 
+ Ridges.
+ A spectacular failure of the stationarity assumption.
+ All dips are present but in different locations.
+ The ridges have been sharpened by the deconvolution.
+<P>
+<BR>
+ <A HREF="../Gif/ridges_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P><CENTER>
+<A NAME="fig:WGstack">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/WGstack.gif" width=450 height=262 ALT = "WGstack"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/mda/Gif/WGstack.gif">WGstack</A>
+<BR>
+Figure 7</STRONG> 
+ Gulf of Mexico seismic section, modeled, and deconvolved.
+ Do you see any drilling prospects in the synthetic data?
+ The deconvolution suppresses the strong horizontal
+ layering giving a better view of the hyperbolas.
+<P>
+<BR>
+ <A HREF="../Gif/WGstack_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html25"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html23"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html17"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html26"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node3.html">DATA RESTORATION</A>
+<B> Up:</B> <A NAME="tex2html24"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">Multidimensional deconvolution examples</A>
+<B> Previous:</B> <A NAME="tex2html18"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node1.html">Multidimensional deconvolution examples</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

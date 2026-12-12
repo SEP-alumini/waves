@@ -1,0 +1,1205 @@
+  %\ ref  \ref \ref
+
+\chapter{Waves in layered media}
+\label{paper:c8}
+
+The gravitational stratification of the earth
+arouses our interest in \bx{layered media}.
+There are many kinds of waves that can exist.
+Here we study waves without assuming
+knowledge of physics and differential equations.
+We use only assumptions about the general principles of delay,
+continuity, and \bx{energy conservation}.
+The results are directly applicable to sound waves,
+water waves,
+light in thin films,
+normal incident elastic waves of both
+pressure and shear type,
+electromagnetic waves,
+transmission lines, and
+electrical ladder networks.
+This chapter seems to concern itself only with
+vertically incident waves.
+Actually, with certain precautions, the theory
+here applies to the set of all waves with
+a fixed \bx{Snell parameter} $p=\sin\theta/v$.
+
+\par
+A lengthier version of this chapter appears
+in chapter 8
+in my book \bx{Fundamental of Geophysical Data Processing} (\bx{FGDP})
+(available on the web).
+The lengthier web version also presents the solution to the more
+practical problem,
+to deduce the reflection coefficients given the observed waves.
+
+\section{REFLECTION AND TRANSMISSION COEFFICIENTS}
+
+Consider two halfspaces (deep ocean on top of earth, for example).
+If a wave of unit amplitude is incident onto the boundary,
+there is a \bx{transmitted wave}
+of amplitude $t$ and a \bx{reflected wave} of
+amplitude $c$ as depicted in Figure~\ref{fig:8-1}.
+
+\activesideplot{8-1}{width=4in}{NR}{Waves incident, reflected $c$,
+	and transmitted $t$ at an interface.}
+
+A very simple relationship exists between
+$t$ and $c$.
+The wave amplitudes have a physical meaning
+of something like pressure,
+material displacement, traction,
+or tangential electric or magnetic fields.
+These physical variables must
+be the same value on either side of the boundary.
+This means the transmitted wave must equal
+the sum of the incident plus reflected waves.
+\begin{eqnarray}
+t  & = & 1 + c  \label{eqn:8-1-1} \\
+t' & = & 1 + c' \label{eqn:8-1-2}
+\end{eqnarray}
+
+\noindent
+The \bx{reflection coefficient} $c$ may be positive or negative
+so the \bx{transmission coefficient} $t$ may be greater than unity.
+It may seem surprising that $t$ can be greater than unity.
+This does not violate any physical laws.
+At the seashore we see waves approaching the shore
+and they get larger as they arrive.
+Energy is not determined by wave height alone.
+Energy is equal to the squared wave amplitude
+multiplied by a proportionality factor $Y$
+depending upon the medium in which the wave is measured.
+If we denote the factor of the top medium
+by $Y_1$ and the bottom by $Y_2$,
+then the statement that the energy before
+incidence equals the energy after incidence is
+\begin{equation}
+Y_2 1^2 \eq Y_2 c^2 + Y_1 t^2  \label{eqn:8-1-3}
+\end{equation}
+solving for $c$ leads us to
+\begin{eqnarray}
+0 & = & -Y_2 + Y_2 c^2 + Y_1(1 + c)^2 \nonumber \\
+0 & = &  Y_2 (c - 1)   + Y_1(1 + c)   \nonumber \\
+0 & = & (Y_2 + Y_1)c  + (Y_1 - Y_2)    \nonumber \\
+c & = & {Y_2 - Y_1 \over Y_2 + Y_1}   \label{eqn:8-1-4}
+\end{eqnarray}
+ 
+\noindent In acoustics the up- and downgoing
+wave variables may be normalized to either
+pressure or velocity.
+When they measure velocity,
+the scale factor multiplying velocity
+squared is called the \bx{impedance} $I$.
+When they measure pressure,
+the scale factor is called the \bx{admittance} $Y$.
+
+\par
+The wave $c'$ which reflects when energy is 
+incident from the other side is obtained
+from (\ref{eqn:8-1-4}) if $Y_1$ and $Y_2$ are
+interchanged.  Thus
+\begin{equation}
+c' \eq -c  \label{eqn:8-1-5}
+\end{equation}
+ 
+\par
+A perfectly reflecting interface
+is one which does not allow energy through.
+This comes about not only when $t = 0$
+or $c = -1$,
+but also when $t = 2$ or $c = +1$.
+To see this,
+note that on the left in Figure~\ref{fig:8-1}
+\begin{eqnarray}
+\mbox{Energy transmitted} \over \mbox{Energy incident}
+& = & {Y_1 t^2 \over Y_2 1^2} \eq {Y_1 \over Y_2}
+      \left( 1 + {Y_2 - Y_1 \over Y_1 + Y_2} \right) ^2 \nonumber \\
+& = & {Y_1 \over Y_2} \left( {2 \; Y_2 \over Y_1 + Y_2} \right) ^2
+  \eq   {4 \; {Y_1} \; {Y_2} \over (Y_1 + Y_2)^2} \label{eqn:8-1-6}
+\end{eqnarray}
+
+\noindent Equation (\ref{eqn:8-1-6}) says that 100 percent
+of the incident energy is transmitted when $Y_1 = Y_2$,
+but the percentage of transmission is very small when
+$Y_1$ and $Y_2$ are very different.
+
+%\par
+%A word of caution:  Occasionally special applications
+%are described by authors who do not define reflection
+%and transmission coefficients in terms of some
+%variable which is continuous at a boundary.
+%This is usually an oversight which unfortunately
+%obscures the relationship of the special application
+%to wave theory in general and this chapter in particular.
+%It is almost never an essential feature of the
+%special application that $t \not= 1 + c$ but
+%just a result of an unwise choice of variables in
+%the description.
+%For example,
+%material density is an unwise variable in acoustics
+%because it suffers a discontinuity at a material boundary.
+%Pressure or normal velocity are better descriptors 
+%of wave strength.
+\par
+
+Ordinarily there are two kinds of variables used 
+to describe waves,
+and both of these can be continuous at a material discontinuity.
+One is a scalar like pressure,
+tension, voltage, potential,
+stress, or temperature.
+The other is a vector which we use the vertical component.
+Examples of the latter are velocity,
+stretch, electric current, dislacement,
+and heat flow.
+Occasionally a wave variable is a \bx{tensor}.
+When a \bx{boundary condition} is the vanishing of one of the
+motion components,
+then the boundary is often said to be rigid.
+When it is the pressure or potential which vanishes,
+then the boundary is often said to be free.
+Rigid and free boundaries reflect waves with unit 
+magnitude reflection coefficients.
+\par
+
+A goal here is to establish fundamental
+mathematical properties of waves in layers while minimizing
+specialization to any particular physical type of waves.
+Each physical problem has its own differential equations.
+These equations are Fourier transformed over $x$ and $y$
+leading to coupled ordinary differential equations in depth $z$.
+This analytical process is explained in more detail in FGDP.
+The next step is an \bx{eigenvector} analysis
+that relates the physical variables
+to our abstract up- and down-going waves $U$ and $D$.
+In order to better understand boundary conditions
+we will examine one concrete example, acoustic waves.
+
+\par
+In acoustics we have \bx{pressure} $P$ 
+and vertical component of \bx{parcel velocity} $W$
+(not to be confused with wave velocity $v$).
+The acoustic pressure $P$ is the sum of $U$ and $D$.
+Vertical velocity $W$ obviously changes sign when
+the $z$ axis changes sign (interchange of up and down)
+and that accounts for the minus sign in the definition of $W$.
+(The eigenvector analysis provides us with
+the scaling factor $Y$.)
+\begin{eqnarray}
+P & = & D + U     \label{eqn:8-1-8a} \\
+W & = & (D - U)Y  \label{eqn:8-1-8b}
+\end{eqnarray}
+%Obviously an additional common factor
+%could be introduced into both $P$ and $W$.
+These definitions are easily inverted.
+\begin{eqnarray}
+D & = & {P + W/Y \over 2} \label{eqn:8-1-7a} \\
+U & = & {P - W/Y \over 2} \label{eqn:8-1-7b}
+\end{eqnarray}
+
+%\par
+%For what follows, we do not really need to know where the scale
+%factor $Y$ comes from, but here is an indication.
+%Work done is pressure $P$ times velocity $W$.
+%Consider a single wave, say a downgoing wave with zero upgoing wave.
+%Kinetic energy is proportional to $I W^2$.
+%Potential energy is proportional to $YP^2$.
+%It is generally known in mechanics that the time average
+%of the kinetic energy equals that of the potential energy
+%so $I W^2 = YP^2$ and hence the ratio $W^2/P^2=Y/I$.
+%Embarassingly,
+%I have no elementary explanation why
+%the the impedance $I$ of a material is the 
+%inverse of its admittance $Y = 1/I$.
+%(It follows from an eigen vector analysis,
+%but I was hoping for a much simpler conceptual reason.)
+%Anyway, given that $W^2/P^2=Y/I$ and $Y = 1/I$,
+%it follows that that $Y$ is the proper scaling factor
+%in equation (\ref{eqn:8-1-8b}).
+
+
+\par
+For sound waves in the ocean,
+the sea surface is nearly a perfect reflector
+because of the great contrast between air and water.
+If this interface is idealized to a perfect reflector,
+then it is a free surface.
+Since the pressure vanishes on a free surface,
+we have $D = -U$ at the surface 
+so the reflection coefficient is $-1$ as shown in Figure~\ref{fig:8-2}.
+\activesideplot{8-2}{width=4in}{NR}{A waveform $R(Z)$ reflecting
+	at the surface of the sea.  Pressure equal to $U + D$
+	vanishes at the surface.  The vertical velocity of the
+	surface is proportional to $D - U$.  Theoretically,
+	waves are observed by measuring $W$ at the surface.
+	}
+In principle we should measure velocity $W$ at the water surface.
+In practice, we generally measure pressure $P$ a few meters below
+the free surface.
+
+\par
+The pressure normally vanishes at the sea surface, 
+but if we wish to initiate an impulsive disturbance,
+the pressure may momentarily take on some other value,
+say 1.
+This 1 denotes a constant function of frequency
+which is an impulsive function of time at $t=0$.
+Ensuing waves are depicted in Figure~\ref{fig:8-3}
+where the upcoming wave $-R(Z)$ is a consequence of
+both the downgoing 1 and the downgoing $+R(Z)$.
+The vertical component of velocity $W$
+of the sea surface due to the source
+and to the resulting acoustic wave is $D - U = 1 + 2R(Z)$.
+
+\activesideplot{8-3}{width=4in}{NR}{An initial downgoing disturbance
+	1 results in a later upgoing reflected wave $-R(Z)$ which
+	reflects back down as $R(Z)$.  The pressure at the
+	surface is $D + U = 1 + R - R = 1$.}
+
+\begin{exer}
+
+\item In a certain application continuity is expressed
+by saying that $D-U$ is the same on either side of
+the interface.  This implies that $t = 1 - c$.
+Derive an equation like (\ref{eqn:8-1-4}) for the
+reflection coefficient in terms of the admittance $Y$.
+
+\item What are reflection and transmission coefficients
+in terms of the impedance $I$?
+(Clear fractions from your result.)
+
+\item From the principle of energy conservation we
+showed that $c' = -c$.  It may also be deduced
+from time reversal.  To do this, copy Figure~\ref{fig:8-1}
+with arrows reversed.  Scale and linearly superpose various
+figures in an attempt to create a situation where a
+figure like the right-hand side of Figure~\ref{fig:8-1}
+has $-c'$ for the reflected wave.
+({\sc hint}: Draw arrows at normal incidence.)
+\end{exer}
+
+\section{THE LAYER MATRIX}
+\sx{layer matrix}
+
+\def\A{\sqrt{Z}}
+
+Consider a layer with waves \bx{reverberating} in it
+as shown in Figure~\ref{fig:8-4}. 
+\activesideplot{8-4}{width=4in}{NR}{Some rays corresponding
+	to resonance in a layer.
+	}
+Let the delay operator $Z$ refer to the time delay of a travel path
+across the layer and back again.
+The wave seen above the layer
+is an \bx{infinite sequence} that is expressible as a simple denominator
+(because $1+X+X^2+X^3+\cdots = 1/(1-X)$).
+\begin{eqnarray*}
+t_2 t_1 [1 + c_1 c^{'}_{2}Z + (c_1 c^{'}_{2})^2 Z^2 + \cdots ]
+\eq {t_2 t_1 \over 1 - c_1 c^{'}_{2}Z} 
+\end{eqnarray*}
+
+\noindent It is no accident that the infinite
+series may be summed.
+We will soon see that for $n$ layers the waves,
+which are of infinite duration,
+may be expressed as simple polynomials of degree $n$.
+We consider many layers and the general problem
+of determining waves given reflection coefficients.
+
+\par
+Equation (\ref{eqn:8-2-1}) relates to
+Figure~\ref{fig:8-5} and shows how from the waves
+$U$ and $D'$ we extrapolate into the future
+to get $U'$ and $D$.
+
+\activesideplot{8-5}{width=3.0in}{NR}{Waves incident and
+	reflected from an interface.}
+
+\begin{eqnarray}
+U' & = & tU + c'D' \nonumber \\
+D  & = & cU + t'D' \label{eqn:8-2-1}
+\end{eqnarray}
+
+Let us rearrange (\ref{eqn:8-2-1}) to get $U'$ and $D'$
+on the right and $U$ and $D$ on the left
+to get an equation
+which extrapolates from the primed medium to the unprimed medium.
+We get
+\begin{eqnarray*}
+- tU \quad \quad & = & -U' + c'D' \\
+- cU + D         & = & \qquad \quad t'D'
+\end{eqnarray*}
+
+\noindent Arrange to matrix form
+\begin{eqnarray*}
+  \left[
+\begin{array}{ll}
+  -t & 0 \\
+  -c & 1 \end{array} \right]
+\; \left[
+\begin{array}{c}
+  U \\
+  D \end{array} \right]
+\eq \left[
+\begin{array}{rl}
+ -1 & c' \\
+  0 & t' \end{array} \right]
+\; \left[
+\begin{array}{c}
+ U \\
+ D \end{array} \right]'
+\end{eqnarray*}
+
+\noindent Premultiply by the inverse of the left-hand matrix
+\begin{eqnarray*}
+  \left[
+      \begin{array}{c}
+        U \\
+        D \end{array} \right]
+& = & {1 \over -t} \left[
+      \begin{array}{lr}
+        1 &  0 \\
+        c & -t \end{array} \right]
+\; \left[
+      \begin{array}{rl}
+        -1 & c' \\
+         0 & t' \end{array} \right]
+\; \left[
+      \begin{array}{c}
+        U \\
+        D \end{array} \right]' \\
+& = & {1 \over -t} \left[
+     \begin{array}{lc}
+      -1 & c' \\
+      -c & cc' - tt' \end{array} \right]
+\; \left[
+      \begin{array}{c}
+        U \\
+        D \end{array} \right]'
+\end{eqnarray*}
+
+\noindent getting a result we want,
+an equation to extrapolate the infinitesimal distance
+from the bottom of one layer to the top of the next.
+\begin{equation}
+  \left[
+\begin{array}{c}
+  U \\
+  D \end{array} \right]
+\eq {1 \over t} \left[
+\begin{array}{cc}
+ 1 & c \\
+  c & 1 \end{array} \right]
+\; \left[
+\begin{array}{c}
+  U \\
+  D \end{array} \right]' \label{eqn:8-2-2}
+\end{equation}
+
+\par
+Now we consider a layered medium
+where each layer has the same travel-time thickness [\bx{Goupillaud} medium].
+Presumably, any continuously variable medium
+can be approximated this way.
+Examine the definitions in the layered medium in Figure~\ref{fig:8-6}.
+\activesideplot{8-6}{width=3.5in}{NR}{Goupillaud-type layered medium
+	(layers have equal travel time).}
+For this arrangement of layers, (\ref{eqn:8-2-2})
+may be written
+\begin{eqnarray*}
+  \left[
+\begin{array}{c}
+  U \\
+  D \end{array} \right]_{k+1}
+\eq {1 \over t_k} \left[
+\begin{array}{ll}
+  1    & c_k \\
+  c_k  & 1   \end{array} \right]
+\; \left[
+\begin{array}{c}
+  U \\
+  D \end{array} \right]'_{k} \nonumber
+\end{eqnarray*}
+Let $Z = e^{i\omega T}$ where $T$, the two-way travel time,
+equals the data sampling interval.
+Clearly,
+multiplication by $\A$ is equivalent to delaying
+a function by $T/2$, 
+the travel time across a layer.
+This gives in the $k$th layer a relation between
+primed and unprimed waves.
+\begin{equation}
+  \left[
+\begin{array}{l}
+  U \\
+  D  \end{array}  \right]'_k
+\eq \left[
+\begin{array}{cc}
+  1/\A & 0  \\
+  0    & \A \end{array}  \right]
+\; \left[
+\begin{array}{c}
+  U \\
+  D \end{array} \right]_k \label{eqn:8-2-3}
+\end{equation}
+
+\noindent Inserting (\ref{eqn:8-2-3}) into (\ref{eqn:8-2-2}) we
+get a {\it \bx{layer matrix}}
+that takes us from the top of one layer
+to the top of the next deeper one.
+\begin{eqnarray}
+  \left[
+    \begin{array}{c}
+      U \\
+      D \end{array} \right]_{k+1}
+& = & {1 \over t_k} \left[
+    \begin{array}{cc}
+      1   & c_k \\
+      c_k & 1   \end{array} \right]
+\; \left[
+    \begin{array}{cc}
+      1/\A & 0   \\
+      0    & \A  \end{array} \right]
+\; \left[
+    \begin{array}{c}
+      U \\
+      D \end{array} \right]_k \nonumber \\*
+& = & {1\over t_k} \left[
+    \begin{array}{ll}
+        1/\A   & c_k \A \\
+      c_k/\A   &     \A     \end{array} \right]
+\; \left[
+    \begin{array}{c}
+      U \\
+      D \end{array} \right]_k \nonumber \\*
+  \left[
+    \begin{array}{c}
+      U \\
+      D \end{array} \right]_{k+1}
+& = & {1 \over \A{t_k}} \left[
+    \begin{array}{cc}
+      1   & c_kZ \\
+      c_k & Z    \end{array} \right] 
+\; \left[
+    \begin{array}{c}
+      U \\
+      D \end{array} \right]_k \label{eqn:8-2-4}
+\end{eqnarray}
+
+\section{ENERGY FLUX}
+If there is energy flowing through a stack of layers,
+there should be the same \bx{energy flow} through the $k$th
+layer as through the $(k + 1)$st layer.
+Otherwise,
+there would be an energy sink or source at the layer boundary.
+Let us guess that the net upward flow of energy (\bx{energy flux})
+at any frequency $\omega$ in the $(k+1)$st layer is given by
+\begin{equation}
+  \mbox{flux} (\omega) 
+\eq Y_k \left[ U(Z) \bar{U} \left( {1 \over Z} \right)
+- D(Z) \bar{D} \left( {1 \over Z} \right) \right]_{k+1}
+\label{eqn:8-2-5}
+\end{equation}
+
+%\noindent To establish that this is indeed independent of $k$,
+%we take the Hermitian conjugate
+%(transpose and conjugate with respect to real $\omega$)
+%of (\ref{eqn:8-2-4}).
+%\begin{equation}
+%  \left[ U \left( {1\over Z} \right) 
+%  D \left( {1\over Z} \right) \right]_{k+1}
+%\eq {1 \over t_k}
+%  \left[ U \left( {1\over Z} \right)
+%  D \left( {1\over Z} \right) \right]_k
+%\left[
+%\begin{array}{cc} 
+%  \A     & c_k \A \\
+%  c_k/\A & 1/\A   \end{array} \right] \label{eqn:8-2-6}
+%\end{equation}
+%
+%\noindent Now combine (\ref{eqn:8-2-4}) with (\ref{eqn:8-2-6})
+%in the form
+%\begin{eqnarray}
+%&& \left[ U \left( {1\over Z} \right)
+% D  \left( {1\over Z} \right) \right]_{k+1}
+%\left[
+%\begin{array}{lr}
+%  1 &  0 \\
+%  0 & -1 \end{array} \right]
+%\; \left[ 
+%\begin{array}{l}
+%  U(Z) \\
+%  D(Z) \end{array} \right]_{k+1} \quad = \quad\quad\quad \nonumber \\
+%&=&  {1 \over {t_k}^2}[\bar{U} \quad \bar{D}]_k
+%  \left[
+%\begin{array}{rc}
+%  \A     & \A c_k \\
+%  c_k/\A & 1/\A \end{array} \right]
+%\; \left[
+%\begin{array}{lr}
+%  1  & 0 \\
+%  0 & -1 \end{array} \right]
+%\; \left[
+%\begin{array}{lr}
+%  1/\A   & \A c_{k} \\
+%  c_k/\A & \A    \end{array} \right]
+%\; \left[
+%\begin{array}{c}
+%  U \\
+%  D \end{array} \right]_k \label{eqn:8-2-7} \\
+%&=&  {1 \over {t_k}^2} [\bar{U} \quad \bar{D}]_k
+%  \left[
+%\begin{array}{cc}
+%  1 - {c_k}^2 & 0         \\
+%  0           & {c_k}^2 - 1 \end{array} \right]
+%\; \left[
+%\begin{array}{c}
+%  U \\
+%  D \end{array} \right]_k \nonumber
+%\end{eqnarray}
+%
+%\noindent Since $(1 - {c_k}^2)/{t_k}^2 = t'_k/t_k = Y_k /Y_{k+1}$
+%this may be rewritten as the desired result, namely
+
+Inserting
+equation (\ref{eqn:8-2-4})
+into
+equation (\ref{eqn:8-2-5})
+(and using a few simplifications all spelled out in \bx{FGDP})
+we deduce the principle that the energy flux
+across any layer matches that across the neighboring layer.
+\begin{equation}
+Y_{k+1}
+\left[ U \left( {1\over Z} \right) U(Z)
+     - D \left( {1\over Z} \right) D(Z)
+\right]_{k+1}
+\eq Y_k 
+\left[
+  U \left( {1 \over Z} \right) U(Z)
+- D \left( {1 \over Z} \right) D(Z)
+\right]_k \label{eqn:8-2-8}
+\end{equation}
+ 
+\noindent
+Since the flux is the same in any two adjacent layers,
+it must be the same in all the layers.
+This energy flux theorem leads quickly to some sweeping 
+statements about the waveforms scattered from
+layered structures.
+\activesideplot{8-7}{width=3.5in}{NR}{
+	The reflection seismology geometry.
+	The person sends an impulse down.
+	The earth sends back $-R(Z)$.
+	Since the surface is perfectly reflective,
+	it sends $R(Z)$ back down.
+	Escaping from the bottom is a wave $E(Z)$
+	heading to infinity.
+	}
+
+
+\par
+Figure~\ref{fig:8-7} shows the basic geometry of reflection seismology.
+Applying the energy flux theorem to this geometry
+we may say that the energy flux in the top layer equals
+that in the lower halfspace so
+\begin{eqnarray*}
+  Y_1 
+  \left\{ R 
+  \left( {1\over Z} \right) R(Z)
+- \left[ 1 + R \left( {1\over Z} \right) \right]
+[1 + R(Z)] \right\}
+\eq - Y_k E \left( {1\over Z} \right) E(Z) 
+\end{eqnarray*}
+or
+\begin{equation}
+  1 + R \left( {1 \over Z} \right)
++ R(Z)
+\eq {Y_k \over Y_1}\ E \left( {1 \over Z} \right) E(Z) \label{eqn:8-2-9}
+\end{equation}
+
+\noindent
+This result is amazing.
+Nothing in life led me to suspect it before I found it.
+It says, if we were to observe the escaping wave $E(Z)$,
+we could by \bx{autocorrelation}
+construct the waveform seen at the surface.
+This result has no practical use,
+but a slightly different arrangement does.
+
+\par
+The escaping wave
+$E(Z)$ turns out to be
+the same as the earthquake wave $X(Z)$ in
+Figure~\ref{fig:E8-3-5}.
+%\activeplot{8-8}{width=4.0in}{NR}{Earthquake seismology geometry.
+\activesideplot{E8-3-5}{width=3.6in}{NR}{Earthquake seismology geometry.
+	An impulse 1 is incident from below.
+	The waveform $X(Z)$ is incident upon the free surface
+	and is reflected back down.
+	The waveform $P(Z)$ scatters back into earth.
+	}
+This can be shown algebraically (see exercises)
+or deduced as a consequence of
+the reciprocity principle
+(the idea that interchanging source and receiver location
+yields the same response).
+Notice that the incident earthquake ``1'' need not be an impulsive wave;
+it only need have the \bx{autocorrelation} of an impulsive wave.
+This conclusion leads to the remarkable hypothesis
+that the autocorrelation of \bx{natural} noises
+(microseism) gives reflection seismograms.
+This concept has proven useful in \bx{solar seismology},
+but a variety of practical factors
+(principally spatial distribution of stations)
+has limited its utility on the earth so far.
+
+
+\par
+A more obvious result
+applies to the earthquake seismology geometry in
+%Figure~\ref{fig:8-8}.
+Figure~\ref{fig:E8-3-5}.
+Applying the energy flux theorem to this
+geometry we obtain
+\begin{displaymath}
+  Y_1
+\left[ X \left( {1\over Z} \right) X(Z)
+- X \left( {1\over Z} \right) X(Z) \right]
+\eq Y_k \left[
+1 - P(Z)P \left( {1 \over Z} \right) \right]
+\end{displaymath}
+or
+\begin{equation}
+1 \eq P(Z)P \left( {1 \over Z} \right) 
+\label{eqn:8-2-10}
+\end{equation}
+
+\noindent The interpretation of the result is
+that the backscattered waveform $P(Z)$ has the
+form of an all-pass filter.
+(An all-pass filter has a constant energy spectrum
+and an arbitrary phase spectrum.)
+This result may have been anticipated on physical
+grounds since all the energy which is incident is
+ultimately reflected without attenuation;
+thus the only thing which can happen is that there
+will be frequency-dependent delay.
+
+
+%\par
+%Finally,
+%we derive a theorem which relates
+%energy flux to impedance and admittance functions
+%(these functions have Fourier transforms with a
+%positive real part).
+%Suppose that a downgoing wave $D(Z)$
+%is stronger than an upgoing wave $U(Z)$
+%at all frequencies, i.e.
+%\begin{equation}
+%  D \left( {1 \over Z} \right) D(Z)
+%- U \left( {1 \over Z} \right) U(Z)
+%\quad >\quad 0 \quad \quad
+%\mbox{on} \, |Z| = 1 \label{eqn:8-2-11}
+%\end{equation}
+%
+%\noindent (Note that this does not imply
+%$|d_t| > |u_t|$.)  We will abbreviate (\ref{eqn:8-2-11}) by
+%\begin{equation}
+%\bar{D} D - \bar{U} U \quad >\quad 0 \label{eqn:8-2-12}
+%\end{equation}
+%
+%\noindent From (\ref{eqn:8-2-11}) or (\ref{eqn:8-2-12}) we will deduce that
+%$(D-U)/(D+U)$ has a Fourier transform
+%with a positive real part.  We have
+%\begin{eqnarray}
+%       2 \, \mbox{Re} \,
+%      {D - U \over D + U}
+%  \eq   {D - U \over D + U}
+%  +   {\bar{D} - \bar{U} \over \bar{D} + \bar{U}}
+%& = & {(D - U)(\bar{D} + \bar{U}) + (\bar{D} - \bar{U})(D + U)
+%      \over
+%      (D + U)(\bar{D} + \bar{U})} \nonumber \\
+%& = & {2(\bar{D}D - \bar{U}U)
+%      \over
+%      (D + U)(\bar{D} + \bar{U})} \label{eqn:8-2-13}
+%\end{eqnarray}
+%
+%The numerator of (\ref{eqn:8-2-13}) is positive by hypothesis
+%(\ref{eqn:8-2-12}) and the denominator of (\ref{eqn:8-2-13}) is positive,
+%since it is the spectrum of the time function
+%$d_t + u_t$ and any spectrum is always positive.
+%Thus $(D - U)/(D + U)$ is called
+%``positive real."
+%The acoustical interpretation of
+%$(D - U)/(D + U)$ is that $(D - U)$
+%represents the vertical component of material velocity and
+%$(D + U)$ represents the material pressure.
+%XXX
+
+\section{GETTING THE WAVES FROM THE REFLECTION COEFFICIENTS} %3/9/87
+
+%A layered material may be specified by giving
+%the reflection coefficient at each interface.
+%Alternate descriptions 
+%are to give any one of the scattered waves 
+%$R(Z)$, $E(Z)$, $X(Z)$, or $P(Z)$.
+%Our ultimate objective is to get such
+%a good grip on the algebra of this   
+%kind of problem that we will be able to start
+%with any descriptor of the layers
+%and from it deduce all the other descriptors.
+
+\par
+An important result of the last section was  
+the development of a ``layer matrix" (\ref{eqn:8-2-4}) 
+that is,
+a matrix which can be used to extrapolate waves
+observed in one layer to the waves observed in the next layer.
+This process may be continued indefinitely.
+To see how to extrapolate from layer 1 to layer 3
+substitute (\ref{eqn:8-2-4}) with $k$ = 1 into
+(\ref{eqn:8-2-4}) with $k$ = 2, obtaining
+\begin{eqnarray}
+  \left[
+      \begin{array}{c}
+      U \\
+      D \end{array} \right] _3
+& = & {1 \over \sqrt{Z}t_2}
+  \left[  
+      \begin{array}{lc}
+      1   & Zc_2 \\
+      c_2 & Z    \end{array} \right]
+\; {1 \over \sqrt{Z}t_1}
+  \left[
+      \begin{array}{lc}
+      1   & Zc_1 \\
+      c_1 & Z    \end{array} \right]
+\; \left[
+      \begin{array}{c}
+      U \\
+      D \end{array} \right] _1 \nonumber \\*
+& = & {1 \over \sqrt{Z}^2 t_1t_2}
+   \left[
+      \begin{array}{lr}
+      1 + Zc_1c_2 & Zc_1 + Z^2c_2 \\
+      c_2 + Zc_1  & Zc_1c_2 + Z^2 \end{array} \right]
+\; \left[
+      \begin{array}{c}
+      U \\
+      D \end{array} \right] _1 \label{eqn:8-3-1}
+\end{eqnarray}
+
+\noindent Inspection of this product
+suggests the general form for a product of
+$k$ layer matrices.
+We'll call it a \bx{multilayer matrix}.
+\begin{equation}
+  \left[
+      \begin{array}{c}
+      U \\
+      D \end{array} \right] _{k+1}
+\eq
+{1 \over \sqrt{Z}^k \prod^k_{j=1}\,t_j}
+\; \left[
+      \begin{array}{ll}
+      F(Z) & Z^k G \left( {1 \over Z} \right) \\[6pt]
+      G(Z) & Z^k F \left( {1 \over Z} \right)  \end{array} \right]
+      \label{eqn:8-3-2}
+  \left[
+      \begin{array}{c}
+      U \\
+      D \end{array} \right] _1
+\end{equation} 
+Starting from computer programs
+that add and multiply polynomials by manipulating their coefficients,
+it is easy enough to write a computer code to recursively
+build up the $F(Z)$ and $G(Z)$ polynomials by adding a layer at a time
+starting from $F(Z)=1$ and $G(Z)=c_1$.
+
+%\noindent Now let us verify that (\ref{eqn:8-3-2}) 
+%is indeed the general form.
+%We assume (\ref{eqn:8-3-2}) is correct for $k - 1$;
+%then we multiply (\ref{eqn:8-3-2})
+%by another layer matrix and see if the product
+%retains the same form with $k - 1$ increased to $k$.
+%The product is
+%\begin{eqnarray}
+%   {1 \over \sqrt{Z}t_k}
+%\; \left[
+%      \begin{array}{lc}
+%      1   & c_kZ \\
+%      c_k & Z    \end{array} \right]
+%\; {1 \over \sqrt{Z}^{k-1} \Pi ^{k-1}_{j=1} \, t_j}
+%\; \left[
+%      \begin{array}{ll}
+%      F(Z) & Z^{k-1}G \left( {1 \over Z} \right) \\[6pt]
+%      G(Z) & Z^{k-1}F \left( {1 \over Z} \right) \end{array} 
+%\right] \quad = \quad\quad\quad\nonumber \\ 
+%\quad\quad\quad\eq  {1 \over \sqrt{Z}^k \Pi^{k}_{1}t_j}
+%\; \left[
+%      \begin{array}{ccc}
+%      F(Z) + c_k ZG(Z) & \!\!\!\vdots &
+%      \!\!\! Z^{k-1} G \left( {1 \over Z} \right)+ c_k Z^k F \left( {1 \over Z} \right) \\[-8pt]
+%      \dotfill & \!\!\!\vdots & \!\!\!\dotfill \\[-5pt]
+%      c_k F(Z) + ZG(Z) & \!\!\!\vdots &
+%     \!\!\! c_kZ^{k-1}G \left( {1 \over Z} \right)
+%       + Z^k F \left( {1 \over Z} \right) \end{array} \right] \label{eqn:8-3-3}
+%\end{eqnarray}
+%
+%\noindent By inspecting the product
+%we see that the scaling factor is of the same form
+%with $k - 1$ changed to $k$.
+%Also the 22 matrix element can be obtained
+%from the 11 element by replacing $Z$ with
+%$1/Z$ and multiplying by $Z^k$.
+%Likewise,
+%the 21 element is obtained from the 12 element;
+%thus (\ref{eqn:8-3-2}) does indeed represent a general form.
+%The polynomials $F(Z)$ and $G(Z)$ of order $k$
+%are built up,
+%starting from $F_1=1$ and $G_1=c_1$,
+%in the following way [from the first column
+%of the right-hand side of (\ref{eqn:8-3-3})]:
+%
+%\begin{eqnarray}
+%F_k(Z) &=& F_{k-1}(Z) + c_kZG_{k-1}(Z) \label{eqn:8-3-4a} \\
+%G_k(Z) &=& c_k \, F_{k-1}(Z) + ZG_{k-1}(Z) \label{eqn:8-3-4b}
+%\end{eqnarray}
+%
+%By inspecting (\ref{eqn:8-3-4a}) and (\ref{eqn:8-3-4b}) we can see some of the
+%details of $F$ and $G$.
+%From (\ref{eqn:8-3-4a}) we see that the lead coefficient
+%$f_0$ of $F(Z)$ does not change with $k$.
+%It is always $(f_0)_k = 1$.
+%Knowing this from (\ref{eqn:8-3-4b}) we see that
+%$(g_0)_k = c_k$.
+%Also with knowledge that $F(Z)$ and $G(Z)$ are of the
+%same degree in $Z$,
+%we see that (\ref{eqn:8-3-4b}) implies that the highest
+%coefficient of $G(Z)$, 
+%say $(g_k)_k$ does not change with $k$
+%and therefore it equals the starting value of $c_1$.
+%Finally,
+%with this knowledge and (\ref{eqn:8-3-4a}) we deduce
+%that the highest coefficient in $F(Z)$ will always be $c_1 c_k$.
+%Thus, for $k>1$
+%\begin{eqnarray}
+%F_k(Z) &= &1 + f_1Z + f_2Z^2 + \cdots + c_1 c_k Z^{k - 1}  \label{eqn:8-3-5a} \\
+%G_k(Z) &= & c_k + g_1Z + g_2Z^2 + \cdots + c_1Z^{k - 1}  \label{eqn:8-3-5b}
+%\end{eqnarray}
+%
+%\noindent It may be noted in (\ref{eqn:8-3-5a}) and (\ref{eqn:8-3-5b}) 
+%and proved from the recurrence relations
+%(\ref{eqn:8-3-4a}) and (\ref{eqn:8-3-4b}) that the coefficients of $F$
+%contain even powers of $c$ and that $G$ contains
+%odd powers of $c$.
+%This means that if all $c$ change sign,
+%$G$ will change sign but $F$ is unchanged.
+%
+%\par
+%The polynomials $F(Z)$ and $G(Z)$ are not independent
+%and a surprising energy-flux-like relationship exists
+%between them.
+%By substitution from (\ref{eqn:8-3-4a}) and (\ref{eqn:8-3-4b}) 
+%one may directly verify that
+%\begin{equation}
+%  \left[ 
+%     F(Z)F \left( {1 \over Z} \right) - G(Z)G \left( {1 \over Z} \right) 
+%  \right] _k
+%\eq (1 - c_k^2)
+%  \left[  
+%  F(Z)F \left( {1 \over Z} \right) - G(Z)G \left( {1 \over Z} \right)
+%  \right] _{k-1} \label{eqn:8-3-6}
+%\end{equation}
+%
+%\noindent Since $F_1(Z) = 1$ and $G_1(Z) = c_1$ we have 
+%by iterative application of (\ref{eqn:8-3-6}) that
+%\begin{equation}
+%  \left[
+%    F(Z)F \left( {1 \over Z} \right) - G(Z)G \left( {1 \over Z} \right)
+%    \right]_k
+%\eq   \prod^{k}_{1} (1 - {c_k}^2) \eq \prod^{k}_{1} t't \label{eqn:8-3-7}
+%\end{equation}
+%
+%\noindent Equation (\ref{eqn:8-3-7}) is a surprising equation because
+%on the left-hand side we have two spectra,
+%the spectrum of $f_t$ and the spectrum of $g_t$,
+%but the right-hand side is a positive,
+%frequency-independent constant.
+%Since the spectrum of $f_t$ is thus greater than the
+%spectrum of $g_t$,
+%we may apply the theorem of adding garbage to a minimum-phase
+%wavelet to deduce from (\ref{eqn:8-3-4a}) and from knowledge that
+%$|c_k| < 1$ that $F_k(Z)$ is minimum-phase if 
+%$F_{k-1}(Z)$ is minimum-phase.
+%Since $F_1(Z) = 1$ is minimum-phase,
+%we see that all $F_k(Z)$ are minimum-phase.
+%Since $F(Z)$ is minimum-phase,
+%then $F(Z)$ may be calculated from its spectrum
+%$F(Z)F(1/Z)$ or the spectrum of $g_t$
+%(along with the single number $\Pi t't$).
+%However,
+%we cannot get $G$ from $F$.
+%Before continuing our algebraic discussion we take up an example.
+
+\subsection{Layers between two halfspaces}
+\par
+Let a stack of layers be sandwiched in between 
+two halfspaces Figure~\ref{fig:8-9}.
+\activeplot{8-9}{width=5.0in}{NR}{Waves incident, reflected, and
+	transmitted from a stack of layers between two half-spaces.}
+An impulse is incident from below.
+The backscattered wave is called $C(Z)$
+and the transmitted wave is called $T(Z)$.
+We take these waves and load them into
+the \bx{multilayer equation} (\ref{eqn:8-3-2}).
+\begin{equation}
+  \left[
+    \begin{array}{c}
+      1    \\
+      C(Z) \end{array} \right]
+\eq {1 \over \sqrt{Z}^k \Pi t}
+\; \left[
+    \begin{array}{ll}
+      F(Z) & Z^kG \left( {1 \over Z} \right) \\[6pt]
+      G(Z) & Z^kF \left( {1 \over Z} \right) \end{array} \right]
+\; \left[
+    \begin{array}{c}
+      T(Z) \\
+      0    \end{array} \right] \label{eqn:8-3-8}
+\end{equation}
+
+\noindent We may solve the first of (\ref{eqn:8-3-8}) for
+the transmitted wave $T(Z)$
+\begin{equation}
+T(Z) \eq {\sqrt{Z}^k \Pi t \over F(Z)} \label{eqn:8-3-9}
+\end{equation}
+
+\noindent and introduce the result back into the second
+of (\ref{eqn:8-3-8}) to obtain the backscattered wave
+\begin{equation}
+C(Z) \eq {G(Z)T(Z) \over \sqrt{Z}^k \Pi t} \eq {G(Z) \over F(Z)} \label{eqn:8-3-10}
+\end{equation}
+
+%\noindent The mathematical fact that $F(Z)$ is minimum-phase
+%corresponds to the physical fact that the $C(Z)$ and $T(Z)$
+%have finite energy;
+%therefore the denominators of (\ref{eqn:8-3-9}) and (\ref{eqn:8-3-10})  
+%cannot have zeros inside the unit circle.
+%Since we know that the backscattered wave $C(Z)$ contains
+%less energy than the incident wave by reference to
+%(\ref{eqn:8-2-13}) we know that a positive real function is given by
+%\begin{equation}
+%  {1 - C(Z) \over 1 + C(Z)}
+%\eq
+%  {1 - G(Z)/F(Z) \over 1 + G(Z)/F(Z)} \label{eqn:8-3-11}
+%\end{equation}
+%
+%\noindent Now let us see how to reconstruct the
+%reflection coefficients $c_j$ from the observed
+%scattered wave $C(Z)$.
+%Referring to Figure~\ref{fig:8-9} we have
+%\begin{equation}
+%  \left[
+%    \begin{array}{c}
+%      1    \\
+%      C(Z) \end{array} \right]
+%\eq {1 \over t_k \sqrt{Z}}
+%\; \left[
+%    \begin{array}{lc}
+%      1   & c_kZ \\
+%      c_k & Z    \end{array} \right]
+%\; \left[
+%    \begin{array}{c}
+%      U \\
+%      D \end{array} \right] _k \label{eqn:8-3-12}
+%\end{equation}
+%
+%\noindent The first coefficient of $C(Z)$ is $c_k$
+%[this is physically obvious but may also be seen from (\ref{eqn:8-3-5b})].
+%Thus the layer matrix in (\ref{eqn:8-3-12}) is known.
+%Multiplying (\ref{eqn:8-3-12}) through by the inverse of the
+%layer matrix we will have obtained $U_{k-1}(Z)$
+%and $D_{k-1}(Z)$.
+%The next reflection coefficient $c_{k-1}$ is obviously $d_0/u_0$.
+%Thus we may proceed until all the $c_k$ are determined.
+Let us be clear we understand the meaning of the solutions
+$T(Z)$ and $C(Z)$.
+They can be regarded two ways,
+either as functions of frequency $Z=e^{i\omega}$,
+or the polynomial coefficients (after dividing out the denominator $F(Z)$)
+as waveforms, as functions of time.
+Physical interpretations of $F(Z)$ and $G(Z)$
+are on the right side of Figure~\ref{fig:8-9}.
+
+\subsection{Reflection seismology geometry}
+Identify the up and downgoing waves
+in the reflection seismology geometry
+in Figure \ref{fig:8-7} and load these waves into
+the multilayer matrix boundaries, equation (\ref{eqn:8-3-2}).
+\begin{equation}
+  \left[
+    \begin{array}{c}
+      0    \\
+      E(Z) \end{array} \right]
+\eq {1 \over \sqrt{Z}^k \Pi t}
+\; \left[
+    \begin{array}{ll}
+      F(Z) & Z^kG \left( {1 \over Z} \right) \\[6pt]
+      G(Z) & Z^kF \left( {1 \over Z} \right) \end{array} \right]
+\; \left[
+    \begin{array}{c}
+      -R   \\
+      1 + R \end{array} \right] \label{eqn:8-3-13}
+\end{equation}
+
+\noindent From the first equation we may solve for $R(Z)$
+\begin{equation}
+R(Z) \eq + {Z^k G(1/Z) \over F(Z) - Z^k G(1/Z)}  \label{eqn:8-3-14}
+\end{equation}
+\noindent
+Given $R(Z)$, the second equation in the set (\ref{eqn:8-3-13})
+gives us $E(Z)$.
+Calculation of the wave fields on 
+the earthquake geometry of Figure \ref{fig:E8-3-5}
+is reserved for an exercise.
+
+%\noindent The denominator occurs so often that we give it
+%the name $A(Z)$
+%\begin{equation}
+%A_k(Z) \eq F_k(Z) - Z^k G_k \left( {1 \over Z} \right)  \label{eqn:8-3-15}
+%\end{equation}
+%
+%\noindent $A(Z)$, like $F(Z)$, is minimum-phase.
+%The second of (\ref{eqn:8-3-13}) gives the escaping wave as
+%\begin{eqnarray*}
+%   E(Z)
+%& = & {Z^k F(1/Z) + [-G(Z) + Z^k F(1/Z)]R 
+%\over 
+%      \sqrt{Z}^k \Pi t} \\
+%& = & {Z^k F(1/Z)[F(Z) - Z^k G(1/Z)] + [-G(Z) + Z^k F(1/Z)]Z^k G(1/Z) 
+%\over
+%      A(Z) \sqrt{Z}^k \Pi t}
+%\end{eqnarray*}
+%
+%\noindent simplifying with (\ref{eqn:8-3-7}) we get
+%\begin{equation}
+%E(Z) \eq {\sqrt{Z}^k \Pi t' \over A(Z)} \label{eqn:8-3-16}
+%\end{equation}
+%
+%%XXX
+%\par
+%Let us confirm\footnote{
+%	This confirmation is accidentally missing
+%	from the 1976 version of this book.
+%	}
+%that the definition (\ref{eqn:8-3-15}) of $A_k(Z)$
+%is consistent with our chapter \ref{c3/paper:c3} definition of the Levinson
+%recursion (\ref{c3/eqn:3-3-10}).
+%First, rewrite (\ref{eqn:8-3-15}) in various ways
+%\def\ZINV{ \left( {1 \over Z} \right)}
+%\begin{eqnarray}
+%						\label{eqn:AFG}
+%A_k(Z)           &=& F_k(Z)       - Z^k     G_k     \ZINV \quad\\
+%A_{k-1}(Z)       &=& F_{k-1}(Z)   - Z^{k-1} G_{k-1} \ZINV \quad\\
+%A_{k-1}\ZINV     &=& F_{k-1}\ZINV - Z^{1-k} G_{k-1} (Z) \quad\\
+%Z^k A_{k-1}\ZINV &=& Z^k F_{k-1}\ZINV - Z G_{k-1} (Z) \quad
+%\end{eqnarray}
+%Now insert the recurrence relations
+%(\ref{eqn:8-3-4a}) and
+%(\ref{eqn:8-3-4b})
+%into the definition (\ref{eqn:AFG}) getting
+%\begin{eqnarray}
+%A_k(Z)&=& F_{k-1}(Z)+c_kZG_{k-1}(Z)
+%       - Z^k \left[ c_kF_{k-1}\ZINV + Z^{-1} G_{k-1} \ZINV \right] \\
+%A_k(Z)&=& \left[    F_{k-1}(Z)   - Z^{k-1}G_{k-1}\ZINV \right]
+%     - c_k\left[Z^k F_{k-1}\ZINV - Z      G_{k-1}(Z)   \right]   \\
+%A_k(Z)&=&  A_{k-1}(Z) - c_k Z^k A_{k-1} \ZINV
+%\end{eqnarray}
+%which is the Levinson recursion as asserted.
+%The recursion begins from $A_0=1$.
+%     
+%%XXX
+%
+%\par
+%The positive real function is
+%\begin{eqnarray}
+%      {D - U \over D + U}
+%& = & {1 + R - (-R) \over 1 + R - R} \eq 1 + 2R(Z) \label{eqn:8-3-17} \\
+%& = & {\mbox{Vertical velocity} = 1 + 2R. \over \mbox{Pressure} = 1} \nonumber
+%\end{eqnarray}
+%
+%\noindent As mentioned earlier,
+%if the equations are interpreted in terms of acoustics,
+%then $Y(D - U)/(D + U)$ is interpreted as vertical velocity
+%divided by pressure.
+%It is called the {\it admittance} which is the inverse of the impedance.
+%
+%\par
+%We have now completed the task of solving for the waves given
+%the reflection coefficients.
+%In the subsequent section we attach the inverse
+%problems of getting the reflection coefficients from
+%knowledge of various waves.
+
+\subsection{Getting reflection coefficients from the waves}
+\par
+The remainder of chapter 8 in \bx{FGDP} shows
+how the algebraic techniques developed here can
+be solved in reverse.
+Given various waves such as the reflection data $R(Z)$
+or the earthquake data $X(Z)$ we may deduce
+the reflection sequence
+$(c_1, c_2, c_3, \cdots)$.
+This appears to be the solution to the practical problem.
+It turns out however, for various complicated reasons,
+that this does not seem to be a methodology
+in widespread use in the seismic exploration business.
+
+\begin{exer}
+\item In Figure~\ref{fig:8-9} let $c_1 = {1 \over 2}$, $c_2 = -{1 \over 2}$,
+and $c_3 = {1 \over 3}$.
+What are the polynomial ratios $T(Z)$ and $C(Z)$?
+
+\item For a simple interface,
+we had the simple relations $t = 1 + c$, $t' = 1 + c'$,
+and $c = -c'$.
+What sort of analogous relations can you find for the
+generalized interface of Figure~\ref{fig:8-9}?
+[For example, show $1 - T(Z)T'(1/Z) = C(Z)C(1/Z)$ which
+is analogous to $1 - tt' = c^2$.]
+
+\item Show that $T(Z)$ and $T'(Z)$ are the same waveforms
+within a scale factor.
+Deduce that many different stacks of layers may have the
+same $T(Z)$.
+
+%\item Let an impulse be incident on a stack of layers
+%and let a wave $C(Z)$ be reflected.
+%What is the reflection coefficient at the first layer encountered?
+%What would be the reflected wave as a function of $C$ for a
+%situation which differs from the above by the removal of
+%the first reflector?
+
+\item Consider the earth to be modeled by layers over a halfspace.
+Let an impulse be incident from below (Figure~\ref{fig:E8-3-5}).
+Given $F(Z)$ and $G(Z)$, elements of the product of the layer
+matrices, solve for $X$ and for $P$.
+Check your answer by showing that
+$P(Z) \bar{P}(1/Z) = 1$.
+How is $X$ related to $E$?
+This relation illustrates the principle of reciprocity
+which says source and receiver may be interchanged.
+
+%\activesideplot{E8-3-5}{width=3.5in}{NR}{Earthquake geometry.}
+
+\item Show that $1 + R(1/Z) + R(Z) = (\mbox{scale factor}) X(Z) X(1/Z)$,
+which shows that one may autocorrelate the transmission
+seismogram to get the reflection seismogram.
+
+\item Refer to Figure~\ref{fig:E8-3-7}.  Calculate $R'$ from $R$.
+
+\activesideplot{E8-3-7}{width=3.5in}{NR}{Stripping off the surface layer.}
+\end{exer}
+

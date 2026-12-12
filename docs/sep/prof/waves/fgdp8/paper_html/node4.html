@@ -1,0 +1,264 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>ENERGY FLUX</TITLE>
+<META NAME="description" CONTENT="ENERGY FLUX">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node5.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node5.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node5.html">GETTING THE WAVES FROM</A>
+<B> Up:</B> <A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">Waves in layered media</A>
+<B> Previous:</B> <A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html">THE LAYER MATRIX</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+ENERGY FLUX</A>
+</H1>
+If there is energy flowing through a stack of layers,
+there should be the same <B>energy flow</B> through the <I>k</I>th
+layer as through the (<I>k</I> + 1)st layer.
+Otherwise,
+there would be an energy sink or source at the layer boundary.
+Let us guess that the net upward flow of energy (<B>energy flux</B>)
+at any frequency <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img21.gif"
+ ALT="$\omega$"> in the (<I>k</I>+1)st layer is given by
+<A NAME="eqn:8-2-5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8-2-5">&#160;</A><IMG WIDTH="371" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img22.gif"
+ ALT="\begin{displaymath}
+\mbox{flux} (\omega) 
+\eq Y_k \left[ U(Z) \bar{U} \left( {1 ...
+ ...\right)
+- D(Z) \bar{D} \left( {1 \over Z} \right) \right]_{k+1}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+<P>
+Inserting
+equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html#eqn:8-2-4">14</A>)
+into
+equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node4.html#eqn:8-2-5">15</A>)
+(and using a few simplifications all spelled out in <B>FGDP</B>)
+we deduce the principle that the energy flux
+across any layer matches that across the neighboring layer.
+<A NAME="eqn:8-2-8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8-2-8">&#160;</A><IMG WIDTH="593" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img23.gif"
+ ALT="\begin{displaymath}
+Y_{k+1}
+\left[ U \left( {1\over Z} \right) U(Z)
+ - D \left( ...
+ ...r Z} \right) U(Z)
+- D \left( {1 \over Z} \right) D(Z)
+\right]_k\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+<P>
+Since the flux is the same in any two adjacent layers,
+it must be the same in all the layers.
+This energy flux theorem leads quickly to some sweeping 
+statements about the waveforms scattered from
+layered structures.
+<P><CENTER>
+<A NAME="fig:8-7">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-7.gif">8-7</A>
+<BR>
+Figure 7</STRONG> 
+	The reflection seismology geometry.
+	The person sends an impulse down.
+	The earth sends back -<I>R</I>(<I>Z</I>).
+	Since the surface is perfectly reflective,
+	it sends <I>R</I>(<I>Z</I>) back down.
+	Escaping from the bottom is a wave <I>E</I>(<I>Z</I>)
+	heading to infinity.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-7.gif" width=262 ALT = "8-7"></TD>
+</TABLE>
+ <A HREF="../Gif/8-7_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node4.html#fig:8-7">7</A> shows the basic geometry of reflection seismology.
+Applying the energy flux theorem to this geometry
+we may say that the energy flux in the top layer equals
+that in the lower halfspace so
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=1 ALIGN="CENTER" NOWRAP><IMG WIDTH="473" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img24.gif"
+ ALT="\begin{eqnarraystar}
+Y_1 
+ \left\{ R 
+ \left( {1\over Z} \right) R(Z)
+- \left[ 1...
+ ...1 + R(Z)] \right\}
+\eq - Y_k E \left( {1\over Z} \right) E(Z) \end{eqnarraystar}"></TD>
+<TD></TD></TR>
+</TABLE>
+or
+<A NAME="eqn:8-2-9">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8-2-9">&#160;</A><IMG WIDTH="308" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img25.gif"
+ ALT="\begin{displaymath}
+1 + R \left( {1 \over Z} \right)
++ R(Z)
+\eq {Y_k \over Y_1}\ E \left( {1 \over Z} \right) E(Z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+<P>
+This result is amazing.
+Nothing in life led me to suspect it before I found it.
+It says, if we were to observe the escaping wave <I>E</I>(<I>Z</I>),
+we could by <B>autocorrelation</B>
+construct the waveform seen at the surface.
+This result has no practical use,
+but a slightly different arrangement does.
+<P><P>
+The escaping wave
+<I>E</I>(<I>Z</I>) turns out to be
+the same as the earthquake wave <I>X</I>(<I>Z</I>) in
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node4.html#fig:E8-3-5">8</A>.
+<P><CENTER>
+<A NAME="fig:E8-3-5">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/E8-3-5.gif">E8-3-5</A>
+<BR>
+Figure 8</STRONG> Earthquake seismology geometry.
+	An impulse 1 is incident from below.
+	The waveform <I>X</I>(<I>Z</I>) is incident upon the free surface
+	and is reflected back down.
+	The waveform <I>P</I>(<I>Z</I>) scatters back into earth.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/E8-3-5.gif" width=270 ALT = "E8-3-5"></TD>
+</TABLE>
+ <A HREF="../Gif/E8-3-5_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+This can be shown algebraically (see exercises)
+or deduced as a consequence of
+the reciprocity principle
+(the idea that interchanging source and receiver location
+yields the same response).
+Notice that the incident earthquake ``1'' need not be an impulsive wave;
+it only need have the <B>autocorrelation</B> of an impulsive wave.
+This conclusion leads to the remarkable hypothesis
+that the autocorrelation of <B>natural</B> noises
+(microseism) gives reflection seismograms.
+This concept has proven useful in <B>solar seismology</B>,
+but a variety of practical factors
+(principally spatial distribution of stations)
+has limited its utility on the earth so far.
+<P><P>
+A more obvious result
+applies to the earthquake seismology geometry in
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node4.html#fig:E8-3-5">8</A>.
+Applying the energy flux theorem to this
+geometry we obtain
+
+<P ALIGN="CENTER"><IMG WIDTH="455" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img26.gif"
+ ALT="\begin{displaymath}
+Y_1
+\left[ X \left( {1\over Z} \right) X(Z)
+- X \left( {1\ov...
+ ...ht]
+\eq Y_k \left[
+1 - P(Z)P \left( {1 \over Z} \right) \right]\end{displaymath}"></P>
+or
+<A NAME="eqn:8-2-10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8-2-10">&#160;</A><IMG WIDTH="152" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img27.gif"
+ ALT="\begin{displaymath}
+1 \eq P(Z)P \left( {1 \over Z} \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+<P>
+The interpretation of the result is
+that the backscattered waveform <I>P</I>(<I>Z</I>) has the
+form of an all-pass filter.
+(An all-pass filter has a constant energy spectrum
+and an arbitrary phase spectrum.)
+This result may have been anticipated on physical
+grounds since all the energy which is incident is
+ultimately reflected without attenuation;
+thus the only thing which can happen is that there
+will be frequency-dependent delay.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node5.html">GETTING THE WAVES FROM</A>
+<B> Up:</B> <A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">Waves in layered media</A>
+<B> Previous:</B> <A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html">THE LAYER MATRIX</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

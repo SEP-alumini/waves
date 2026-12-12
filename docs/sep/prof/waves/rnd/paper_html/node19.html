@@ -1,0 +1,213 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>An example of the bandwidth/reliability tradeoff</TITLE>
+<META NAME="description" CONTENT="An example of the bandwidth/reliability tradeoff">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node20.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node20.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html236"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node20.html">Spectral estimation</A>
+<B> Up:</B> <A NAME="tex2html243"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">SPECTRAL FLUCTUATIONS</A>
+<B> Previous:</B> <A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html">Paradox: large n vs.</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00142000000000000000">
+An example of the bandwidth/reliability tradeoff</A>
+</H2>
+<P>
+Letting <I>n</I> go to infinity
+does not take us to the expectation <IMG WIDTH="44" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img78.gif"
+ ALT="$\hat{S} = \sigma^2$">.The problem is, as we increase <I>n</I>,
+we increase the
+<B>frequency resolution</B> but not the
+<B>statistical resolution</B>
+(i.e., the fluctuation around <IMG WIDTH="8" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img79.gif"
+ ALT="$\hat{S}$">).
+To increase the statistical resolution,
+we need to simulate ensemble averaging.
+There are two ways to do this:
+<DL COMPACT>
+<DT>1.
+<DD>Take the sample of <I>n</I> points
+and break it into <I>k</I> equal-length segments of <I>n</I>/<I>k</I> points each.
+Compute an <IMG WIDTH="28" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img80.gif"
+ ALT="$S(\omega)$"> for each segment and then average all <I>k</I>
+of the <IMG WIDTH="28" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img80.gif"
+ ALT="$S(\omega)$"> together.
+The variance of the average spectrum 
+is equal to the variance of each spectrum (<IMG WIDTH="16" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img81.gif"
+ ALT="$\sigma_x^2$">) <EM>divided</EM> by
+the number of segments,
+and so the fluctuation is substantially reduced.
+<DT>2.
+<DD>Form <IMG WIDTH="28" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img80.gif"
+ ALT="$S(\omega)$"> from the <I>n</I>-point sample.
+Replace each of the <I>n</I>/2 independent amplitudes
+by an average over its <I>k</I> nearest neighbors.
+This could also be done by tapering the autocorrelation.
+</DL> <P><CENTER>
+<A NAME="fig:taper">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/taper.gif" width=450 ALT = "taper"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/taper.gif">taper</A>
+<BR>
+Figure 10</STRONG> 
+	Spectral smoothing by tapering the autocorrelation.
+	<IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$"> is constant and specified on the top row.
+	Successive rows show <IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img10.gif"
+ ALT="$\Lambda F$"> increasing while
+	<IMG WIDTH="20" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img82.gif"
+ ALT="$\Lambda S$"> decreases.
+	The width of a superimposed box roughly gives
+	<IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img10.gif"
+ ALT="$\Lambda F$">, and its height roughly gives
+	<IMG WIDTH="20" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img82.gif"
+ ALT="$\Lambda S$">.<P>
+<BR>
+ <A HREF="../Gif/taper_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+The second method is illustrated in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node19.html#fig:taper">10</A>.
+This figure shows a <B>noise burst</B> of 240 points.
+Since the signal is even,
+the burst is effectively 480 points wide,
+so the autocorrelation is 480 points from center to end: the 
+number of samples will be the same for all cases.
+The spectrum is very rough.
+Multiplying the autocorrelation by a triangle function effectively
+smooths the spectrum by a sinc-squared function, thus reducing the 
+<B>spectral resolution</B> (<IMG WIDTH="37" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img83.gif"
+ ALT="$1/\Lambda F$">). Notice that <IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img10.gif"
+ ALT="$\Lambda F$">is equal here to the width of the sinc-squared function, which is
+inversely proportional to the length of the triangle (<IMG WIDTH="39" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img26.gif"
+ ALT="$\Lambda T_{\rm auto}$">).
+<P><P>
+However, the first taper takes the autocorrelation width from 480 lags 
+to 120 lags.
+Thus the spectral fluctuations <IMG WIDTH="20" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img82.gif"
+ ALT="$\Lambda S$"> should drop by a factor of 2,
+since the count of terms <I>s</I><SUB><I>k</I></SUB> in <IMG WIDTH="28" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img80.gif"
+ ALT="$S(\omega)$"> is 
+reduced to 120 lags.
+The width of the next weighted autocorrelation
+width is dropped from 480 to 30 lags.
+Spectral roughness should consequently drop
+by another factor of 2.
+In all cases,
+the <EM>average</EM> spectrum is unchanged,
+since the first lag of the autocorrelations is unchanged.
+This implies a reduction
+in the relative spectral fluctuation proportional to the square root
+of the length of the triangle (<IMG WIDTH="54" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img84.gif"
+ ALT="$\sqrt{\Lambda T_{\rm auto}}$">).
+<P><P>
+Our conclusion follows:
+<P><P>
+<P><P>
+<TABLE BORDER>
+<TD>
+<P>
+The trade-off among <B>resolution</B>s of
+	time, frequency,
+	and spectral amplitude is
+	<A NAME="eqn:4-3-9">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-3-9">&#160;</A><IMG WIDTH="179" HEIGHT="46"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img85.gif"
+ ALT="\begin{displaymath}
+\Lambda F \, \Lambda T\, \left( {\Lambda S \over S}\right)^2
+ \quad \gt \quad 1
+ \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(30)</TD></TR>
+</TABLE>
+<P></TD>
+</TABLE>
+</P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html236"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node20.html">Spectral estimation</A>
+<B> Up:</B> <A NAME="tex2html243"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">SPECTRAL FLUCTUATIONS</A>
+<B> Previous:</B> <A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html">Paradox: large n vs.</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

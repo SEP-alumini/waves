@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Coherency</TITLE>
+<META NAME="description" CONTENT="Coherency">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node22.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node24.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html278"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node24.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html279"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">CROSSCORRELATION AND COHERENCY</A>
+<B> Previous:</B> <A NAME="tex2html275"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node22.html">Correlation</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00152000000000000000">
+Coherency</A>
+</H2>
+The concept of ``<B>coherency</B>'' in time-series analysis
+is analogous to correlation.
+Taking <I>x</I><SUB><I>t</I></SUB> and <I>y</I><SUB><I>t</I></SUB> to be time series,
+we find that they may have a mutual relationship 
+which could depend on time delay, scaling, or even filtering.
+For example, perhaps <I>Y</I>(<I>Z</I>) = <I>F</I>(<I>Z</I>) <I>X</I>(<I>Z</I>) + <I>N</I>(<I>Z</I>),
+where <I>F</I>(<I>Z</I>) is a filter and
+<I>n</I><SUB><I>t</I></SUB> is unrelated noise.
+The generalization of the correlation concept is to define
+coherency by
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="181" HEIGHT="50"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img90.gif"
+ ALT="\begin{displaymath}
+C \eq {\E\left[ X \left( {1 \over Z}\right) \, Y(Z) \right] \over
+\sqrt{\E(\overline {X} X)\, \E(\overline {Y} Y) } }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(34)</TD></TR>
+</TABLE>
+<P><P>
+<EM><B>Correlation</B></EM> is a real scalar.
+<EM><B>Coherency</B></EM> is a complex function of frequency;
+it expresses the frequency dependence of correlation.
+In forming an estimate of coherency, it is
+always essential to simulate ensemble averaging.
+Note that if the ensemble averaging were to be omitted,
+the coherency (squared) calculation would give
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="305" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img91.gif"
+ ALT="\begin{displaymath}
+\vert C\vert^2 \eq \overline{C} C \eq {(\overline{\overline{...
+ ...(\overline{X} Y) \over (\overline{X} X)
+(\overline{Y} Y)} \eq 1\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(35)</TD></TR>
+</TABLE>
+which states that the coherency squared is unity, independent of the data.
+Because correlation scatters away from zero,
+we find that coherency squared is
+biased away from zero.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html278"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node24.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html279"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">CROSSCORRELATION AND COHERENCY</A>
+<B> Previous:</B> <A NAME="tex2html275"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node22.html">Correlation</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

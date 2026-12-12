@@ -1,0 +1,4 @@
+The reader is slightly cheated, since I do the 2D ft's
+with the system utilities
+instead of using the locally given codes
+for ft1axis and ft2axis.

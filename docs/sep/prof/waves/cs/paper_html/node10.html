@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Fourier sum</TITLE>
+<META NAME="description" CONTENT="Fourier sum">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html157"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html155"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html151"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html158"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">FOURIER AND Z-TRANSFORM</A>
+<B> Up:</B> <A NAME="tex2html156"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">FOURIER SUMS</A>
+<B> Previous:</B> <A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html">Sampled time and Nyquist</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00123000000000000000">
+Fourier sum</A>
+</H2>
+In the previous section we superposed uniformly spaced  frequencies.
+Now we will <B>superpose</B> delayed impulses.
+The frequency function of a delayed impulse at time delay <I>t<SUB>0</SUB></I>
+is <IMG WIDTH="24" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img47.gif"
+ ALT="$e^{i\omega t_0}$">.Adding some pulses yields the ``<B>Fourier sum</B>'':
+<A NAME="eqn:3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3">&#160;</A><IMG WIDTH="319" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img48.gif"
+ ALT="\begin{displaymath}
+B(\omega) \eq \sum_n \ b_n \ e^{i\omega t_n}
+ \eq \sum_n \ b_n \ e^{i\omega n \Delta t}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+</TABLE>
+The Fourier sum transforms the signal <I>b</I><SUB><I>t</I></SUB>
+to the frequency function <IMG WIDTH="30" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img49.gif"
+ ALT="$B(\omega)$">.Time will often be denoted by <I>t</I>, even though
+its units are sample units instead of physical units.
+Thus we often see <I>b</I><SUB><I>t</I></SUB> in equations like&nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html#eqn:3">19</A>) instead of <I>b</I><SUB><I>n</I></SUB>,
+resulting in an implied <IMG WIDTH="44" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img43.gif"
+ ALT="$\Delta t=1$">.<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html157"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html155"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html151"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html158"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">FOURIER AND Z-TRANSFORM</A>
+<B> Up:</B> <A NAME="tex2html156"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">FOURIER SUMS</A>
+<B> Previous:</B> <A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html">Sampled time and Nyquist</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

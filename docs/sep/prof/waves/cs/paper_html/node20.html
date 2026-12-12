@@ -1,0 +1,192 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Laying out a mesh</TITLE>
+<META NAME="description" CONTENT="Laying out a mesh">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html258"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html256"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html252"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html259"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">CORRELATION AND SPECTRA</A>
+<B> Up:</B> <A NAME="tex2html257"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html">SYMMETRIES</A>
+<B> Previous:</B> <A NAME="tex2html253"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html">SYMMETRIES</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00151000000000000000">
+Laying out a mesh</A>
+</H2>
+<P><P>
+In theoretical work and in programs,
+the definition <IMG WIDTH="61" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img9.gif"
+ ALT="$Z=e^{i\omega\Delta t}$">is often simplified to <IMG WIDTH="44" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img43.gif"
+ ALT="$\Delta t=1$">,leaving us with <IMG WIDTH="48" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img67.gif"
+ ALT="$Z=e^{i\omega}$">.How do we know whether <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img24.gif"
+ ALT="$\omega$">is given in radians per second or radians per sample?
+We may not invoke a cosine or an exponential unless
+the argument has no physical dimensions.
+So where we see <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img24.gif"
+ ALT="$\omega$"> without <IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img95.gif"
+ ALT="$\Delta t$">,we know it is in units of radians per sample.
+<P><P>
+In practical work, frequency is typically given in cycles or <B>Hertz</B>, <I>f</I>,
+rather than radians, <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img24.gif"
+ ALT="$\omega$">(where <IMG WIDTH="57" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img44.gif"
+ ALT="$\omega=2\pi f$">).
+Here we will now switch to <I>f</I>.
+We will design a computer <B>mesh</B> on a physical object
+(such as a waveform or a function of space).
+<A NAME="_mesh_">&#160;</A>We often take the mesh to begin at <I>t</I>=0,
+and continue till the end <IMG WIDTH="24" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img108.gif"
+ ALT="$t_{\rm max}$"> of the object,
+so the time range <IMG WIDTH="73" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img109.gif"
+ ALT="$t_{\rm range} = t_{\rm max}$">.Then we decide how many points we want to use.
+This will be the <I>N</I> used in the discrete Fourier-transform program.
+Dividing the range by the number gives a mesh interval <IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img95.gif"
+ ALT="$\Delta t$">.<P><P>
+Now let us see what this choice implies in the frequency domain.
+We customarily take the maximum frequency to be the Nyquist,
+either <IMG WIDTH="83" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img110.gif"
+ ALT="$f_{\rm max} = .5 /\Delta t$"> Hz or
+<IMG WIDTH="84" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img111.gif"
+ ALT="$\omega_{\rm max} = \pi /\Delta t$"> radians/sec.
+The frequency range <IMG WIDTH="32" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img112.gif"
+ ALT="$f_{\rm range}$"> goes from <IMG WIDTH="48" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img113.gif"
+ ALT="$-.5/\Delta t$"> to <IMG WIDTH="36" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img114.gif"
+ ALT="$.5/\Delta t$">.In summary:
+<UL>
+<LI> <IMG WIDTH="117" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img115.gif"
+ ALT="$\Delta t \eq t_{\rm range} / N \quad$"> is time <B>resolution</B>.
+<LI> <IMG WIDTH="218" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img116.gif"
+ ALT="$f_{\rm range} \eq 1/\Delta t \eq N /t_{\rm range} \quad$">	is frequency range.
+<LI> <IMG WIDTH="223" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img117.gif"
+ ALT="$\Delta f \eq f_{\rm range}/N \eq 1/t_{\rm range} \quad$">	is frequency <B>resolution</B>.
+</UL>
+In principle, we can always increase <I>N</I> to refine the calculation.
+For an experiment of a fixed size <IMG WIDTH="30" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img118.gif"
+ ALT="$t_{\rm range}$">,notice that increasing <I>N</I> sharpens the time resolution
+(makes <IMG WIDTH="17" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img95.gif"
+ ALT="$\Delta t$"> smaller)
+but does not sharpen the frequency resolution
+<IMG WIDTH="21" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img119.gif"
+ ALT="$\Delta f$">, which remains fixed.
+Increasing <I>N</I> increases the frequency
+<EM>range,</EM>
+but not the frequency
+<EM>resolution.</EM>
+<P><P>
+What if we want to increase the frequency resolution?
+Then we need to choose <IMG WIDTH="30" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img118.gif"
+ ALT="$t_{\rm range}$"> larger than required to
+cover our object of interest.
+Thus we either record data over a larger range,
+or we assert that such measurements would be zero.
+Three equations summarize the facts:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:dtdf">&#160;</A><A NAME="eqn:dtdf">&#160;</A><A NAME="eqn:dtdf">&#160;</A><IMG WIDTH="123" HEIGHT="87" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img120.gif"
+ ALT="\begin{eqnarray}
+\Delta t \ f_{\rm range} &=& 1 \\ \Delta f \ t_{\rm range} &=& 1 \\ \Delta f \ \Delta t &=& {1 \over N}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(35)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(36)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(37)</TD></TR>
+</TABLE>
+<P><P>
+<P>
+<TABLE BORDER>
+<TD>
+Increasing <EM>range</EM> in the time domain increases
+	<EM>resolution</EM> in the frequency domain and vice versa.
+	Increasing <B>resolution</B> in one domain
+	does not increase <B>resolution</B> in the other.
+<P></TD>
+</TABLE>
+</P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html258"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html256"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html252"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html259"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">CORRELATION AND SPECTRA</A>
+<B> Up:</B> <A NAME="tex2html257"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html">SYMMETRIES</A>
+<B> Previous:</B> <A NAME="tex2html253"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html">SYMMETRIES</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

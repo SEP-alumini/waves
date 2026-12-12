@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Gaussian examples</TITLE>
+<META NAME="description" CONTENT="Gaussian examples">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node13.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html198"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html196"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html192"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">FT AS AN INVERTIBLE</A>
+<B> Up:</B> <A NAME="tex2html197"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">FOURIER AND Z-TRANSFORM</A>
+<B> Previous:</B> <A NAME="tex2html193"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node13.html">Differentiator</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00133000000000000000">
+Gaussian examples</A>
+</H2>
+<P><P>
+The filter (1+<I>Z</I>)/2 is a running average of two adjacent time points.
+Applying this filter <I>N</I> times yields the filter (1+<I>Z</I>)<SUP><I>N</I></SUP>/2<SUP><I>N</I></SUP>.
+The coefficients of the filter (1+<I>Z</I>)<SUP><I>N</I></SUP> are generally known as
+<B>Pascal's triangle</B>.
+For large <I>N</I> the coefficients tend to a mathematical limit
+known as a <B>Gaussian</B> function,
+<IMG WIDTH="103" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img62.gif"
+ ALT="$\exp (-\alpha (t-t_0)^2)$">, where <IMG WIDTH="9" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img63.gif"
+ ALT="$\alpha$">and <I>t<SUB>0</SUB></I> are constants that we will not determine here.
+We will not prove it here,
+but this Gaussian-shaped signal
+has a Fourier transform that also has a Gaussian shape,
+<IMG WIDTH="71" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img64.gif"
+ ALT="$\exp ( -\beta \omega^2)$">.The Gaussian shape is often called a ``bell shape.''
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html#fig:gauss">7</A> shows an example for <IMG WIDTH="47" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img65.gif"
+ ALT="$N \approx 15$">.Note that, except for the rounded ends,
+the bell shape seems a good fit to a triangle function.
+<P><P><CENTER>
+<A NAME="fig:gauss">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/gauss.gif" width=450 ALT = "gauss"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/gauss.gif">gauss</A>
+<BR>
+Figure 7</STRONG> 
+	A Gaussian approximated by many powers of (1+<I>Z</I>).
+<P>
+<BR>
+ <A HREF="../Gif/gauss_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Curiously, the filter (.75+.25<I>Z</I>)<SUP><I>N</I></SUP> also tends to the same Gaussian
+but with a different <I>t<SUB>0</SUB></I>.
+A mathematical theorem
+says
+that almost any polynomial raised to the <I>N</I>-th power yields a Gaussian.
+<P><P>
+In seismology we generally fail to observe the
+<B>zero frequency</B>.
+Thus the idealized seismic pulse cannot be a Gaussian.
+An analytic waveform of longstanding popularity in seismology
+is the 
+second derivative of a Gaussian,
+also known as a ``<B>Ricker wavelet</B>.''
+<P>
+Starting from the Gaussian and multiplying by
+(1-<I>Z</I>)<SUP>2</SUP>=1-2<I>Z</I>+<I>Z<SUP>2</SUP></I>
+produces this old, favorite wavelet,
+shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html#fig:ricker">8</A>.<P><CENTER>
+<A NAME="fig:ricker">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/ricker.gif" width=450 ALT = "ricker"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/ricker.gif">ricker</A>
+<BR>
+Figure 8</STRONG> 
+	Ricker wavelet.
+<P>
+<BR>
+ <A HREF="../Gif/ricker_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html198"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html196"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html192"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">FT AS AN INVERTIBLE</A>
+<B> Up:</B> <A NAME="tex2html197"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">FOURIER AND Z-TRANSFORM</A>
+<B> Previous:</B> <A NAME="tex2html193"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node13.html">Differentiator</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

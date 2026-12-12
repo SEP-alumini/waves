@@ -1,0 +1,215 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Downward continuation with Fourier transform</TITLE>
+<META NAME="description" CONTENT="Downward continuation with Fourier transform">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node5.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node8.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html88"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html82"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node8.html">Linking Snell waves to</A>
+<B> Up:</B> <A NAME="tex2html89"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node5.html">DOWNWARD CONTINUATION</A>
+<B> Previous:</B> <A NAME="tex2html83"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node6.html">Continuation of a dipping</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00122000000000000000">
+Downward continuation with Fourier transform</A>
+</H2>
+<P><P>
+One of the main ideas in Fourier analysis
+is that an impulse function
+(a delta function)
+can be constructed by the superposition of sinusoids
+(or complex exponentials).
+In the study of time series this construction is used for the
+<EM>
+impulse response
+</EM>
+of a filter.
+In the study of functions of space,
+it is used to make a physical point source
+that can manufacture the downgoing waves
+that initialize the reflection seismic experiment.
+Likewise observed upcoming waves can be Fourier transformed over <I>t</I> and <I>x</I>.
+<P><P>
+Recall that a plane wave carrying
+an arbitrary waveform is given by
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node2.html#eqn:mvwv">4</A>).
+Specializing the arbitrary function to be
+the real part of the function  <IMG WIDTH="104" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img20.gif"
+ ALT="$ \exp [ - i \omega (t-t_0 ) ]$"> gives
+<A NAME="eqn:2iei5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2iei5">&#160;</A><IMG WIDTH="433" HEIGHT="33"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img21.gif"
+ ALT="\begin{displaymath}
+\hbox{moving cosine wave} \ \ =\ \ \cos
+\left[ \ \omega \lef...
+ ...a \ +\ 
+{z \over v }\ \cos \, \theta \ -\ t \ \right) \ \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+<P>
+Using Fourier integrals on time functions we encounter the
+<EM><B>Fourier kernel</B></EM>
+<IMG WIDTH="63" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img22.gif"
+ ALT="$\exp(-i\omega t)$">.To use Fourier integrals on the
+space-axis  <I>x</I> the spatial angular frequency must be defined.
+Since we will ultimately encounter many space axes
+(three for shot, three for geophone, also the midpoint and offset),
+the convention will be to use a
+subscript on the letter  <I>k</I> to denote the
+axis being Fourier transformed.
+So  <I>k</I><SUB><I>x</I></SUB> is the angular spatial frequency on
+the <I>x</I>-axis and  <IMG WIDTH="60" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img23.gif"
+ ALT="$ \exp ( i k_x x ) $"> is
+its Fourier kernel.
+For each axis and Fourier kernel there is the question of the 
+sign before the <I>i</I>.
+The sign convention used here is the one used in most physics books,
+namely, the one that agrees with equation&nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node7.html#eqn:2iei5">14</A>).
+With this convention, a wave moves in the
+<EM>positive</EM>
+direction along the space axes.
+Thus the Fourier kernel for  (<I>x</I> , <I>z</I> , <I>t</I>)-space
+will be taken to be
+<A NAME="eqn:2iei6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2iei6">&#160;</A><IMG WIDTH="437" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img24.gif"
+ ALT="\begin{displaymath}
+\hbox{Fourier kernel} \ =\ 
+e^{ i \, k_x x} \ e^{ i \, k_z z...
+ ...\omega t} 
+\ = \ 
+\exp [ i ( k_x x \ +\ k_z z \ -\ \omega t ) ]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+<P><P>
+Now for the whistles, bells, and trumpets.
+Equating (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node7.html#eqn:2iei5">14</A>) to the real part of (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node7.html#eqn:2iei6">15</A>),
+physical angles and velocity are related to Fourier components.
+The Fourier kernel has the form of a plane wave.
+These relations should be memorized!
+<A NAME="eqn:sincos">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:sincos">&#160;</A><IMG WIDTH="250" HEIGHT="122"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img25.gif"
+ ALT="\begin{displaymath}
+\vbox{\offinterlineskip
+ 
+ \hrule
+ \halign {&\vrule ... "></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+<P><P>
+A point in <IMG WIDTH="57" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img26.gif"
+ ALT="$(\omega,k_x,k_z)$">-space is a plane wave.
+The one-dimensional Fourier kernel extracts frequencies.
+The multi-dimensional Fourier kernel extracts (monochromatic) plane waves.
+<P><P>
+Equally important is what comes next.
+Insert the angle definitions into the familiar
+relation  <IMG WIDTH="114" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img27.gif"
+ ALT="$ \sin^2 \theta + \cos^2 \theta = 1 $">.This gives a most important relationship:
+<A NAME="eqn:wavedisp">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:wavedisp">&#160;</A><IMG WIDTH="116" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img28.gif"
+ ALT="\begin{displaymath}
+k_x^2 \ +\ k_z^2 \ \ =\ \ { \omega^2 \over v^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+The importance of (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node7.html#eqn:wavedisp">17</A>) is that it enables
+us to make the distinction between
+an arbitrary function and a chaotic function
+that actually is a wavefield.
+Imagine any function  <I>u</I>(<I>t</I>,<I>x</I>,<I>z</I>).
+Fourier transform it to  <IMG WIDTH="69" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img29.gif"
+ ALT="$U(\omega , k_x , k_z ) $">.Look in the  <IMG WIDTH="57" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img26.gif"
+ ALT="$(\omega,k_x,k_z)$">-volume for any nonvanishing
+values of  <I>U</I>.
+You will have a wavefield if and only if
+all nonvanishing <I>U</I> have coordinates that satisfy (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node7.html#eqn:wavedisp">17</A>).
+Even better,
+in practice the (<I>t</I>,<I>x</I>)-dependence at <I>z</I>=0 is usually known,
+but the <I>z</I>-dependence is not.
+Then the <I>z</I>-dependence is found by assuming <I>U</I> is a wavefield,
+so the <I>z</I>-dependence is inferred from (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node7.html#eqn:wavedisp">17</A>).
+<P><P>
+Equation&nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node7.html#eqn:wavedisp">17</A>) also achieves fame as the
+``dispersion relation of the scalar <B>wave equation</B>,''
+a topic developed more fully in IEI.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html88"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html82"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node8.html">Linking Snell waves to</A>
+<B> Up:</B> <A NAME="tex2html89"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node5.html">DOWNWARD CONTINUATION</A>
+<B> Previous:</B> <A NAME="tex2html83"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node6.html">Continuation of a dipping</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

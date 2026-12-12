@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The Nyquist frequency</TITLE>
+<META NAME="description" CONTENT="The Nyquist frequency">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node17.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node17.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html213"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node17.html">Convolution in one domain...</A>
+<B> Up:</B> <A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">FT AS AN INVERTIBLE</A>
+<B> Previous:</B> <A NAME="tex2html214"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">FT AS AN INVERTIBLE</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00141000000000000000">
+The Nyquist frequency</A>
+</H2>
+The highest frequency
+in equation&nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-2">29</A>),
+<IMG WIDTH="115" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img80.gif"
+ ALT="$\omega=2\pi (N-1)/N$">,is almost <IMG WIDTH="18" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img45.gif"
+ ALT="$2\pi$">.This frequency is twice as high as the Nyquist frequency <IMG WIDTH="40" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img81.gif"
+ ALT="$\omega=\pi$">.The <B>Nyquist frequency</B>
+is normally thought of as the ``highest possible'' frequency,
+because <IMG WIDTH="22" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img82.gif"
+ ALT="$e^{i\pi t}$">, for integer <I>t</I>,
+plots as <IMG WIDTH="167" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img83.gif"
+ ALT="$(\cdots ,1,-1,1,-1,1,-1,\cdots)$">.The double Nyquist frequency function,
+<IMG WIDTH="28" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img84.gif"
+ ALT="$e^{i2\pi t}$">, for integer <I>t</I>,
+plots as <IMG WIDTH="116" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img85.gif"
+ ALT="$(\cdots ,1,1,1,1,1,\cdots)$">.So this frequency above the highest frequency is really zero frequency!
+We need to recall that <IMG WIDTH="117" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img86.gif"
+ ALT="$B(\omega)=B(\omega -2\pi )$">.Thus, all the frequencies near the upper end of the range equation&nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-2">29</A>)
+are really small negative frequencies.
+Negative frequencies on the interval <IMG WIDTH="45" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img87.gif"
+ ALT="$(-\pi,0)$">were moved to interval <IMG WIDTH="44" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img88.gif"
+ ALT="$(\pi,2\pi)$">by the matrix form of Fourier summation.
+<P><P>
+A picture of the Fourier transform matrix
+of equation
+(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-3">26</A>)
+is shown in Figure <A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node16.html#fig:matrix">9</A>.
+Notice the Nyquist frequency is the center row
+and center column of each matrix.
+<P><CENTER>
+<A NAME="fig:matrix">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/matrix.gif" width=450 height=450 ALT = "matrix"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/matrix.gif">matrix</A>
+<BR>
+Figure 9</STRONG> 
+	Two different graphical means of showing the
+        real and imaginary parts of the Fourier transform
+	matrix of size <IMG WIDTH="48" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img89.gif"
+ ALT="$32\times 32$">.<P>
+<BR>
+ <A HREF="../Gif/matrix_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/matrix_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/matrix_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/matrix_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/matrix_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html213"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node17.html">Convolution in one domain...</A>
+<B> Up:</B> <A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">FT AS AN INVERTIBLE</A>
+<B> Previous:</B> <A NAME="tex2html214"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">FT AS AN INVERTIBLE</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,243 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>SAMPLED DATA AND Z-TRANSFORMS</TITLE>
+<META NAME="description" CONTENT="SAMPLED DATA AND Z-TRANSFORMS">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node3.html">Linear superposition</A>
+<B> Up:</B> <A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">Convolution and Spectra</A>
+<B> Previous:</B> <A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">Convolution and Spectra</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+SAMPLED DATA AND Z-TRANSFORMS</A>
+</H1>
+<P><P>
+Time and space are ordinarily thought of as continuous,
+but for the purposes of computer analysis we must discretize these axes.
+This is also called
+``<B>sampling</B>'' or ``<B>digitizing</B>.''
+You might worry that discretization is a practical evil
+that muddies all later theoretical analysis.
+Actually, physical concepts have representations
+that are exact in the world of discrete mathematics.
+<P><P>
+Consider the idealized and simplified signal in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html#fig:triv1">1</A>.<P><CENTER>
+<A NAME="fig:triv1">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/triv1.gif">triv1</A>
+<BR>
+Figure 1</STRONG> 
+	A continuous signal sampled at uniform time intervals.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/triv1.gif" width=150 height=75 ALT = "triv1"></TD>
+</TABLE>
+ <A HREF="../Gif/triv1_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/triv1_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/triv1_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/triv1_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/triv1_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+To analyze such an observed signal in a computer,
+it is necessary to approximate it in some way by a list of numbers.
+The usual way to do this is to evaluate or observe <I>b</I>(<I>t</I>)
+at a uniform spacing of points in time,
+call this discretized signal <I>b</I><SUB><I>t</I></SUB>.
+For Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html#fig:triv1">1</A>,
+such a discrete approximation to the continuous
+function could be denoted by the vector
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="299" HEIGHT="15"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img10.gif"
+ ALT="\begin{displaymath}
+b_t \eq (\ldots\ 0,\, 0,\, 1,\, 2,\, 0,\, -1,\, -1,\, 0,\, 0,\, \ldots)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+Naturally, if time points were closer together,
+the approximation would be more accurate.
+What we have done, then, is represent
+a signal by an abstract <I>n</I>-dimensional vector.
+<P><P>
+Another way to represent a signal
+is as a polynomial, where the <EM>coefficients</EM>
+of the polynomial represent the value of <I>b</I><SUB><I>t</I></SUB> at successive times.
+For example,
+<A NAME="eqn:1-1-1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1-1-1">&#160;</A><IMG WIDTH="260" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img11.gif"
+ ALT="\begin{displaymath}
+B(Z) \eq 1 + 2Z + 0Z^2 - Z^3 - Z^4\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+This polynomial is called a ``<B><I>Z</I>-transform</B>.''
+What is the meaning of <I>Z</I> here?
+<I>Z</I> should not take on some numerical value;
+it is instead the <B>unit-delay operator</B>.
+For example, the coefficients of <I>ZB</I>(<I>Z</I>) = <I>Z</I> + 2<I>Z<SUP>2</SUP></I> - <I>Z<SUP>4</SUP></I> -<I>Z<SUP>5</SUP></I>
+are plotted in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html#fig:triv2">2</A>.<P><CENTER>
+<A NAME="fig:triv2">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/triv2.gif">triv2</A>
+<BR>
+Figure 2</STRONG> 
+	The coefficients of <I>ZB</I>(<I>Z</I>) are the shifted
+	version of the coefficients of <I>B</I>(<I>Z</I>).
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/triv2.gif" width=150 height=75 ALT = "triv2"></TD>
+</TABLE>
+ <A HREF="../Gif/triv2_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/triv2_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/triv2_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/triv2_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/triv2_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html#fig:triv2">2</A> shows
+the same waveform as Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html#fig:triv1">1</A>,
+but now the waveform has been delayed.
+So the signal <I>b</I><SUB><I>t</I></SUB> is delayed <I>n</I> time units
+by multiplying <I>B</I>(<I>Z</I>) by <I>Z</I><SUP><I>n</I></SUP>.
+The delay operator <I>Z</I> is important
+in analyzing waves simply because waves take a certain amount of
+time to move from place to place.
+<P><P>
+Another value of the delay operator is that it may be used
+to build up more complicated signals from simpler ones.
+Suppose <I>b</I><SUB><I>t</I></SUB> represents the acoustic pressure function
+or the seismogram observed after a distant explosion.
+Then <I>b</I><SUB><I>t</I></SUB> is called the ``<B>impulse response</B>.''
+If another explosion occurred at <I>t</I> = 10 time units after the first,
+we would expect the pressure function
+<I>y</I>(<I>t</I>) depicted in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html#fig:triv3">3</A>.
+In terms of <I>Z</I>-transforms,
+this pressure function would be expressed as <I>Y</I>(<I>Z</I>) = <I>B</I>(<I>Z</I>) + <I>Z<SUP>10</SUP></I> <I>B</I>(<I>Z</I>).<P><CENTER>
+<A NAME="fig:triv3">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/triv3.gif">triv3</A>
+<BR>
+Figure 3</STRONG> 
+	Response to two explosions.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/triv3.gif" width=225 height=75 ALT = "triv3"></TD>
+</TABLE>
+ <A HREF="../Gif/triv3_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/triv3_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/triv3_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/triv3_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/triv3_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node3.html#SECTION00111000000000000000">
+Linear superposition</A>
+<LI><A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node4.html#SECTION00112000000000000000">
+Convolution with Z-transform</A>
+<LI><A NAME="tex2html78"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html#SECTION00113000000000000000">
+Convolution equation and program</A>
+<LI><A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node6.html#SECTION00114000000000000000">
+Negative time</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node3.html">Linear superposition</A>
+<B> Up:</B> <A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">Convolution and Spectra</A>
+<B> Previous:</B> <A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">Convolution and Spectra</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

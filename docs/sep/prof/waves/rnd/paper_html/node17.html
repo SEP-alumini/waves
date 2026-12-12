@@ -1,0 +1,193 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>SPECTRAL FLUCTUATIONS</TITLE>
+<META NAME="description" CONTENT="SPECTRAL FLUCTUATIONS">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html213"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html">Paradox: large n vs.</A>
+<B> Up:</B> <A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">Resolution and random signals</A>
+<B> Previous:</B> <A NAME="tex2html214"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html">Variance of the sample</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00140000000000000000">
+SPECTRAL FLUCTUATIONS</A>
+</H1>
+Recall the basic model of time-series analysis,
+namely, random numbers passing through a filter.
+A sample of input, filter, and output amplitude spectra
+is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html#fig:filter">7</A>.<P><CENTER>
+<A NAME="fig:filter">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/filter.gif">filter</A>
+<BR>
+Figure 7</STRONG> 
+	Random numbers into a filter.
+	Top is a spectrum of random numbers.
+	Middle is the spectrum of a filter.
+	Bottom is the spectrum of filter output.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/filter.gif" width=225 ALT = "filter"></TD>
+</TABLE>
+ <A HREF="../Gif/filter_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+From the spectrum of the output we can guess the spectrum of the filter,
+but the figure shows there are some limitations
+in our ability to do so.
+Let us analyze this formally.
+<P><P>
+Observations of sea level over a long period of time
+can be summarized in terms of a few statistical averages,
+such as the mean height <I>m</I> and the variance <IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img34.gif"
+ ALT="$\sigma^2$">.Another important kind of statistical average
+for use on geophysical time series
+is the
+``<B>power spectrum</B>.&quot;
+Many mathematical models
+explain only statistical averages of data and not the data itself.
+To recognize certain <B>pitfall</B>s
+and understand certain fundamental limitations
+on work with power spectra,
+we first consider the idealized example of random numbers.
+<P><P><CENTER>
+<A NAME="fig:auto">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/auto.gif" width=450 ALT = "auto"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/auto.gif">auto</A>
+<BR>
+Figure 8</STRONG> 
+	Autocorrelation and spectra of random numbers.
+<P>
+<BR>
+ <A HREF="../Gif/auto_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html#fig:auto">8</A> shows a signal that is a burst of noise;
+its Fourier transform, and the transform squared;
+and its inverse transform, the autocorrelation.
+<P>
+Here the FT squared is the same
+as the more usual FT times its complex conjugate--because
+the noise-burst signal is even, its FT is real.
+<P><P>
+Notice that the <B>autocorrelation</B> has a big spike at zero lag.
+This spike represents the correlation of the random numbers with themselves.
+The other lags are much smaller.
+They represent the correlation of the noise burst with itself shifted.
+Theoretically,
+the noise burst is <EM>not</EM> correlated with itself shifted:
+these small fluctuations result
+from the finite extent of the noise sample.
+<P><P>
+Imagine many copies of Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html#fig:auto">8</A>.
+Ensemble averaging would amount to adding these other autocorrelations
+or, equivalently, adding these other spectra.
+The fluctuations aside the central lobe of the autocorrelation
+would be destroyed by
+ensemble averaging, and
+the fluctuations in the spectrum would be smoothed out.
+The
+<B>expectation of the autocorrelation</B>
+is that it is an impulse at zero lag.
+The <B>expectation of the spectrum</B>
+is that it is a constant, namely,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="240" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img76.gif"
+ ALT="\begin{displaymath}
+\E[\hat S(Z)] \eq S(Z) \eq {\rm const}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(29)</TD></TR>
+</TABLE>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html223"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html#SECTION00141000000000000000">
+Paradox: large n vs. the ensemble average</A>
+<LI><A NAME="tex2html224"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node19.html#SECTION00142000000000000000">
+An example of the bandwidth/reliability tradeoff</A>
+<LI><A NAME="tex2html225"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node20.html#SECTION00143000000000000000">
+Spectral estimation</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html213"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html">Paradox: large n vs.</A>
+<B> Up:</B> <A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">Resolution and random signals</A>
+<B> Previous:</B> <A NAME="tex2html214"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html">Variance of the sample</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Multidimensional deconvolution examples</TITLE>
+<META NAME="description" CONTENT="Multidimensional deconvolution examples">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node4.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html13"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html11"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html14"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html">2-D MODELING AND DECON</A>
+<B> Up:</B> <A NAME="tex2html12"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>Multidimensional deconvolution examples</H1>
+        <A NAME="paper:mda">&#160;</A>
+<P><P>
+Deconvolution is a well-known process
+with deep and complex theoretical underpinnings.
+Here we'll begin with a superficial view of the theory
+and then jump to some examples in two-dimensional space.
+<P><P>
+One definition of science that distinguishes it
+from other views of the human condition is that science
+is those studies that offer demonstrable predictive power.
+That direction brings us too far afield.
+Never-the-less, science can be formalized as
+the construction of predicted data
+that can be compared with observed data.
+This requires a theory.
+Oft times, we really don't have a theory that we have
+much confidence in.
+Fortunately, there is an ``all-purpose'' theory
+of statistical signal processing
+that often allows us some predictability.
+Basically, it goes like this.
+<P><P>
+We have some data.
+From this data we can estimate a spectrum.
+By assuming the spectrum remains constant in time or space
+(stationary assumption),
+we have a certain predictive power.
+How much power this amounts to in practice
+depends on lots of things we won't examine 
+in this brief introduction beyond saying
+that it depends a lot on both the observed data
+and the validity of the stationary assumption.
+<P><P>
+It often happens that the item of interest
+is not the prediction,
+but the error in the prediction.
+For example, we might be given the history
+of the stock market upon which to estimate the spectrum.
+Then we might be asked to predict (for each moment in time),
+the market price tomorrow based on today's price and all
+previous prices.
+The display that is often of interest is the error in prediction,
+did we overshoot or undershoot?
+Theoretically,
+it turns out that the prediction error is spectally white.
+If it had any other spectrum,
+that would imply suboptimum prediction.
+This leads to the simplest definition of prediction error,
+the definition we will adopt here.
+(The examples here come from one of my other books (GEE).
+These examples are based not on spectra,
+but on actual prediction error,
+but we will not examine the distinction,
+a distinction that is small compared to the essential ideas
+discussed here.)
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html15"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html#SECTION00110000000000000000">
+2-D MODELING AND DECON</A>
+<LI><A NAME="tex2html16"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node3.html#SECTION00120000000000000000">
+DATA RESTORATION</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html13"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html11"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html14"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/mda/paper_html/node2.html">2-D MODELING AND DECON</A>
+<B> Up:</B> <A NAME="tex2html12"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,249 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Convolution and Spectra</TITLE>
+<META NAME="description" CONTENT="Convolution and Spectra">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node28.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html39"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">SAMPLED DATA AND Z-TRANSFORMS</A>
+<B> Up:</B> <A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>Convolution and Spectra</H1>
+<P>
+When Fourier transforms are applicable,
+it means the ``earth response'' now is
+the same as the earth response later.
+Switching our point of view from time to space,
+the applicability of Fourier transformation means that
+the ``<B>impulse response</B>'' here is
+the same as the impulse response there.
+An <I>impulse</I> is a column vector full of zeros
+with somewhere a one, say <IMG WIDTH="96" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img1.gif"
+ ALT="$(0,0,1,0,0,\cdots)'$">(where the prime ()' means transpose the row into a column.)
+An <I>impulse response</I> is a column from the matrix
+<P><A NAME="eqn:contran1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:contran1">&#160;</A><IMG WIDTH="531" HEIGHT="176"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img2.gif"
+ ALT="\begin{displaymath}
+\bold q \eq
+\left[ 
+\begin{array}
+{c}
+ q_0 \\  
+ q_1 \\  
+ q...
+ ..._3 \\  
+ p_4 \\  
+ p_5
+ \end{array} \right]
+\eq \bold B \bold p\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+The impulse response is
+the <IMG WIDTH="8" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img3.gif"
+ ALT="$\bold q$"> that
+comes out when the input <IMG WIDTH="8" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img4.gif"
+ ALT="$\bold p$">is an impulse.
+In a typical application, the matrix would be about <IMG WIDTH="79" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img5.gif"
+ ALT="$1000\times 1000$">and not the simple <IMG WIDTH="30" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img6.gif"
+ ALT="$8\times 6$"> example that I show you above.
+Notice that each column in the matrix contains the same waveform
+(<I>b<SUB>0</SUB></I>,<I>b<SUB>1</SUB></I>,<I>b<SUB>2</SUB></I>).
+This waveform is called the ``impulse response''.
+The collection of impulse responses in
+equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html#eqn:contran1">1</A>)
+defines the the <I>convolution</I> operation.
+<P><P>
+Not only do the columns of the matrix contain the same impulse response,
+but each row likewise contains the same thing,
+and that thing is the backwards impulse response
+(<I>b<SUB>2</SUB></I>,<I>b<SUB>1</SUB></I>,<I>b<SUB>0</SUB></I>).
+Suppose
+(<I>b<SUB>2</SUB></I>,<I>b<SUB>1</SUB></I>,<I>b<SUB>0</SUB></I>)
+were numerically equal to
+<IMG WIDTH="88" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img7.gif"
+ ALT="$(1,-2,1)/\Delta t^2$">.Then equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html#eqn:contran1">1</A>) would be like the differential equation
+<IMG WIDTH="54" HEIGHT="23" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img8.gif"
+ ALT="${d^2\over dt^2}p=q$">.Equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html#eqn:contran1">1</A>) would be a finite-difference representation
+of a differential equation.
+Two important ideas are equivalent;
+either they are both true or they are both false:
+<DL COMPACT>
+<DT>1.
+<DD>The columns of the matrix all hold the same impulse response.
+<DT>2.
+<DD>The differential equation has constant coefficients.
+</DL>
+<P><P>
+Let us take a quick peek ahead.
+The relationship of equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html#eqn:contran1">1</A>) with Fourier transforms
+is that the <I>k</I>-th row in (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html#eqn:contran1">1</A>) is the <I>k</I>-th power
+of <I>Z</I> in a polynomial multiplication <I>Q</I>(<I>Z</I>)=<I>B</I>(<I>Z</I>)<I>P</I>(<I>Z</I>).
+The relationship of any polynomial such as <I>Q</I>(<I>Z</I>) to Fourier Transforms
+results from the relation <IMG WIDTH="61" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img9.gif"
+ ALT="$Z=e^{i\omega\Delta t}$">, as we will see.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html#SECTION00110000000000000000">
+SAMPLED DATA AND Z-TRANSFORMS</A>
+<UL>
+<LI><A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node3.html#SECTION00111000000000000000">
+Linear superposition</A>
+<LI><A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node4.html#SECTION00112000000000000000">
+Convolution with Z-transform</A>
+<LI><A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html#SECTION00113000000000000000">
+Convolution equation and program</A>
+<LI><A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node6.html#SECTION00114000000000000000">
+Negative time</A>
+</UL>
+<LI><A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html#SECTION00120000000000000000">
+FOURIER SUMS</A>
+<UL>
+<LI><A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html#SECTION00121000000000000000">
+Superposition of sinusoids</A>
+<LI><A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html#SECTION00122000000000000000">
+Sampled time and Nyquist frequency</A>
+<LI><A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html#SECTION00123000000000000000">
+Fourier sum</A>
+</UL>
+<LI><A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html#SECTION00130000000000000000">
+FOURIER AND Z-TRANSFORM</A>
+<UL>
+<LI><A NAME="tex2html50"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node12.html#SECTION00131000000000000000">
+Unit circle</A>
+<LI><A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node13.html#SECTION00132000000000000000">
+Differentiator</A>
+<LI><A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html#SECTION00133000000000000000">
+Gaussian examples</A>
+</UL>
+<LI><A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#SECTION00140000000000000000">
+FT AS AN INVERTIBLE MATRIX</A>
+<UL>
+<LI><A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node16.html#SECTION00141000000000000000">
+The Nyquist frequency</A>
+<LI><A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node17.html#SECTION00142000000000000000">
+Convolution in one domain...</A>
+<LI><A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node18.html#SECTION00143000000000000000">
+Inverse Z-transform</A>
+</UL>
+<LI><A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html#SECTION00150000000000000000">
+SYMMETRIES</A>
+<UL>
+<LI><A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node20.html#SECTION00151000000000000000">
+Laying out a mesh</A>
+</UL>
+<LI><A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html#SECTION00160000000000000000">
+CORRELATION AND SPECTRA</A>
+<UL>
+<LI><A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node22.html#SECTION00161000000000000000">
+Spectra in terms of Z-transforms</A>
+<LI><A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node23.html#SECTION00162000000000000000">
+Two ways to compute a spectrum</A>
+<LI><A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node24.html#SECTION00163000000000000000">
+The comb function</A>
+<LI><A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node25.html#SECTION00164000000000000000">
+Undersampled field data</A>
+<LI><A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node26.html#SECTION00165000000000000000">
+Common signals</A>
+<LI><A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node27.html#SECTION00166000000000000000">
+Spectral transfer function</A>
+</UL></UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html39"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">SAMPLED DATA AND Z-TRANSFORMS</A>
+<B> Up:</B> <A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

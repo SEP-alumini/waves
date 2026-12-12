@@ -1,0 +1,239 @@
+\inputdir{/homes/sep/prof/waves/Adm}
+\batchmode
+\def\figdir{nop/../Fig}
+\chapter{Multidimensional deconvolution examples}
+        \label{paper:mda}
+\sx{multidimensional spectra}
+\sx{multidimensional deconvolution}
+\sx{deconvolution}
+\par
+Deconvolution is a well-known process
+with deep and complex theoretical underpinnings.
+Here we'll begin with a superficial view of the theory
+and then jump to some examples in two-dimensional space.
+
+\par
+One definition of science that distinguishes it
+from other views of the human condition is that science
+is those studies that offer demonstrable predictive power.
+That direction brings us too far afield.
+Never-the-less, science can be formalized as
+the construction of predicted data
+that can be compared with observed data.
+This requires a theory.
+Oft times, we really don't have a theory that we have
+much confidence in.
+Fortunately, there is an ``all-purpose'' theory
+of statistical signal processing
+that often allows us some predictability.
+Basically, it goes like this.
+
+\par
+We have some data.
+From this data we can estimate a spectrum.
+By assuming the spectrum remains constant in time or space
+(stationary assumption),
+we have a certain predictive power.
+How much power this amounts to in practice
+depends on lots of things we won't examine 
+in this brief introduction beyond saying
+that it depends a lot on both the observed data
+and the validity of the stationary assumption.
+
+\par
+It often happens that the item of interest
+is not the prediction,
+but the error in the prediction.
+For example, we might be given the history
+of the stock market upon which to estimate the spectrum.
+Then we might be asked to predict (for each moment in time),
+the market price tomorrow based on today's price and all
+previous prices.
+The display that is often of interest is the error in prediction,
+did we overshoot or undershoot?
+Theoretically,
+it turns out that the prediction error is spectally white.
+If it had any other spectrum,
+that would imply suboptimum prediction.
+This leads to the simplest definition of prediction error,
+the definition we will adopt here.
+(The examples here come from one of my other books (GEE).
+These examples are based not on spectra,
+but on actual prediction error,
+but we will not examine the distinction,
+a distinction that is small compared to the essential ideas
+discussed here.)
+
+\section{2-D MODELING AND DECON}
+\par
+This chapter shows many examples to give some feeling
+for multidimensional spectra, deconvolution, and modeling.
+In each of Figures 
+\ref{fig:wood}-\ref{fig:WGstack}
+we see three panels.
+The left panel is a two-dimensional data set
+which is an image of something that might be familiar.
+Let this data $d(x,y)$ have \bx{Fourier Transform}
+$D(k_x,k_y)$.
+\par
+Define noise $n(x,y)$ to be a plane of random numbers.
+In Fourier space,
+these numbers are
+$N(k_x,k_y)$.
+Now compute an amplitude spectrum by smoothing
+$A=\sqrt{\overline{N(k_x,k_y)} N(k_x,k_y})$.
+Using this noise we compute the synthetic data in the center frame.
+It has the 2-D spectrum $N\times A$
+which is the same 2-D
+{\em amplitude}
+spectrum of the given data
+but a different
+{\em phase}
+spectrum.
+
+\par
+For each illustration, notice the similarities
+and differences between the real data and the synthetic data.
+
+\par
+The rightmost frame has Fourier Transform $D/A$,
+the original data with its spectrum divided out.
+What we see is called ``deconvolved data''.
+It is also called ``\bx{prediction error}''.
+Theoretically, its output is ``white''.
+Actually its spectrum is only approximately white
+because the spectrum is smoothed before it is
+divided out.
+(The name prediction error derives from a simple model
+that can be applied to all data.  This simple model
+is that all data can be modeled as white noise into a filter
+where the filter has a spectrum that is a smoothed version
+of that of the data.)
+
+%The 2-D spectrum of this image lies in $(k_x,k_y)$-space.
+%It is computed, smoothed, but not shown.
+%This 2-D spectrum is returned to the physical $(x,y)$-plane.
+
+\activeplot{granite}{width=6.0in,height=1.75in}{NR} {
+ Synthetic granite matches the training image quite well.
+ The prediction error is large at crystal grain boundaries
+ and almost seems to outline the grains.
+ }
+
+%\par
+%Theoretically, the right frame tends towards a white spectrum.
+%Earlier you could notice
+%the filter size by knowing that the output
+%was taken to be zero where the filter is only partially on the data.
+%This was annoying on real data where we didn't want to throw
+%away any data around the sides.
+%Now the filtering is done without a call to the boundary module
+%so we have typical helix wraparound.
+
+\activeplot{wood}{width=6.0in,height=1.75in}{NR} {
+ Synthetic wood grain has too little white.
+ This is because of the nonsymmetric brightness histogram of natural wood.
+ Again, the deconvolution looks random as expected.
+ }
+
+\activeplot{herr}{width=6.0in,height=1.75in}{NR} {
+ A banker's suit (left).  A student's suit (center).  My suit (right).
+ The deconvolution is large where the weave changes direction
+ (herring bone spine).
+ }
+
+\activeplot{basket}{width=6.0in,height=1.70in}{NR} {
+ Basket weave.
+ The synthetic data fails to segregate the two dips into a checkerboard pattern.
+ The deconvolution looks structured.
+ }
+
+\activeplot{brick}{width=6.0in,height=1.70in}{NR} {
+ Brick.
+ Synthetic brick edges are everywhere
+ and do not enclose blocks containing a fixed color.
+ PEF output highlights the mortar.
+ }
+
+\activeplot{ridges}{width=6.0in,height=1.70in}{NR} {
+ Ridges.
+ A spectacular failure of the stationarity assumption.
+ All dips are present but in different locations.
+ The ridges have been sharpened by the deconvolution.
+ }
+
+\activeplot{WGstack}{width=6.0in,height=3.5in}{NR} {
+ Gulf of Mexico seismic section, modeled, and deconvolved.
+ Do you see any drilling prospects in the synthetic data?
+ The deconvolution suppresses the strong horizontal
+ layering giving a better view of the hyperbolas.
+ }
+
+%\par
+%Since a PEF tends to the inverse of the spectrum of its input,
+%results similar to these could probably be found
+%using Fourier transforms, smoothing spectra, etc.
+%We used PEFs because of their flexibility.
+%The filters can be any shape.
+%They can dodge around missing data, or we can use them
+%to estimate missing data.
+%We avoid periodic boundary assumptions inherent to FT.
+%The PEF's are designed only internal to known data, not off edges
+%so they are readily adaptible to nonstationarity.
+%Thinking of these textures as seismic time slices,
+%the textures could easily be required to pass thru specific
+%values at well locations.  
+
+\section{DATA RESTORATION}
+
+\sx{data restoration}
+\sx{restoration, data}
+
+Figures
+\ref{fig:herr-hole-fill}-\ref{fig:WGstack-hole-fill}
+demonstrate the success
+and lack of success of a process
+to replace missing data
+by data of the correct spectrum.
+Although real data is always better than synthetic data,
+especially synthetic data produced with
+a primitive theory involving only spectra,
+the fact is that synthetic data is
+often better than zero data.
+\par
+In geophysical parameter fitting (inversion)
+you would not want to fit parameters to synthetic data,
+but in imaging processes like migration,
+synthetic data is better than zero data.
+This would be true for Figure \ref{fig:WGstack-hole-fill}.
+
+\activeplot{herr-hole-fill}{width=6.0in,height=1.75in}{NR,M} {
+	The herringbone texture is a patchwork of two textures.
+	We notice that data missing from the hole tends
+	to fill with the texture at the edge of the hole.
+	The spine of the herring fish, however, is not modeled at all.
+	}
+
+\activeplot{brick-hole-fill}{width=6.0in,height=1.75in}{NR,M} {
+	The brick texture has a mortar part
+	(both vertical and horizontal joins) and a brick surface part.
+	These three parts enter the empty area
+	but do not end where they should.
+	}
+
+\activeplot{ridges-hole-fill}{width=6.0in,height=1.75in}{NR,M} {
+	The theoretical model
+	is a poor fit to the ridge data
+	since the prediction must try to match ridges
+	of all possible orientations.
+	This data requires a broader theory which incorporates
+	the possibility of nonstationarity (space variable slope).
+	}
+
+\activeplot{WGstack-hole-fill}{width=6.0in,height=3.5in}{NR,M} {
+	Filling the missing seismic data.
+	The imaging process known as ``migration'' would
+	suffer diffraction artifacts in the gapped data
+	that it would not suffer on the restored data.
+	}
+

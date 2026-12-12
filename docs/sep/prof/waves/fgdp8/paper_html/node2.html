@@ -1,0 +1,355 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>REFLECTION AND TRANSMISSION COEFFICIENTS</TITLE>
+<META NAME="description" CONTENT="REFLECTION AND TRANSMISSION COEFFICIENTS">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html">THE LAYER MATRIX</A>
+<B> Up:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">Waves in layered media</A>
+<B> Previous:</B> <A NAME="tex2html28"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">Waves in layered media</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+REFLECTION AND TRANSMISSION COEFFICIENTS</A>
+</H1>
+<P>
+Consider two halfspaces (deep ocean on top of earth, for example).
+If a wave of unit amplitude is incident onto the boundary,
+there is a <B>transmitted wave</B>
+of amplitude <I>t</I> and a <B>reflected wave</B> of
+amplitude <I>c</I> as depicted in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html#fig:8-1">1</A>.
+<P><P><CENTER>
+<A NAME="fig:8-1">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-1.gif">8-1</A>
+<BR>
+Figure 1</STRONG> Waves incident, reflected <I>c</I>,
+	and transmitted <I>t</I> at an interface.
+<TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-1.gif" width=300 ALT = "8-1"></TD>
+</TABLE>
+ <A HREF="../Gif/8-1_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+A very simple relationship exists between
+<I>t</I> and <I>c</I>.
+The wave amplitudes have a physical meaning
+of something like pressure,
+material displacement, traction,
+or tangential electric or magnetic fields.
+These physical variables must
+be the same value on either side of the boundary.
+This means the transmitted wave must equal
+the sum of the incident plus reflected waves.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:8-1-1">&#160;</A><A NAME="eqn:8-1-2">&#160;</A><A NAME="eqn:8-1-1">&#160;</A><A NAME="eqn:8-1-2">&#160;</A><A NAME="eqn:8-1-2">&#160;</A><A NAME="eqn:8-1-1">&#160;</A><IMG WIDTH="92" HEIGHT="41" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img2.gif"
+ ALT="\begin{eqnarray}
+t & = & 1 + c
+\\ t' & = & 1 + c'\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+<P>
+The <B>reflection coefficient</B> <I>c</I> may be positive or negative
+so the <B>transmission coefficient</B> <I>t</I> may be greater than unity.
+It may seem surprising that <I>t</I> can be greater than unity.
+This does not violate any physical laws.
+At the seashore we see waves approaching the shore
+and they get larger as they arrive.
+Energy is not determined by wave height alone.
+Energy is equal to the squared wave amplitude
+multiplied by a proportionality factor <I>Y</I>
+depending upon the medium in which the wave is measured.
+If we denote the factor of the top medium
+by <I>Y<SUB>1</SUB></I> and the bottom by <I>Y<SUB>2</SUB></I>,
+then the statement that the energy before
+incidence equals the energy after incidence is
+<A NAME="eqn:8-1-3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8-1-3">&#160;</A><IMG WIDTH="164" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img3.gif"
+ ALT="\begin{displaymath}
+Y_2 1^2 \eq Y_2 c^2 + Y_1 t^2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+solving for <I>c</I> leads us to
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=4 ALIGN="CENTER" NOWRAP><A NAME="eqn:8-1-4">&#160;</A><A NAME="eqn:8-1-4">&#160;</A><A NAME="eqn:8-1-4">&#160;</A><IMG WIDTH="220" HEIGHT="115" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img4.gif"
+ ALT="\begin{eqnarray}
+0 & = & -Y_2 + Y_2 c^2 + Y_1(1 + c)^2 \nonumber \\ 0 & = & Y_2 ...
+ ...1)c + (Y_1 - Y_2) \nonumber \\ c & = & {Y_2 - Y_1 \over Y_2 + Y_1}\end{eqnarray}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(4)</TD></TR>
+</TABLE>
+<P>
+In acoustics the up- and downgoing
+wave variables may be normalized to either
+pressure or velocity.
+When they measure velocity,
+the scale factor multiplying velocity
+squared is called the <B>impedance</B> <I>I</I>.
+When they measure pressure,
+the scale factor is called the <B>admittance</B> <I>Y</I>.
+<P><P>
+The wave <I>c</I>' which reflects when energy is 
+incident from the other side is obtained
+from (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html#eqn:8-1-4">4</A>) if <I>Y<SUB>1</SUB></I> and <I>Y<SUB>2</SUB></I> are
+interchanged.  Thus
+<A NAME="eqn:8-1-5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8-1-5">&#160;</A><IMG WIDTH="87" HEIGHT="13"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img5.gif"
+ ALT="\begin{displaymath}
+c' \eq -c\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+</TABLE>
+<P><P>
+A perfectly reflecting interface
+is one which does not allow energy through.
+This comes about not only when <I>t</I> = 0
+or <I>c</I> = -1,
+but also when <I>t</I> = 2 or <I>c</I> = +1.
+To see this,
+note that on the left in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html#fig:8-1">1</A>
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:8-1-6">&#160;</A><A NAME="eqn:8-1-6">&#160;</A><A NAME="eqn:8-1-6">&#160;</A><IMG WIDTH="414" HEIGHT="98" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img6.gif"
+ ALT="\begin{eqnarray}
+\mbox{Energy transmitted} \over \mbox{Energy incident}
+& = & {Y...
+ ...1 + Y_2} \right) ^2
+ \eq {4 \; {Y_1} \; {Y_2} \over (Y_1 + Y_2)^2}\end{eqnarray}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(6)</TD></TR>
+</TABLE>
+<P>
+Equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html#eqn:8-1-6">6</A>) says that 100 percent
+of the incident energy is transmitted when <I>Y<SUB>1</SUB></I> = <I>Y<SUB>2</SUB></I>,
+but the percentage of transmission is very small when
+<I>Y<SUB>1</SUB></I> and <I>Y<SUB>2</SUB></I> are very different.
+<P><P>
+<P>
+Ordinarily there are two kinds of variables used 
+to describe waves,
+and both of these can be continuous at a material discontinuity.
+One is a scalar like pressure,
+tension, voltage, potential,
+stress, or temperature.
+The other is a vector which we use the vertical component.
+Examples of the latter are velocity,
+stretch, electric current, dislacement,
+and heat flow.
+Occasionally a wave variable is a <B>tensor</B>.
+When a <B>boundary condition</B> is the vanishing of one of the
+motion components,
+then the boundary is often said to be rigid.
+When it is the pressure or potential which vanishes,
+then the boundary is often said to be free.
+Rigid and free boundaries reflect waves with unit 
+magnitude reflection coefficients.
+<P><P>
+<P>
+A goal here is to establish fundamental
+mathematical properties of waves in layers while minimizing
+specialization to any particular physical type of waves.
+Each physical problem has its own differential equations.
+These equations are Fourier transformed over <I>x</I> and <I>y</I>
+leading to coupled ordinary differential equations in depth <I>z</I>.
+This analytical process is explained in more detail in FGDP.
+The next step is an <B>eigenvector</B> analysis
+that relates the physical variables
+to our abstract up- and down-going waves <I>U</I> and <I>D</I>.
+In order to better understand boundary conditions
+we will examine one concrete example, acoustic waves.
+<P><P>
+In acoustics we have <B>pressure</B> <I>P</I> 
+and vertical component of <B>parcel velocity</B> <I>W</I>
+(not to be confused with wave velocity <I>v</I>).
+The acoustic pressure <I>P</I> is the sum of <I>U</I> and <I>D</I>.
+Vertical velocity <I>W</I> obviously changes sign when
+the <I>z</I> axis changes sign (interchange of up and down)
+and that accounts for the minus sign in the definition of <I>W</I>.
+(The eigenvector analysis provides us with
+the scaling factor <I>Y</I>.)
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:8-1-8a">&#160;</A><A NAME="eqn:8-1-8b">&#160;</A><A NAME="eqn:8-1-8a">&#160;</A><A NAME="eqn:8-1-8b">&#160;</A><A NAME="eqn:8-1-8b">&#160;</A><A NAME="eqn:8-1-8a">&#160;</A><IMG WIDTH="131" HEIGHT="41" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img7.gif"
+ ALT="\begin{eqnarray}
+P & = & D + U
+\\ W & = & (D - U)Y\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(7)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+These definitions are easily inverted.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:8-1-7a">&#160;</A><A NAME="eqn:8-1-7b">&#160;</A><A NAME="eqn:8-1-7a">&#160;</A><A NAME="eqn:8-1-7b">&#160;</A><A NAME="eqn:8-1-7b">&#160;</A><A NAME="eqn:8-1-7a">&#160;</A><IMG WIDTH="131" HEIGHT="77" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img8.gif"
+ ALT="\begin{eqnarray}
+D & = & {P + W/Y \over 2}
+\\ U & = & {P - W/Y \over 2}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+<P><P>
+For sound waves in the ocean,
+the sea surface is nearly a perfect reflector
+because of the great contrast between air and water.
+If this interface is idealized to a perfect reflector,
+then it is a free surface.
+Since the pressure vanishes on a free surface,
+we have <I>D</I> = -<I>U</I> at the surface 
+so the reflection coefficient is -1 as shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html#fig:8-2">2</A>.
+<P><CENTER>
+<A NAME="fig:8-2">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-2.gif">8-2</A>
+<BR>
+Figure 2</STRONG> A waveform <I>R</I>(<I>Z</I>) reflecting
+	at the surface of the sea.  Pressure equal to <I>U</I> + <I>D</I>
+	vanishes at the surface.  The vertical velocity of the
+	surface is proportional to <I>D</I> - <I>U</I>.  Theoretically,
+	waves are observed by measuring <I>W</I> at the surface.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-2.gif" width=300 ALT = "8-2"></TD>
+</TABLE>
+ <A HREF="../Gif/8-2_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+In principle we should measure velocity <I>W</I> at the water surface.
+In practice, we generally measure pressure <I>P</I> a few meters below
+the free surface.
+<P><P>
+The pressure normally vanishes at the sea surface, 
+but if we wish to initiate an impulsive disturbance,
+the pressure may momentarily take on some other value,
+say 1.
+This 1 denotes a constant function of frequency
+which is an impulsive function of time at <I>t</I>=0.
+Ensuing waves are depicted in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html#fig:8-3">3</A>
+where the upcoming wave -<I>R</I>(<I>Z</I>) is a consequence of
+both the downgoing 1 and the downgoing +<I>R</I>(<I>Z</I>).
+The vertical component of velocity <I>W</I>
+of the sea surface due to the source
+and to the resulting acoustic wave is <I>D</I> - <I>U</I> = 1 + 2<I>R</I>(<I>Z</I>).
+<P><P><CENTER>
+<A NAME="fig:8-3">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-3.gif">8-3</A>
+<BR>
+Figure 3</STRONG> An initial downgoing disturbance
+	1 results in a later upgoing reflected wave -<I>R</I>(<I>Z</I>) which
+	reflects back down as <I>R</I>(<I>Z</I>).  The pressure at the
+	surface is <I>D</I> + <I>U</I> = 1 + <I>R</I> - <I>R</I> = 1.
+<TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-3.gif" width=300 ALT = "8-3"></TD>
+</TABLE>
+ <A HREF="../Gif/8-3_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI> In a certain application continuity is expressed
+by saying that <I>D</I>-<I>U</I> is the same on either side of
+the interface.  This implies that <I>t</I> = 1 - <I>c</I>.
+Derive an equation like (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html#eqn:8-1-4">4</A>) for the
+reflection coefficient in terms of the admittance <I>Y</I>.
+<LI> What are reflection and transmission coefficients
+in terms of the impedance <I>I</I>?
+(Clear fractions from your result.)
+<LI> From the principle of energy conservation we
+showed that <I>c</I>' = -<I>c</I>.  It may also be deduced
+from time reversal.  To do this, copy Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html#fig:8-1">1</A>
+with arrows reversed.  Scale and linearly superpose various
+figures in an attempt to create a situation where a
+figure like the right-hand side of Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html#fig:8-1">1</A>
+has -<I>c</I>' for the reflected wave.
+(<font size=-1><small>HINT</small></font>: Draw arrows at normal incidence.)
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html">THE LAYER MATRIX</A>
+<B> Up:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">Waves in layered media</A>
+<B> Previous:</B> <A NAME="tex2html28"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">Waves in layered media</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,26 @@
+			Alternating CDP geometry 
+			  in revised IEI ebook
+		      (prof/bas/vela/vscan/README)
+
+history file
+------------
+	if ds == dg then history file contains
+					CDPtype=2
+
+
+gather processing programs
+--------------------------
+Affects only main programs (Mutter Nmo1 Stack1 Veltran)
+which now contain the lines:
+
+	from history:	integer CDPtype=1
+
+	x0 = o2 + (d2/CDPtype) * ( (i3-1) - ((i3-1)/CDPtype)*CDPtype  )
+
+
+warnings
+--------
+The first CDP gather must be the one with minimum lead in.
+	To maintain this condition, 
+	Window's argument f3 must always be
+	an integer multiple of CDPtype.

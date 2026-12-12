@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Tutorial Kirchhoff code</TITLE>
+<META NAME="description" CONTENT="Tutorial Kirchhoff code">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node5.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node3.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node5.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node5.html">Kirchhoff artifacts</A>
+<B> Up:</B> <A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node3.html">THE KIRCHHOFF IMAGING METHOD</A>
+<B> Previous:</B> <A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node3.html">THE KIRCHHOFF IMAGING METHOD</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00121000000000000000">
+Tutorial Kirchhoff code</A>
+</H2>
+<P><P>
+Subroutine <TT>kirchslow()</TT> below is the best tutorial
+<B>Kirchhoff migration</B>-modeling program I could devise.
+Think of data as a function of traveltime <I>t</I> and the horizontal axis <I>x</I>.
+Think of model (or image) as a function of traveltime <I>t</I>
+and the horizontal axis <I>x</I>.
+The program copies information from data space <TT>data(it,iy)</TT>
+to model space <TT>modl(iz,ix)</TT> or vice versa.
+<P><P>
+Data space and model space each have two axes.
+Of the four axes, three are independent (stated by loops)
+and the fourth is derived by the circle-hyperbola
+relation <IMG WIDTH="100" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/img1.gif"
+ ALT="$t^2=\tau^2+x^2/v^2$">.Subroutine <TT>kirchslow()</TT>
+for <TT>adj=0</TT> copies
+information from model space to data space,
+i.e.&nbsp;from the hyperbola top to its flanks.
+For <TT>adj=1</TT>, data summed over the hyperbola flanks
+is put at the hyperbola top.
+<P><A NAME="_prog:kirchslow">&#160;</A> <FONT COLOR="#800080"><PRE>
+# Kirchhoff migration and diffraction.  (tutorial, slow)
+#
+subroutine kirchslow(   adj, add,  velhalf, t0,dt,dx, modl,nt,nx,  data)
+integer ix,iy,it,iz,nz, adj, add,                          nt,nx
+real x0,y0,dy,z0,dz,t,x,y,z,hs,    velhalf, t0,dt,dx, modl(nt,nx), data(nt,nx)
+call adjnull(           adj, add,                     modl,nt*nx,  data,nt*nx)
+x0=0.;  y0=0;  dy=dx;  z0=t0;  dz=dt; nz=nt
+do ix= 1, nx {  x = x0 + dx * (ix-1)
+do iy= 1, nx {  y = y0 + dy * (iy-1)
+do iz= 1, nz {  z = z0 + dz * (iz-1)            # z = travel-time depth
+        hs=      (x-y) / velhalf
+        t = sqrt( z * z  +  hs * hs )
+        it = 1.5 + (t-t0) / dt
+        if( it &lt;= nt )
+                if( adj == 0 )
+                        data(it,iy) = data(it,iy) + modl(iz,ix)
+                else
+                        modl(iz,ix) = modl(iz,ix) + data(it,iy)
+<P>        }}}
+return; end
+</PRE></FONT>
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node4.html#fig:kfgood">3</A> shows an example.
+The model includes dipping beds, syncline, anticline, fault,
+unconformity, and buried focus.
+The result is as expected with a ``<B>bow tie</B>'' at the buried focus.
+On a video screen, I can see hyperbolic events originating
+from the unconformity and the fault.
+At the right edge are a few faint <B>edge artifacts</B>.
+We could have reduced or eliminated these edge <B>artifacts</B>
+if we had extended the model to the sides with some empty space.
+<P><CENTER>
+<A NAME="fig:kfgood">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/krch/Gif/kfgood.gif" width=450 height=168 ALT = "kfgood"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/krch/Gif/kfgood.gif">kfgood</A>
+<BR>
+Figure 3</STRONG> 
+	Left is the model.
+	Right is diffraction to synthetic data.
+	We notice the ``syncline'' (depression) turns into
+	a ``bow tie'' whereas the anticline (bulge up) broadens.
+<P>
+<BR>
+ <A HREF="../Gif/kfgood_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node5.html">Kirchhoff artifacts</A>
+<B> Up:</B> <A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node3.html">THE KIRCHHOFF IMAGING METHOD</A>
+<B> Previous:</B> <A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node3.html">THE KIRCHHOFF IMAGING METHOD</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,195 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Examples of 2-D FT</TITLE>
+<META NAME="description" CONTENT="Examples of 2-D FT">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node5.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node7.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node7.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">TWO-DIMENSIONAL FT</A>
+<B> Previous:</B> <A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node5.html">Signs in Fourier transforms</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00122000000000000000">
+Examples of 2-D FT</A>
+</H2>
+<P><P>
+An example of a 
+<B>two-dimensional Fourier transform</B>
+of a pulse is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node6.html#fig:ft2dofpulse">2</A>.<P><CENTER>
+<A NAME="fig:ft2dofpulse">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/dft/Gif/ft2dofpulse.gif" width=450 ALT = "ft2dofpulse"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/dft/Gif/ft2dofpulse.gif">ft2dofpulse</A>
+<BR>
+Figure 2</STRONG> 
+	A broadened pulse (left) and the real part of its FT (right).
+<P>
+<BR>
+ <A HREF="../Gif/ft2dofpulse_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/ft2dofpulse_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/ft2dofpulse_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/ft2dofpulse_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/ft2dofpulse_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+Notice the location of the pulse.
+It is closer to the time axis than the frequency axis.
+This will affect the real part of the FT in a certain way
+(see exercises).
+Notice the broadening of the pulse.
+It was an impulse smoothed over time (vertically) by convolution
+with (1,1) and over space (horizontally) with (1,4,6,4,1).
+This will affect the real part of the FT in another way.
+<P><P>
+Another example of a two-dimensional Fourier transform
+is given in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node6.html#fig:airwave">3</A>.
+This example simulates an impulsive air wave originating at a point
+on the <I>x</I>-axis.
+We see a wave propagating in each direction
+from the location of the source of the wave.
+In Fourier space there are also two lines, one for each wave.
+Notice that there are other lines which do not go through the origin;
+these lines are called ``<B>spatial alias</B>es.''
+Each actually goes through the origin
+of another square plane that is not shown,
+but which we can imagine alongside the one shown.
+These other planes are periodic replicas of the one shown.<P><CENTER>
+<A NAME="fig:airwave">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/dft/Gif/airwave.gif" width=450 ALT = "airwave"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/dft/Gif/airwave.gif">airwave</A>
+<BR>
+Figure 3</STRONG> 
+	A simulated air wave (left) and the amplitude of its FT (right).
+<P>
+<BR>
+ <A HREF="../Gif/airwave_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/airwave_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/airwave_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/airwave_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/airwave_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Most time functions are real.
+Their imaginary part is zero.
+Show that this means that  <IMG WIDTH="45" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img16.gif"
+ ALT="$F( \omega , k )$"> can
+be determined from  <IMG WIDTH="69" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img17.gif"
+ ALT="$F( - \omega , - k )$">.<LI>
+What would change in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node6.html#fig:ft2dofpulse">2</A>
+if the pulse were moved
+(a) earlier on the <I>t</I>-axis,  and
+(b) further on the <I>x</I>-axis?
+What would change in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node6.html#fig:ft2dofpulse">2</A>
+if instead
+the time axis were smoothed with (1,4,6,4,1)
+and the space axis with (1,1)?
+<LI>
+What would Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node6.html#fig:airwave">3</A>
+look like on an earth with half the earth velocity?
+<LI>
+Numerically (or theoretically)
+compute the two-dimensional spectrum
+of a plane wave [<IMG WIDTH="56" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img18.gif"
+ ALT="$\delta (t-px)$">], where
+the plane wave has a randomly fluctuating amplitude:
+say, rand(<I>x</I>) is a random number between <IMG WIDTH="18" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img19.gif"
+ ALT="$\pm 1$">,and the randomly modulated plane wave is
+[<IMG WIDTH="161" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img20.gif"
+ ALT="$(1 \ +\ .2\,{\rm rand}(x)) \, \delta (t-px)$">].
+<LI>
+Explain the horizontal ``layering'' in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html#fig:plane4">1</A>
+in the plot of  <IMG WIDTH="45" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img6.gif"
+ ALT="$ P ( \omega , x )$">.What determines the ``layer'' separation?
+What determines the ``layer'' slope?
+<P></OL>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node7.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">TWO-DIMENSIONAL FT</A>
+<B> Previous:</B> <A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node5.html">Signs in Fourier transforms</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

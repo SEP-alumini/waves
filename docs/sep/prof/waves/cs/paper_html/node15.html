@@ -1,0 +1,239 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>FT AS AN INVERTIBLE MATRIX</TITLE>
+<META NAME="description" CONTENT="FT AS AN INVERTIBLE MATRIX">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node16.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html208"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html206"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node16.html">The Nyquist frequency</A>
+<B> Up:</B> <A NAME="tex2html207"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">Convolution and Spectra</A>
+<B> Previous:</B> <A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html">Gaussian examples</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00140000000000000000">
+FT AS AN INVERTIBLE MATRIX</A>
+</H1>
+Happily, Fourier sums are exactly invertible:
+given the output, the input can be quickly found.
+Because signals can be transformed to the frequency domain,
+manipulated there, and then returned to the time domain,
+convolution and correlation can be done faster.
+Time derivatives can also be computed with more accuracy
+in the frequency domain
+than in the time domain.
+Signals can be shifted a fraction of the time sample,
+and they can be shifted back again exactly.
+In this chapter we will see how
+many operations we associate with the time domain can often
+be done better in the frequency domain.
+We will also examine some two-dimensional Fourier transforms.
+<P><P>
+A <B>Fourier sum</B> may be written
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="287" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img66.gif"
+ ALT="\begin{displaymath}
+B(\omega) \eq \sum_t \ b_t \ e^{i\omega t}
+ \eq \sum_t \ b_t \ Z^t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(24)</TD></TR>
+</TABLE>
+where the complex value <I>Z</I>
+is related to the real frequency
+<IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img24.gif"
+ ALT="$\omega$"> by <IMG WIDTH="48" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img67.gif"
+ ALT="$Z=e^{i\omega}$">.This Fourier sum is a way of building
+a continuous function of <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img24.gif"
+ ALT="$\omega$">from discrete signal values <I>b</I><SUB><I>t</I></SUB> in the time domain.
+Here we specify both time and frequency domains by a set of points.
+Begin with an example of a signal
+that is nonzero at four successive instants,
+( <I>b<SUB>0</SUB></I>, <I>b<SUB>1</SUB></I>, <I>b<SUB>2</SUB></I>, <I>b<SUB>3</SUB></I>).
+The transform is
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="257" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img68.gif"
+ ALT="\begin{displaymath}
+B(\omega) \eq b_0 + b_1 Z + b_2 Z^2 + b_3 Z^3\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(25)</TD></TR>
+</TABLE>
+The evaluation of this polynomial can be organized as a matrix times a vector,
+such as
+<A NAME="eqn:3-3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3-3">&#160;</A><IMG WIDTH="339" HEIGHT="82"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img69.gif"
+ ALT="\begin{displaymath}
+\left[ \begin{array}
+{c}
+ B_0 \\  B_1 \\  B_2 \\  B_3 \end{a...
+ ...gin{array}
+{c}
+ b_0 \\  b_1 \\  b_2 \\  b_3 \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(26)</TD></TR>
+</TABLE>
+Observe that the top row of the matrix evaluates the polynomial at <I>Z</I>=1,
+a point where also
+<IMG WIDTH="38" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img70.gif"
+ ALT="$\omega=0$">.The second row evaluates <IMG WIDTH="146" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img71.gif"
+ ALT="$B_1=B(Z=W=e^{i\omega_0})$">,where <IMG WIDTH="15" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img72.gif"
+ ALT="$\omega_0$"> is some base frequency.
+The third row evaluates the Fourier transform for <IMG WIDTH="23" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img73.gif"
+ ALT="$2\omega_0$">,and the bottom row for <IMG WIDTH="23" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img74.gif"
+ ALT="$3\omega_0$">.The matrix could have more than four rows for more frequencies
+and more columns for more time points.
+I have made the matrix square in order to show you next
+how we can find the inverse matrix.
+The size of the matrix in (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-3">26</A>) is <I>N</I>=4.
+If we choose the base frequency <IMG WIDTH="15" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img72.gif"
+ ALT="$\omega_0$"> and hence <I>W</I> correctly,
+the inverse matrix will be
+<A NAME="eqn:3-5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3-5">&#160;</A><IMG WIDTH="430" HEIGHT="82"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img75.gif"
+ ALT="\begin{displaymath}
+\left[ \begin{array}
+{c}
+ b_0 \\  b_1 \\  b_2 \\  b_3 \end{a...
+ ...gin{array}
+{c}
+ B_0 \\  B_1 \\  B_2 \\  B_3 \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(27)</TD></TR>
+</TABLE>
+Multiplying the matrix of
+(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-5">27</A>) with that of 
+(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-3">26</A>),
+we first see that the diagonals are +1 as desired.
+To have the off diagonals vanish,
+we need various sums,
+such as 1+<I>W</I>  +<I>W<SUP>2</SUP></I>+<I>W<SUP>3</SUP></I>
+and     1+<I>W<SUP>2</SUP></I>+<I>W<SUP>4</SUP></I>+<I>W<SUP>6</SUP></I>, to vanish.
+Every element (<I>W<SUP>6</SUP></I>, for example,
+or 1/<I>W<SUP>9</SUP></I>) is a unit vector in the complex plane.
+In order for the sums of the unit vectors to vanish,
+we must ensure that the vectors pull symmetrically away from the origin.
+A uniform distribution of directions meets this requirement.
+In other words, <I>W</I> should be the <I>N</I>-th root of unity, i.e.,
+<A NAME="eqn:3-4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3-4">&#160;</A><IMG WIDTH="197" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img76.gif"
+ ALT="\begin{displaymath}
+W \eq
+\sqrt[N]{1} \eq
+e^{2\pi i/N}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(28)</TD></TR>
+</TABLE>
+<P><P>
+The lowest frequency is zero, corresponding to the top row of
+(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-3">26</A>).
+The next-to-the-lowest frequency we find by setting <I>W</I> in
+(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-4">28</A>) to <IMG WIDTH="52" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img77.gif"
+ ALT="$Z=e^{i\omega_0}$">.So <IMG WIDTH="73" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img78.gif"
+ ALT="$\omega_0=2\pi /N$">; and
+for (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-5">27</A>) to be inverse to (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-3">26</A>),
+the frequencies required are
+<A NAME="eqn:3-2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3-2">&#160;</A><IMG WIDTH="222" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img79.gif"
+ ALT="\begin{displaymath}
+\omega_k \eq { (0, 1, 2, \ldots , N- 1) \, 2\pi \over N}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(29)</TD></TR>
+</TABLE>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html210"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node16.html#SECTION00141000000000000000">
+The Nyquist frequency</A>
+<LI><A NAME="tex2html211"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node17.html#SECTION00142000000000000000">
+Convolution in one domain...</A>
+<LI><A NAME="tex2html212"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node18.html#SECTION00143000000000000000">
+Inverse Z-transform</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html208"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html206"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node16.html">The Nyquist frequency</A>
+<B> Up:</B> <A NAME="tex2html207"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">Convolution and Spectra</A>
+<B> Previous:</B> <A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html">Gaussian examples</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

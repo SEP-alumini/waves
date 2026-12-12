@@ -1,0 +1,22 @@
+
+# make wtx(t,x) = mute(t,x) * sqrt(x)
+# make wz(tau)  = inverse of stack response to all ones.
+#
+subroutine waiter( tp, slope0,slopep, o1,d1,o2,d2, slow,     wtx,n1,n2,  wz   )
+integer i1,i2,                                                   n1,n2
+real t,x,          tp, slope0,slopep, o1,d1,o2,d2, slow(n1), wtx(n1,n2), wz(n1)
+real one(1000), two(1000,24)
+#temporary real one(n1), two(n1,n2)
+do i2=1,n2 {	x = o2+d2*(i2-1);	x = abs(x)
+do i1=1,n1 {	t = o1+d1*(i1-1);	t = abs(t) + d1/2.
+	wtx(i1,i2) =  sqrt( x)
+	}}
+call mutter( tp, slope0,slopep, d1,d2, o1,o2, wtx,n1,n2)
+do i1=1,n1 { wz (i1)= 1.0 }
+do i1=1,n1 { one(i1)= 1.0;	do i2=1,n2 { 	two(i1,i2) = 1.0  }}
+call stack2( 1,0,slow,o1,d1,o2,d2,one,n1,n2, wtx,    wz    , two)
+do i1= 1, n1
+	if( wz(i1) != 0.) 
+		wz(i1) =  1. / wz(i1)
+return; end
+

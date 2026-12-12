@@ -1,0 +1,22 @@
+
+# pre and post weighted NMO
+#
+subroutine nmow( conj, add, slow,n,  x, t0, dt, wt,   wz   , zz,    tt  )
+integer  it, iz, conj, add,      n
+real  xs, t , z,            slow(n), x, t0, dt, wt(n),wz(n), zz(n), tt(n)
+temporary real  uu(n), vv(n)
+#real uu(1000), vv(1000)
+call conjnull(   conj, add,                                  zz,n,  tt,n)
+if( conj == 0) {			do iz= 1, n
+						uu(iz)= zz(iz) * wz(iz)
+	call nmo1( 0, 0, slow, x, t0,dt, n, uu,vv)
+					do it= 1, n
+						tt(it)= tt(it) + vv(it) * wt(it)
+			}
+else {					do it= 1, n
+						vv(it)= tt(it) * wt(it)
+	call nmo1( 1, 0, slow, x, t0,dt, n, uu,vv)
+					do iz= 1, n
+						zz(iz)= zz(iz) + uu(iz) * wz(iz)
+			}
+return; end

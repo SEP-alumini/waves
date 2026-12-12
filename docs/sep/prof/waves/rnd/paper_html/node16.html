@@ -1,0 +1,317 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Variance of the sample mean</TITLE>
+<META NAME="description" CONTENT="Variance of the sample mean">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node15.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html211"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html205"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html212"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">SPECTRAL FLUCTUATIONS</A>
+<B> Up:</B> <A NAME="tex2html210"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">TIME-STATISTICAL RESOLUTION</A>
+<B> Previous:</B> <A NAME="tex2html206"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node15.html">Sample mean</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00135000000000000000">
+Variance of the sample mean</A>
+</H2>
+Ordinarily I like to squeeze all the equations out of my books,
+but I include them here because they show why
+random fluctions so often involve
+the square root of the number of variables.
+When you hear, for example, that a survey of the voters has
+a 3% accuracy, you can deduce that the surveyors spoke with about
+1000 = 1/.03<SUP>2</SUP> voters.
+<P><P>
+Formally now, we calculate how far the estimated mean
+<IMG WIDTH="11" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img30.gif"
+ ALT="$\hat m$"> is likely to be from the true mean <I>m</I> for a sample of length <I>n</I>.
+This difference is the
+<B>variance of the sample mean</B>
+and is given by <IMG WIDTH="76" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img50.gif"
+ ALT="$(\Lambda m)^2=\sigma_{\hat m}^2$">, where
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:4-2-9">&#160;</A><A NAME="eqn:4-2-10">&#160;</A><A NAME="eqn:4-2-9">&#160;</A><A NAME="eqn:4-2-10">&#160;</A><A NAME="eqn:4-2-10">&#160;</A><A NAME="eqn:4-2-9">&#160;</A><IMG WIDTH="215" HEIGHT="57" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img51.gif"
+ ALT="\begin{eqnarray}
+\sigma_{\hat m}^2 
+ &= & \E\, [(\hat{m} - m)^2]
+\\  &= & \E\, \left\{ [(\sum w_t x_t) - m]^2 \right\}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+Now use the fact that <IMG WIDTH="145" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img52.gif"
+ ALT="$m = m\sum w_t = \sum w_t m$">:
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:4-2-11">&#160;</A><A NAME="eqn:4-2-12">&#160;</A><A NAME="eqn:4-2-13">&#160;</A><A NAME="eqn:4-2-11">&#160;</A><A NAME="eqn:4-2-12">&#160;</A><A NAME="eqn:4-2-13">&#160;</A><A NAME="eqn:4-2-13">&#160;</A><A NAME="eqn:4-2-12">&#160;</A><A NAME="eqn:4-2-11">&#160;</A><IMG WIDTH="350" HEIGHT="179" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img53.gif"
+ ALT="\begin{eqnarray}
+\sigma_{\hat m}^2 
+&= &\E\, \left\{ \left[\sum_t w_t (x_t - m) ...
+ ...\ &= &\E\, \left[\sum_t \sum_s w_t w_s (x_t - m)(x_s - m) \right] \end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(20)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+The step from (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html#eqn:4-2-12">20</A>) to
+(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html#eqn:4-2-13">21</A>) follows because
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="474" HEIGHT="61"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img54.gif"
+ ALT="\begin{displaymath}
+(a_1+a_2+a_3)\,
+(a_1+a_2+a_3)
+\eq
+{\rm sum \; of} \quad
+\lef...
+ ... & a_2 a_3 \\  a_3 a_1 & a_3 a_2 & a_3 a_3
+ \end{array}\right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+</TABLE>
+The expectation symbol <IMG WIDTH="10" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img31.gif"
+ ALT="$\E$"> can be regarded as another summation,
+which can be done after, as well as before, the sums on <I>t</I> and <I>s</I>, so
+<A NAME="eqn:4-2-14">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-2-14">&#160;</A><IMG WIDTH="304" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img55.gif"
+ ALT="\begin{displaymath}
+\sigma_{\hat m}^2 
+\eq \sum_t \sum_s w_t \, w_s\,
+\E\, \left[ (x_t - m)(x_s - m) \right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(23)</TD></TR>
+</TABLE>
+If <IMG WIDTH="31" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img44.gif"
+ ALT="$t\neq s$">, since <I>x</I><SUB><I>t</I></SUB> and <I>x</I><SUB><I>s</I></SUB> are independent of each other,
+the expectation <IMG WIDTH="122" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img56.gif"
+ ALT="$\E[(x_t - m)(x_s - m)]$"> will vanish.
+If <I>s</I> = <I>t</I>, then the expectation is the variance defined by (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node13.html#eqn:4-2-4">7</A>).
+Expressing the result in terms of the Kronecker delta, <IMG WIDTH="14" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img57.gif"
+ ALT="$\delta_{ts}$">(which equals unity if <I>t</I>=<I>s</I>, and vanishes otherwise) gives
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:4-2-15">&#160;</A><A NAME="eqn:4-2-16">&#160;</A><A NAME="eqn:4-2-17">&#160;</A><A NAME="eqn:4-2-15">&#160;</A><A NAME="eqn:4-2-16">&#160;</A><A NAME="eqn:4-2-17">&#160;</A><A NAME="eqn:4-2-17">&#160;</A><A NAME="eqn:4-2-16">&#160;</A><A NAME="eqn:4-2-15">&#160;</A><IMG WIDTH="193" HEIGHT="144" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img58.gif"
+ ALT="\begin{eqnarray}
+\sigma_{\hat m}^2 
+ &= & \sum_t \sum_s w_t \, w_s \, \sigma_x^2...
+ ...ma_x^2
+\\  \sigma_{\hat m} 
+ &= & \sigma_x \ \sqrt{ \sum_t w^2_t }\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(24)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(25)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(26)</TD></TR>
+</TABLE>
+<P><P>
+<TABLE BORDER>
+<TD>
+<P>
+For <I>n</I> weights,
+	each of size 1/<I>n</I>,
+	the <B>standard deviation of the sample mean</B> is
+	<A NAME="eqn:vsm">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:vsm">&#160;</A><IMG WIDTH="361" HEIGHT="62"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img59.gif"
+ ALT="\begin{displaymath}
+\Lambda m_x \eq \sigma_{\hat m_x} \eq
+ \sigma_x \ \sqrt{ \su...
+ ...\left( {1 \over n}\right)^2 } \eq
+ {\sigma_x \over \sqrt{n} }
+ \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(27)</TD></TR>
+</TABLE>
+<P></TD>
+</TABLE>
+</P>
+<P>
+This is the most important property of random numbers
+that is not intuitively obvious.
+Informally, the result (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html#eqn:vsm">27</A>) says this:
+given a sum <I>y</I> of terms with random polarity,
+whose theoretical mean is zero, then
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="163" HEIGHT="35"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img60.gif"
+ ALT="\begin{displaymath}
+y \eq \underbrace{\pm 1 \pm 1 \pm 1 \cdots}_{n\ {\rm terms}}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(28)</TD></TR>
+</TABLE>
+The sum <I>y</I> is a random variable whose
+standard deviation is <IMG WIDTH="95" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img61.gif"
+ ALT="$\sigma_y=\sqrt{n}=\Lambda y$">.An experimenter who does not know the mean is zero
+will report that the mean of <I>y</I> is <IMG WIDTH="92" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img62.gif"
+ ALT="$\E (y) = \hat y \pm \Lambda y$">,where <IMG WIDTH="8" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img63.gif"
+ ALT="$\hat y$"> is the experimental value.
+<P><P>
+If we are trying to estimate the mean of a random series
+that has a time-variable mean, then we face a basic dilemma.
+<P>
+Including many numbers in the sum in order to make
+<IMG WIDTH="22" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img29.gif"
+ ALT="$\Lambda m$"> small
+conflicts with the possibility of seeing <I>m</I><SUB><I>t</I></SUB> change during the measurement.
+<P><P>
+The
+``<B>variance of the sample variance</B>'' arises in many contexts.
+Suppose we want to measure the storminess of the ocean.
+We measure water level as a function of time and subtract the mean.
+The storminess is the variance about the mean.
+We measure the storminess in one minute and call it a sample storminess.
+We compare it to other minutes and other locations and we find
+that they are not all the same.
+To characterize these differences,
+we need the <EM>variance of the sample variance</EM>
+<IMG WIDTH="19" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img64.gif"
+ ALT="$\sigma_{\hat \sigma^2}^2$">.<P>
+Some of these quantities can be computed theoretically,
+but the computations become very cluttered
+and dependent on assumptions that may not be valid in practice,
+such as that the random variables are independently
+drawn and that they have a Gaussian probability function.
+Since we have such powerful computers,
+we might be better off ignoring the theory
+and remembering the basic principle that a function
+of random numbers is also a random number.
+We can use simulation to estimate the function's mean and variance.
+<P>
+Basically
+we are always faced with the same dilemma:
+if we want to have an accurate estimation of the variance,
+we need a large number of samples,
+which limits the possibility of measuring a time-varying variance.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI> Suppose the mean of a sample of random numbers is estimated by a
+triangle weighting function, i.e.,
+
+<P ALIGN="CENTER"><IMG WIDTH="160" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img65.gif"
+ ALT="\begin{displaymath}
+\hat{m} \eq s \sum^n_{i = 0} (n - i)\, x_i \end{displaymath}"></P>
+Find the scale factor <I>s</I> so that <IMG WIDTH="63" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img66.gif"
+ ALT="$\E(\hat{m}) = m$">.Calculate <IMG WIDTH="22" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img29.gif"
+ ALT="$\Lambda m$">.Define a reasonable <IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$">.Examine the uncertainty relation.
+<LI> A random series <I>x</I><SUB><I>t</I></SUB> with a possibly time-variable mean
+may have the mean estimated by the feedback equation
+
+<P ALIGN="CENTER"><IMG WIDTH="195" HEIGHT="15"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img67.gif"
+ ALT="\begin{displaymath}
+\hat{m}_t \eq (1 - \epsilon) \hat{m}_{t-1} + b x_t\end{displaymath}"></P>
+<P><DL>
+<DT><STRONG>a.</STRONG>
+<DD>Express <IMG WIDTH="15" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img68.gif"
+ ALT="$\hat{m}_t$"> as a function of <IMG WIDTH="73" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img69.gif"
+ ALT="$x_t, x_{t-1}, \ldots ,$">and not <IMG WIDTH="29" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img70.gif"
+ ALT="$\hat{m}_{t - 1}$">.<DT><STRONG>b.</STRONG>
+<DD>What is <IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$">, the effective averaging time?
+<P><DT><STRONG>c.</STRONG>
+<DD>Find the scale factor <I>b</I> so that if <I>m</I><SUB><I>t</I></SUB> = <I>m</I>,
+then <IMG WIDTH="70" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img71.gif"
+ ALT="$\E(\hat{m}_t) = m.$"><P><DT><STRONG>d.</STRONG>
+<DD>Compute the random error
+<IMG WIDTH="124" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img72.gif"
+ ALT="$\Lambda m = \sqrt{\E(\hat{m} - m)^2 } $">.(<font size=-1><small>HINT</small></font>: <IMG WIDTH="22" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img29.gif"
+ ALT="$\Lambda m$"> goes to
+<IMG WIDTH="47" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img73.gif"
+ ALT="$\sigma \sqrt{\epsilon/2 }$"> as <IMG WIDTH="39" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img74.gif"
+ ALT="$\epsilon \rightarrow 0$">.)
+<P><DT><STRONG>e.</STRONG>
+<DD>What is <IMG WIDTH="62" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img75.gif"
+ ALT="$(\Lambda m)^2 \Lambda T$"> in this case?
+<P></DL></OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html211"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html205"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html212"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">SPECTRAL FLUCTUATIONS</A>
+<B> Up:</B> <A NAME="tex2html210"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">TIME-STATISTICAL RESOLUTION</A>
+<B> Previous:</B> <A NAME="tex2html206"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node15.html">Sample mean</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

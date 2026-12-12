@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>FT OF RANDOM NUMBERS</TITLE>
+<META NAME="description" CONTENT="FT OF RANDOM NUMBERS">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node10.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html131"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node10.html">Bandlimited noise</A>
+<B> Up:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">Resolution and random signals</A>
+<B> Previous:</B> <A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node8.html">Proof</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+FT OF RANDOM NUMBERS</A>
+</H1>
+<P><P>
+Many real signals are complicated and barely comprehensible.
+In experimental work, we commonly transform such data.
+To better understand what this means, 
+it will be worthwhile to examine signals made from <B>random</B> numbers.
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html#fig:nrand">3</A> shows discrete Fourier transforms of random numbers.
+The basic conclusion to be drawn from this figure
+is that transforms of random numbers
+look like more random numbers.<P><CENTER>
+<A NAME="fig:nrand">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/nrand.gif" width=450 ALT = "nrand"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/nrand.gif">nrand</A>
+<BR>
+Figure 3</STRONG> 
+	Fourier cosine transforms of vectors containing random numbers.
+	N is the number of components in the vector.
+<P>
+<BR>
+ <A HREF="../Gif/nrand_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+A random series containing all frequencies
+is called a ``white-noise&quot; series,
+because the color white is made from roughly equal amounts of all colors.
+Any series made by independently chosen random numbers is
+said to be an ``independent&quot; series.
+An independent series must be white,
+but a white series need not be independent.
+<P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html#fig:pad">4</A> shows Fourier transforms of random numbers
+surrounded by zeros (or zero padded).
+<P><CENTER>
+<A NAME="fig:pad">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/pad.gif" width=450 ALT = "pad"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/pad.gif">pad</A>
+<BR>
+Figure 4</STRONG> 
+	Zero-padded random numbers and their FTs.
+<P>
+<BR>
+ <A HREF="../Gif/pad_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Since all the vectors of random numbers are the same length
+(each has 1024 points, including both sides of the even function
+with the even part (513 points) shown),
+the transforms are also the same length.
+The top signal has less randomness than the second trace
+(16 random numbers versus 64).
+Thus the top FT is smoother than the lower ones.
+Although I introduced this figure as if the left panel were
+the time domain and the right panel were frequency,
+you are free to think of it the opposite way.  This is more clear.
+With the left-hand signal being a frequency function,
+where higher frequencies are present,
+the right-hand signal oscillates faster.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node10.html#SECTION00121000000000000000">
+Bandlimited noise </A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html131"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node10.html">Bandlimited noise</A>
+<B> Up:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">Resolution and random signals</A>
+<B> Previous:</B> <A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node8.html">Proof</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

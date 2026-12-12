@@ -1,0 +1,471 @@
+% copyright (c) 1991 Jon Claerbout
+
+\chapter{Two-dimensional Fourier transform}
+\label{paper:dft}
+%\setcounter{chapter}{\DFT}
+
+
+\index{Fourier transform ! discrete}
+
+\todo{jarring jump from recommending odd FFT, then using even}
+
+
+
+\section{SLOW PROGRAM FOR INVERTIBLE FT}
+%Because Fourier sums are exactly invertible,
+%some other things we often require
+%can be done exactly by doing them in the frequency domain.
+
+\par
+Typically, signals are real valued.
+But the programs in this chapter are for complex-valued signals.
+In order to use these programs,
+copy the real-valued signal into a complex array,
+where the signal goes into the real part of the complex numbers;
+the imaginary parts are then automatically set to zero.
+
+%\par
+%There is no universally correct choice
+%of \bx{scale factor} in Fourier transform:
+%choice of scale is a matter of convenience.
+%Equations~(\ref{eqn:3-3}) and (\ref{eqn:3-5}) mimic the $Z$-transform,
+%so their scaling factors are
+%convenient for the convolution theorem---that
+%a product in the frequency domain is a convolution in the time domain.
+%Obviously, the scaling factors of
+%equations~(\ref{eqn:3-3}) and (\ref{eqn:3-5})
+%will need to be interchanged for the
+%complementary theorem 
+%that a convolution in the frequency domain
+%is a product in the time domain.
+
+\subsection{The slow FT code}
+The {\tt slowft()} routine exhibits features
+found in many physics and engineering programs.
+For example, the time-domain signal (which I call ``{\tt tt()}"),
+has {\tt nt} values subscripted, from {\tt tt(1)} to {\tt tt(nt)}.
+The first value of this signal {\tt tt(1)} is located
+in real physical time at {\tt t0}.
+The time interval between values is {\tt dt}.
+The value of {\tt tt(it)} is at time {\tt t0+(it-1)*dt}.
+I do not use ``{\tt if}'' as a pointer on the frequency axis
+because {\tt if} is a keyword in most programming languages.
+Instead, I count along the frequency axis with a variable named {\tt ie}.%
+\progdex{slowft}{slow FT}
+The total frequency band is
+$2\pi$ radians per sample unit
+or $1/\Delta t$ Hz.
+Dividing the total interval by the number of points {\tt nf} gives $\Delta f$.
+We could choose the frequencies to run from 0 to $2\pi$ radians/sample.
+That would work well for many applications,
+but it would be a nuisance for applications such as differentiation
+in the frequency domain, which require multiplication by $-i\omega$
+including the \bxbx{negative frequencies}{negative frequency}
+as well as the positive.
+So it seems more natural to begin at the most negative frequency
+and step forward to the most positive frequency.
+
+
+%\subsection{FT by Z-transform}
+%The program {\tt slowft()} is unnecessarily slow,
+%requiring us to compute a complex exponential at each step.
+%By reorganizing easily using the $Z$-transform,
+%the computational load can be reduced by about a factor of five
+%(from a complex exponential to a complex multiply) at every step.
+%\par
+%For simplicity we consider a signal that is only four points long:
+%\begin{equation}
+%B(\omega) \eq  b_0 + b_1 Z + b_2 Z^2 + b_3 Z^3  
+%\label{eqn:5}
+%\end{equation}
+%Reorganizing the polynomial (\ref{eqn:5}) by nesting gives
+%\begin{equation}
+%B(\omega) \eq  b_0 + Z(b_1 + Z(b_2 + Z(b_3 )))
+%\end{equation}
+%A subroutine for evaluating $B(\omega)$ in this way is {\tt polyft()}.%
+%\progdex{polyft}{FT by polynomial mult.}
+
+%\section{SYMMETRIES}
+%Next we examine odd/even \bxbx{symmetries}{symmetry}
+%to see how they are affected in Fourier transform.
+%The even part $e_t$ of a signal $b_t$ is defined as
+%\begin{equation}
+%e_t \eq {b_t + b_{-t} \over 2}  
+%\label{eqn:10}
+%\end{equation}
+%The odd part is
+%\begin{equation}
+%o_t \eq {b_t - b_{-t} \over 2} 
+%\label{eqn:11}
+%\end{equation}
+%By adding (\ref{eqn:10}) and (\ref{eqn:11}), we see that
+%a function is the sum of its even and odd parts:
+%\begin{equation}
+%b_t \eq e_t + o_t 
+%\label{eqn:12}
+%\end{equation}
+%\par
+%Consider a simple, real, even signal
+%such as $(b_{-1}, b_0, b_1) = (1, 0, 1)$.
+%Its transform
+%$Z + 1/Z = e^{i\omega}+e^{-i\omega} = 2\cos \omega$
+%is an even function of 
+%$\omega$, since $\cos \omega = \cos (-\omega)$.
+%\par
+%Consider the real, odd signal $(b_{-1}, b_0, b_1) = (-1, 0, 1)$.
+%Its transform $Z - 1/Z = 2i\sin\omega$ is imaginary and odd,
+%since $\sin \omega = -\sin(-\omega)$.
+%\par
+%Likewise, the transform of the imaginary even function $(i, 0, i)$
+%is the imaginary even function $i2 \cos \omega$.
+%Finally, the transform of the imaginary odd function $(-i, 0, i)$
+%is real and odd.
+%\par
+%Let $r$ and $i$ refer to real and imaginary,
+%$e$ and $o$ to even and odd,
+%and lower-case and upper-case letters to time and frequency functions.
+%A summary of the symmetries
+%of Fourier transform is shown in Figure~\ref{fig:reRE}.%
+%\activesideplot{reRE}{width=2in}{NR}{
+%	Odd functions swap real and imaginary.
+%	Even functions do not get mixed up with complex numbers.}
+%\par
+%More elaborate signals can be made
+%by adding together the three-point functions we have considered.
+%Since sums of even functions are even,
+%and so on,
+%the diagram in Figure~\ref{fig:reRE}
+%applies to all signals.
+%An arbitrary signal is made from these four parts only,
+%i.e., the function has the form
+%$b_t = ( {\rm re} +  {\rm ro})_t + i ( {\rm ie} +  {\rm io})_t$.
+%On transformation of $b_t$,
+%each of the four individual parts transforms according to the table.
+%
+%\par
+%Most ``industry standard'' methods of Fourier transform
+%set the zero frequency
+%as the first element in the vector array holding the transformed signal,
+%as implied by equation~(\ref{eqn:3-3}).
+%This is a little inconvenient, as we saw a few pages back.
+%The Nyquist frequency is then the first point past the middle
+%of the even-length array,
+%and the negative frequencies lie beyond.
+%Figure~\ref{fig:even}
+%shows an example of an \bx{even function} as it is customarily stored.%
+%\activeplot{even}{width=6in}{NR}{
+%	Even functions as customarily stored
+%	by ``industry standard'' FT programs.
+%	}
+
+
+%\subsection{Convolution in the frequency domain}
+%Let $Y(Z)=X(Z)\,B(Z)$.
+%The coefficients $y_t$ can be found from the coefficients
+%$x_t$ and $b_t$
+%by convolution in the time domain or
+%by multiplication in the frequency domain.
+%For the latter, we would
+%evaluate both $X(Z)$ and $B(Z)$ at uniform locations around the unit circle,
+%i.e., compute Fourier sums $X_k$ and $B_k$ from $x_t$ and $b_t$.
+%Then we would form
+%$C_k=X_k B_k$ for all $k$, and inverse Fourier transform to $y_t$.
+%The values $y_t$ come out the same as by the time-domain convolution method,
+%roughly that of our calculation \bx{precision}
+%(typically four-byte arithmetic or about one part in $10^{-6}$).
+%The only way in which you need to be cautious is to use
+%\bx{zero pad}ding greater
+%than the combined lengths of $x_t$ and $b_t$.
+%\par
+%An example is shown in Figure~\ref{fig:box2triangle}.
+%It is the result of a Fourier-domain computation
+%which shows that the convolution of a rectangle function
+%with itself gives a triangle.
+%Notice that the triangle is clean---there are no unexpected end effects.%
+%\activesideplot{box2triangle}{width=3in}{NR}{
+%	Top shows a rectangle transformed to a sinc.
+%	Bottom shows the sinc squared, back transformed to a triangle.
+%	}
+%\par
+%Because of the fast method of Fourier transform described next,
+%the frequency-domain calculation is quicker when both $X(Z)$ and $B(Z)$
+%have more than roughly 20 coefficients.
+%If either $X(Z)$ or $B(Z)$ has less than roughly 20 coefficients,
+%then the time-domain calculation is quicker.
+
+%\begin{exer}
+%\item
+%You can learn about Fourier transformation by studying
+%math equations in a book.
+%You can also learn by experimenting with a program
+%where you can ``draw'' a function in the time domain
+%(or frequency domain) and instantly see
+%the result in the other domain.
+%The best way to learn about FT is to combine the
+%above two methods.
+%Spend at least an hour at the web site:
+%\par\noindent
+%	\texttt{http://sepwww.stanford.edu/oldsep/hale/FftLab.html}
+%\par\noindent
+%which contains the interactive Java FT laboratory written by Dave Hale.
+%This program applies equations 
+%(\ref{eqn:3-3}) and
+%(\ref{eqn:3-5}).
+%\end{exer}
+
+\section{TWO-DIMENSIONAL FT}
+
+\par
+Let us review some basic facts about
+\bxbx{two-dimensional Fourier transform}
+    {Fourier transform ! two-dimensional}.
+A two-dimensional function is represented in a computer as numerical 
+values in a matrix, whereas
+a one-dimensional Fourier transform in a computer
+is an operation on a vector.
+A 2-D Fourier transform can be computed by a sequence
+of 1-D Fourier transforms.
+We can first transform each column vector of the matrix and then
+each row vector of the matrix.
+Alternately, we can first do the rows and later do the columns.
+This is diagrammed as follows:
+$$\def\normalbaselines{\baselineskip =\normalbaselineskip
+                       \lineskip10pt \lineskiplimit10pt}
+  \matrix{
+   p(t,\ x) & \smash{\mathop{\longleftrightarrow}}
+     & P(t, \ k_x)\cr
+   \lineskip10pt
+   \Big \updownarrow &               &\Big\updownarrow\cr
+   \lineskip10pt
+   P(\omega, \ x)& \smash{\mathop{\longleftrightarrow}}
+     & P(\omega,\ k_x)\cr
+  }
+$$
+\par
+The diagram has the
+notational problem that we cannot maintain
+the usual convention of using a lower-case letter for the domain
+of physical space and an upper-case letter for the Fourier domain,
+because that convention cannot include
+the mixed objects  $ P(t ,  k_x )$  and  $ P ( \omega , x )$.
+Rather than invent some new notation, it seems best to let the reader
+rely on the context:
+the arguments of the function must help name the function.
+\par
+An example of
+\bxbx{two-dimensional Fourier transform}
+    {Fourier transform ! two-dimensional}s
+on typical deep-ocean
+data is shown in Figure~\ref{fig:plane4}.%
+\activeplot{plane4}{width=6in,height=6in}{ER}{
+	A deep-marine dataset  $p(t , x)$  from Alaska
+	(U.S. Geological Survey)
+	and the {\em  real} part of various
+	Fourier transforms of it.
+	Because of the long traveltime through the water,
+	the time axis does not begin at  $t=0$.
+	}
+In the deep ocean, sediments are fine-grained and deposit slowly in
+flat, regular, horizontal beds.
+The lack of permeable rocks such as sandstone severely reduces
+the potential for petroleum production from the deep ocean.
+The fine-grained shales overlay irregular, igneous, \bx{basement rock}s.
+In the plot of  $P(t ,  k_x )$,  the lateral continuity of the
+sediments is shown by the strong spectrum at low  $k_x$.
+The igneous rocks show a  $k_x$  spectrum
+extending to such large  $k_x$  that the deep data may be somewhat
+\bxbx{spatially aliased}{spatial alias}
+(sampled too coarsely).
+The plot of  $P( \omega , x)$  shows that the data contains no
+low-frequency energy.
+% At large  $\omega$  the energy is not dropping off
+% as fast as one might like, which indicates temporal frequency aliasing.
+% This aliasing is also apparent in the plot of  $p(t , x)$,
+% showing up as the steplike shape of the sea-floor arrival.
+The dip of the sea floor shows up in  $( \omega , k_x )$-space as
+the energy crossing the origin at an angle.
+\par
+Altogether, the
+\bxbx{two-dimensional Fourier transform}
+    {Fourier transform ! two-dimensional}
+of a collection of seismograms
+involves only twice as much computation as the one-dimensional
+Fourier transform of each seismogram.
+This is lucky.
+Let us write some equations to establish that the asserted procedure
+does indeed do a 2-D Fourier transform.
+Say first that any function of  $x$  and  $t$  may
+be expressed as a superposition of sinusoidal functions:
+\begin{equation}
+p(t , x) \ \ =\ \  \int \int \  e^{ -i \omega t + i k_x x } \ 
+P( \omega , k_x ) \  d \omega \  d k_x 
+\label{eqn:2.9}
+\end{equation}
+The double integration can be nested to show
+that the temporal transforms are done first (inside):
+\begin{eqnarray*}
+p(t , x) \ \ &=&\ \  \int \  e^{ i \,k_x x } \  \left[ \int \ 
+e^{ -i \omega t } \  P ( \omega , k_x ) \  d \omega \right]\,dk_x
+\\
+ \ \ &=&\ \ 
+\int \  e^{ i \,k_x x } \  P(t ,  k_x ) \  dk_x
+\end{eqnarray*}
+The quantity in brackets is a Fourier transform over  $\omega$  done
+for each and every  $ k_x $.
+Alternately, the nesting could be done with the $ k_x $-integral
+on the inside.
+That would imply rows first instead of columns (or vice versa).
+It is the separability of  $\exp (-i \omega t \,+\, i\, k_x x ) $  into a
+product of exponentials that makes the computation this easy and cheap.
+
+\subsection{Signs in Fourier transforms}
+\par
+\label{'sign convention'}
+In Fourier transforming  $t$-, $x$-, and $z$-coordinates,
+we must choose
+a sign convention for each coordinate.
+Of the two alternative \bx{sign convention}s,
+electrical engineers have chosen one and physicists another.
+While both have good reasons for their choices,
+our circumstances more closely resemble those of physicists,
+so we will use their convention.
+For the {\em  inverse} Fourier transform, our choice is
+\begin{equation}
+p(t,x,z) \eq \int \int \int \ e^{ -i \omega t \,+\, ik_x x \,+\, ik_z z}
+\ P ( \omega , k_x , k_z ) \ d  \omega \,  dk_x \, dk_z
+\label{eqn:6.1}
+\end{equation}
+For the {\em  forward} Fourier transform,
+the space variables carry a {\em  negative} sign, and
+time carries a {\em  positive} sign.
+
+\par
+Let us see the reasons why electrical engineers have made
+the opposite choice,
+and why we go with the physicists.
+Essentially, engineers transform only the time axis,
+whereas physicists transform both time and space axes.
+Both are simplifying their lives by their choice
+of sign convention,
+but physicists complicate their time axis
+in order to simplify
+their many space axes.
+The engineering choice minimizes the number of minus signs
+associated with the time axis, because for engineers,
+$d/dt$ is associated with $i\omega$ instead of,
+as is the case for us and for physicists,
+with $-i\omega$.
+We confirm this with equation~(\ref{eqn:6.1}).
+Physicists and geophysicists deal with many more independent variables
+than time.
+Besides the obvious three space axes
+are their mutual combinations, such as midpoint and offset.
+
+\par
+You might ask,
+why not make {\em  all} the signs positive in equation~(\ref{eqn:6.1})?
+The reason is that in that case
+waves would not move in a positive direction along the space axes.
+This would be especially unnatural when the space axis was a radius.
+Atoms, like geophysical sources,
+always radiate from a point to infinity,
+not the other way around.
+Thus, in equation (\ref{eqn:6.1}) the sign of the spatial frequencies
+must be opposite that of the temporal frequency.
+
+\par
+The only good reason I know to choose the
+engineering convention
+is that we might compute with an
+array processor built and microcoded by engineers.
+Conflict of sign convention is not a problem
+for the programs that transform complex-valued 
+time functions to complex-valued frequency functions,
+because there the sign convention is under the user's control.
+But sign conflict does make a difference when we use any program
+that converts real-time functions to complex frequency functions.
+The way to live in both worlds is to imagine
+that the frequencies produced by such a program
+do not range from  $0$  to  $+ \pi$  as
+the program description says, but from  $0$  to  $- \pi$.
+Alternately, we could always take the complex conjugate of the transform,
+which would swap the sign of the $\omega$-axis.
+
+\subsection{Examples of 2-D FT}
+\par
+An example of a 
+\bxbx{two-dimensional Fourier transform}
+    {Fourier transform ! two-dimensional}
+of a pulse is shown in Figure~\ref{fig:ft2dofpulse}.%
+\activeplot{ft2dofpulse}{width=6in}{ER}{
+	A broadened pulse (left) and the real part of its FT (right).
+	}
+Notice the location of the pulse.
+It is closer to the time axis than the frequency axis.
+This will affect the real part of the FT in a certain way
+(see exercises).
+Notice the broadening of the pulse.
+It was an impulse smoothed over time (vertically) by convolution
+with (1,1) and over space (horizontally) with (1,4,6,4,1).
+This will affect the real part of the FT in another way.
+
+\par
+Another example of a two-dimensional Fourier transform
+is given in Figure~\ref{fig:airwave}.
+This example simulates an impulsive air wave originating at a point
+on the $x$-axis.
+We see a wave propagating in each direction
+from the location of the source of the wave.
+In Fourier space there are also two lines, one for each wave.
+Notice that there are other lines which do not go through the origin;
+these lines are called ``\bx{spatial alias}es.''
+Each actually goes through the origin
+of another square plane that is not shown,
+but which we can imagine alongside the one shown.
+These other planes are periodic replicas of the one shown.%
+\activeplot{airwave}{width=6in}{ER}{
+	A simulated air wave (left) and the amplitude of its FT (right).
+	}
+
+\begin{exer}
+
+\item
+Most time functions are real.
+Their imaginary part is zero.
+Show that this means that  $F( \omega , k )$  can
+be determined from  $F( - \omega , - k )$.
+
+\item
+What would change in Figure~\ref{fig:ft2dofpulse}
+if the pulse were moved
+(a) earlier on the $t$-axis,  and
+(b) further on the $x$-axis?
+What would change in Figure~\ref{fig:ft2dofpulse}
+if instead
+the time axis were smoothed with (1,4,6,4,1)
+and the space axis with (1,1)?
+
+\item
+What would Figure~\ref{fig:airwave}
+look like on an earth with half the earth velocity?
+
+\item
+Numerically (or theoretically)
+compute the two-dimensional spectrum
+of a plane wave [$\delta (t-px)$], where
+the plane wave has a randomly fluctuating amplitude:
+say, rand$(x)$ is a random number between $\pm 1$,
+and the randomly modulated plane wave is
+[$(1 \ +\ .2\,{\rm rand}(x)) \, \delta (t-px)$].
+
+\item
+Explain the horizontal ``layering'' in Figure~\ref{fig:plane4}
+in the plot of  $P( \omega  , x)$.
+What determines the ``layer'' separation?
+What determines the ``layer'' slope?
+
+\end{exer}
+
+\newpage
+
+

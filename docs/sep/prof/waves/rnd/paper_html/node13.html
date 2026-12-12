@@ -1,0 +1,167 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Expectation and variance</TITLE>
+<META NAME="description" CONTENT="Expectation and variance">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node12.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node14.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node14.html">Probability and independence</A>
+<B> Up:</B> <A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">TIME-STATISTICAL RESOLUTION</A>
+<B> Previous:</B> <A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node12.html">Ensemble</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00132000000000000000">
+Expectation and variance</A>
+</H2>
+A conceptual average over the ensemble,
+or <B>expectation</B>,
+is denoted by the symbol <IMG WIDTH="10" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img31.gif"
+ ALT="$\E$">.The index for summation over the ensemble is never shown explicitly;
+every random variable is presumed to have one.
+Thus, the true mean at time <I>t</I> is defined as <IMG WIDTH="86" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img32.gif"
+ ALT="${m_x}(t)=\E(x_t)$">.The mean can vary with time:
+<A NAME="eqn:4-2-2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-2-2">&#160;</A><IMG WIDTH="140" HEIGHT="15"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img33.gif"
+ ALT="\begin{displaymath}
+m_x(t) \eq \E[x(t)]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(6)</TD></TR>
+</TABLE>
+The ``<B>variance</B>'' <IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img34.gif"
+ ALT="$\sigma^2$">is defined to be the power after the mean is removed, i.e.,
+<A NAME="eqn:4-2-4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-2-4">&#160;</A><IMG WIDTH="221" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img35.gif"
+ ALT="\begin{displaymath}
+\sigma_x(t)^2 \eq \E\, [(x(t) - m_x(t))^2]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(7)</TD></TR>
+</TABLE>
+(Conventionally, <IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img34.gif"
+ ALT="$\sigma^2$"> is referred to as the variance,
+and <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img36.gif"
+ ALT="$\sigma$"> is called the
+``<B>standard deviation</B>.'')
+<P><P>
+For notational convenience, it is customary to write
+<I>m</I>(<I>t</I>),  <IMG WIDTH="24" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img37.gif"
+ ALT="$\sigma(t)$">, and <I>x</I>(<I>t</I>) simply as
+<I>m</I>, <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img36.gif"
+ ALT="$\sigma$">, and <I>x</I><SUB><I>t</I></SUB>,
+using the verbal context to specify whether
+<I>m</I> and <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img36.gif"
+ ALT="$\sigma$">are time-variable or constant.
+For example, the standard deviation of the seismic
+amplitudes on a seismic trace before correction of spherical
+divergence decreases with time, since these amplitudes are expected 
+to be ``globally'' smaller as time goes on.
+<P><P>
+When manipulating algebraic expressions, remember that
+the symbol <IMG WIDTH="10" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img31.gif"
+ ALT="$\E$"> behaves like a summation sign, namely,
+<A NAME="eqn:4-2-5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-2-5">&#160;</A><IMG WIDTH="223" HEIGHT="51"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img38.gif"
+ ALT="\begin{displaymath}
+\E \quad \equiv \quad
+(\lim N \rightarrow \infty) \quad {1 \over N} \sum^N_1\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+Note that the summation index is not given,
+since the sum is over the ensemble, not time.
+To get some practice with the expectation symbol <IMG WIDTH="10" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img31.gif"
+ ALT="$\E$">, we
+can reduce equation&nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node13.html#eqn:4-2-4">7</A>):
+<A NAME="eqn:evar">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:evar">&#160;</A><IMG WIDTH="534" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img39.gif"
+ ALT="\begin{displaymath}
+\sigma_x^2
+\eq \E\, [(x_t - m_x)^2]
+\eq \E(x_t^2) \ - \ 2 m_x \E(x_t) + m_x^2
+\eq \E(x_t^2) \ - \ m_x^2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+</TABLE>
+Equation&nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node13.html#eqn:evar">9</A>)
+says that the energy is the variance plus the squared mean.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node14.html">Probability and independence</A>
+<B> Up:</B> <A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">TIME-STATISTICAL RESOLUTION</A>
+<B> Previous:</B> <A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node12.html">Ensemble</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,323 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>THE LAYER MATRIX</TITLE>
+<META NAME="description" CONTENT="THE LAYER MATRIX">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node4.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node4.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node4.html">ENERGY FLUX</A>
+<B> Up:</B> <A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">Waves in layered media</A>
+<B> Previous:</B> <A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html">REFLECTION AND TRANSMISSION COEFFICIENTS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+THE LAYER MATRIX</A>
+</H1>
+<P>
+Consider a layer with waves <B>reverberating</B> in it
+as shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html#fig:8-4">4</A>. 
+<P><CENTER>
+<A NAME="fig:8-4">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-4.gif">8-4</A>
+<BR>
+Figure 4</STRONG> Some rays corresponding
+	to resonance in a layer.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-4.gif" width=300 ALT = "8-4"></TD>
+</TABLE>
+ <A HREF="../Gif/8-4_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Let the delay operator <I>Z</I> refer to the time delay of a travel path
+across the layer and back again.
+The wave seen above the layer
+is an <B>infinite sequence</B> that is expressible as a simple denominator
+(because <IMG WIDTH="218" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img9.gif"
+ ALT="$1+X+X^2+X^3+\cdots = 1/(1-X)$">).
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=1 ALIGN="CENTER" NOWRAP><IMG WIDTH="374" HEIGHT="29"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img10.gif"
+ ALT="\begin{eqnarraystar}
+t_2 t_1 [1 + c_1 c^{'}_{2}Z + (c_1 c^{'}_{2})^2 Z^2 + \cdots ]
+\eq {t_2 t_1 \over 1 - c_1 c^{'}_{2}Z} \end{eqnarraystar}"></TD>
+<TD></TD></TR>
+</TABLE>
+<P>
+It is no accident that the infinite
+series may be summed.
+We will soon see that for <I>n</I> layers the waves,
+which are of infinite duration,
+may be expressed as simple polynomials of degree <I>n</I>.
+We consider many layers and the general problem
+of determining waves given reflection coefficients.
+<P><P>
+Equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html#eqn:8-2-1">11</A>) relates to
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html#fig:8-5">5</A> and shows how from the waves
+<I>U</I> and <I>D</I>' we extrapolate into the future
+to get <I>U</I>' and <I>D</I>.
+<P><P><CENTER>
+<A NAME="fig:8-5">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-5.gif">8-5</A>
+<BR>
+Figure 5</STRONG> Waves incident and
+	reflected from an interface.
+<TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-5.gif" width=225 ALT = "8-5"></TD>
+</TABLE>
+ <A HREF="../Gif/8-5_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:8-2-1">&#160;</A><A NAME="eqn:8-2-1">&#160;</A><A NAME="eqn:8-2-1">&#160;</A><IMG WIDTH="130" HEIGHT="42" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img11.gif"
+ ALT="\begin{eqnarray}
+U' & = & tU + c'D' \nonumber \\ D & = & cU + t'D'\end{eqnarray}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+<P>
+Let us rearrange (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html#eqn:8-2-1">11</A>) to get <I>U</I>' and <I>D</I>'
+on the right and <I>U</I> and <I>D</I> on the left
+to get an equation
+which extrapolates from the primed medium to the unprimed medium.
+We get
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="164" HEIGHT="33"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img12.gif"
+ ALT="\begin{eqnarraystar}
+- tU \quad \quad & = & -U' + c'D' \\ - cU + D & = & \qquad \quad t'D'\end{eqnarraystar}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+</TABLE>
+<P>
+Arrange to matrix form
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=1 ALIGN="CENTER" NOWRAP><IMG WIDTH="332" HEIGHT="45"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img13.gif"
+ ALT="\begin{eqnarraystar}
+\left[
+\begin{array}
+{ll}
+ -t & 0 \\  -c & 1 \end{array} \r...
+ ...ght]
+\; \left[
+\begin{array}
+{c}
+ U \\  D \end{array} \right]'\end{eqnarraystar}"></TD>
+<TD></TD></TR>
+</TABLE>
+<P>
+Premultiply by the inverse of the left-hand matrix
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="318" HEIGHT="91"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img14.gif"
+ ALT="\begin{eqnarraystar}
+\left[
+ \begin{array}
+{c}
+ U \\  D \end{array} \right]
+& = ...
+ ...ht]
+\; \left[
+ \begin{array}
+{c}
+ U \\  D \end{array} \right]'\end{eqnarraystar}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+</TABLE>
+<P>
+getting a result we want,
+an equation to extrapolate the infinitesimal distance
+from the bottom of one layer to the top of the next.
+<A NAME="eqn:8-2-2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8-2-2">&#160;</A><IMG WIDTH="242" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img15.gif"
+ ALT="\begin{displaymath}
+\left[
+\begin{array}
+{c}
+ U \\  D \end{array} \right]
+\eq {1...
+ ...ight]
+\; \left[
+\begin{array}
+{c}
+ U \\  D \end{array} \right]'\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+<P><P>
+Now we consider a layered medium
+where each layer has the same travel-time thickness [<B>Goupillaud</B> medium].
+Presumably, any continuously variable medium
+can be approximated this way.
+Examine the definitions in the layered medium in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html#fig:8-6">6</A>.
+<P><CENTER>
+<A NAME="fig:8-6">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-6.gif">8-6</A>
+<BR>
+Figure 6</STRONG> Goupillaud-type layered medium
+	(layers have equal travel time).
+<TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/Gif/8-6.gif" width=262 ALT = "8-6"></TD>
+</TABLE>
+ <A HREF="../Gif/8-6_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+For this arrangement of layers, (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html#eqn:8-2-2">12</A>)
+may be written
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=1 ALIGN="CENTER" NOWRAP><IMG WIDTH="280" HEIGHT="47"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img16.gif"
+ ALT="\begin{eqnarraystar}
+\left[
+\begin{array}
+{c}
+ U \\  D \end{array} \right]_{k+1}...
+ ...
+\begin{array}
+{c}
+ U \\  D \end{array} \right]'_{k} \nonumber\end{eqnarraystar}"></TD>
+<TD></TD></TR>
+</TABLE>
+Let <IMG WIDTH="55" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img17.gif"
+ ALT="$Z = e^{i\omega T}$"> where <I>T</I>, the two-way travel time,
+equals the data sampling interval.
+Clearly,
+multiplication by <IMG WIDTH="25" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img18.gif"
+ ALT="$\sqrt{Z}$"> is equivalent to delaying
+a function by <I>T</I>/2, 
+the travel time across a layer.
+This gives in the <I>k</I>th layer a relation between
+primed and unprimed waves.
+<A NAME="eqn:8-2-3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8-2-3">&#160;</A><IMG WIDTH="292" HEIGHT="47"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img19.gif"
+ ALT="\begin{displaymath}
+\left[
+\begin{array}
+{l}
+ U \\  D \end{array} \right]'_k
+\eq...
+ ...ght]
+\; \left[
+\begin{array}
+{c}
+ U \\  D \end{array} \right]_k\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+<P>
+Inserting (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html#eqn:8-2-3">13</A>) into (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node3.html#eqn:8-2-2">12</A>) we
+get a <I><B>layer matrix</B></I>
+that takes us from the top of one layer
+to the top of the next deeper one.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:8-2-4">&#160;</A><A NAME="eqn:8-2-4">&#160;</A><A NAME="eqn:8-2-4">&#160;</A><IMG WIDTH="400" HEIGHT="149" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/img20.gif"
+ ALT="\begin{eqnarray}
+\left[
+ \begin{array}
+{c}
+ U \\  D \end{array} \right]_{k+1}
+& ...
+ ...ight] 
+\; \left[
+ \begin{array}
+{c}
+ U \\  D \end{array} \right]_k\end{eqnarray}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node4.html">ENERGY FLUX</A>
+<B> Up:</B> <A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node1.html">Waves in layered media</A>
+<B> Previous:</B> <A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/fgdp8/paper_html/node2.html">REFLECTION AND TRANSMISSION COEFFICIENTS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

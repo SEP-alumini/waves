@@ -1,0 +1,168 @@
+%\documentstyle[12pt,cwp]{article}
+%\errorstopmode
+%\begin{document}
+\righthead{Shifted DFT}
+\lefthead{Claerbout \& Hale}
+\footer{\arabic{page}}
+\title{Shifted discrete Fourier transforms}
+\author{Jon Claerbout and Dave Hale}
+
+% the abstract
+\ABS{
+Use of the discrete Fourier transform (DFT) implies that a sampled
+function is periodic, both before and after transformation.
+This periodicity accounts for the ``wraparound'' effects often
+observed near the ends of arrays that are processed via the DFT.
+%\parab
+The arrangement of frequencies that results from
+the use of the DFT is awkward, in that negative
+frequency components appear {\em after} positive components
+in a transformed array.
+The shifted DFT avoids this awkward arrangement, by
+shifting the negative Nyquist frequency so that it
+is the first sample in the transformed array.
+After a shifted DFT, frequency increases monotonically
+when looping over consecutive elements of the
+transformed array.
+However, when the number of samples transformed is odd,
+use of the shifted DFT alters the periodicity and wraparound
+effects that one expects from the DFT.
+}
+
+\mhead{DISCRETE FOURIER TRANSFORM}
+
+The discrete Fourier transform (DFT) of length $n$ is defined by
+\[
+F_k \equiv \sum_{j=0}^{n-1} f_j e^{i 2\pi jk\over n}
+,
+\]
+with inverse
+\[
+f_j = {1\over n}\sum_{k=0}^{n-1} F_k e^{-{i 2\pi jk\over n}}
+. 
+\]
+Typically, a fast Fourier transform (FFT) algorithm is
+used to evaluate these sums.
+
+Both $F_k$ and $f_j$ are periodic with period $n$:
+\begin{eqnarray*}
+F_{k+n} & = & \sum_{j=0}^{n-1} f_j e^{{i 2\pi jk\over n} + i2\pi j}  
+\\
+	& = & \sum_{j=0}^{n-1} f_j e^{i 2\pi jk\over n} \\
+	& = & F_k
+,
+\end{eqnarray*}
+and
+\begin{eqnarray*}
+f_{j+n} & = & {1\over n}\sum_{k=0}^{n-1} F_k
+		e^{{-{i 2\pi jk\over n}}-i2\pi k} \\
+	& = & {1\over n}\sum_{k=0}^{n-1} F_k e^{-{i 2\pi jk\over n}}  
+\\
+	& = & f_j
+. 
+\end{eqnarray*}
+Note that this periodicity holds for both even and odd $n$.
+
+The value $F_0$ is simply the sum of all $f_j$;
+i.e., $F_0$ is the zero-frequency component.
+Periodicity determines the location of negative frequency
+components, since $F_{-k} = F_{n-k}$.
+When the transform values $F_k$ are stored in an array, for
+indices $k=0$ to $n-1$, this periodicity implies that
+the negative frequency components appear {\em after} the positive
+frequency components in the array.
+This arrangement complicates computer programs that loop
+over frequencies, because frequency does not increase
+monotonically as the array index $k$ increases from $0$ to $n-1$.
+
+\mhead{SHIFTED DFT}
+
+To simplify loops over frequency in computer programs, we may use
+a simple trick to shift the frequency axis.
+Define the shifted DFT:
+\def\Fs{{\tilde F}}
+\begin{eqnarray*}
+\Fs_k & \equiv & F_{k-{n/2}} \\
+	& = & \sum_{j=0}^{n-1} f_j e^{{i 2\pi j\over n}
+			\left(k-{n\over2}\right)} \\
+	& = & \sum_{j=0}^{n-1} f_j e^{{i 2\pi jk\over n} - i\pi j} \\
+	& = & \sum_{j=0}^{n-1} f_j (-1)^j e^{i 2\pi jk\over n}
+. 
+\end{eqnarray*}
+$\Fs_k$ is just a shifted version of $F_k$, so that
+the value $\Fs_0 = F_{-{n/2}}$ corresponds
+to the negative Nyquist frequency.
+The trick is that this shifted DFT can be computed via
+the FFT, by simply flipping the sign
+of every other sample $f_j$ before transforming.
+
+If $n$ is odd, then the shifted DFT $\Fs_k$ will not contain
+the zero-frequency component, because index $k-n/2 \neq 0$ for
+integer indices $k$.
+If $n$ is even, then the zero-frequency component is
+$\Fs_{n/2} = F_0$.
+
+The inverse shifted DFT is easy to derive from
+the inverse DFT:
+\begin{eqnarray*}
+f_j & = & (-1)^j {1\over n}\sum_{k=0}^{n-1} \Fs_k
+	e^{-{i 2\pi jk\over n}} \\
+	& = & {1\over n}\sum_{k=0}^{n-1} \Fs_k 
+		e^{{-{i 2\pi jk\over n}} + i\pi j} \\
+	& = & {1\over n}\sum_{k=0}^{n-1} \Fs_k e^{-{i 2\pi j\over n}
+			\left(k-{n\over2}\right)}
+\end{eqnarray*}
+In words, to invert a shifted DFT, first perform an inverse DFT
+and then flip the sign of every other sample.
+
+The interesting thing about the shifted DFT is that, while
+$\Fs_k$ is always periodic with period $n$, $f_j$ may not be!
+First, verify the periodicity of $\Fs_k$:
+\[
+\Fs_{k+n} = F_{k+n-n/2} = F_{k-n/2} = \Fs_k
+. 
+\]
+Then, check the periodicity of $f_j$:
+\begin{eqnarray*}
+f_{j+n} & = & {1\over n}\sum_{k=0}^{n-1} \Fs_k e^{-{i2\pi j\over n}
+			\left(k-{n\over2}\right) - 
+			i2\pi\left(k-{n\over2}\right)} \\
+	& = & {1\over n}\sum_{k=0}^{n-1} \Fs_k e^{-{i2\pi j\over n}
+			\left(k-{n\over2}\right) + i\pi n} \\
+	& = & (-1)^n f_j
+\end{eqnarray*}
+In words, $f_j$ is periodic with period $n$ if and only if $n$ is  
+even!
+If $n$ is odd, then $f_{j+n} = -f_j$.
+
+This peculiar property of the shifted DFT suggests that care must
+be taken to avoid undesirable end effects when $n$ is odd.
+For example, suppose we wish to compute the derivative
+of a time series $f_j$, and further suppose that
+$f_j = c$, for $j=0,1, \ldots, n-1,$ where $c$ is a constant.
+We might reasonably expect the derivative $f'_j$ of 
+
+such a constant time series to be zero; i.e., $f'_j = 0$.
+
+Unfortunately, when $n$ is odd, use of the shifted DFT implies
+that a discontinuity exists between $f_{n-1}=c$ and $f_n=-c$.
+Therefore, if the derivative is computed via the shifted DFT
+for odd $n$, this discontinuity will yield large values near 
+
+the end of the array $f'_j$.
+The same discontinuity will also occur at the beginning
+of the array.
+
+\mhead{CONCLUSION}
+
+In practical applications, one typically pads an array
+to be transformed with zeros, to avoid end effects
+due to the periodicity of the array implied by the use
+of the DFT.
+When the shifted DFT is used, the nature of these end effects
+depends on whether the length of the transformed
+array is even or odd.
+Therefore, in practice, it may be even more important to pad with
+zeros before using the shifted DFT.
+
+%\end{document}

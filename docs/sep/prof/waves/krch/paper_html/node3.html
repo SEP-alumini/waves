@@ -1,0 +1,173 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>THE KIRCHHOFF IMAGING METHOD</TITLE>
+<META NAME="description" CONTENT="THE KIRCHHOFF IMAGING METHOD">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node6.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node4.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html39"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node4.html">Tutorial Kirchhoff code</A>
+<B> Up:</B> <A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node1.html">Kirchhoff migration</A>
+<B> Previous:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node2.html">THE EXPLODING REFLECTOR CONCEPT</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+THE KIRCHHOFF IMAGING METHOD</A>
+</H1>
+<P>
+There are two basic tasks to be done:
+(1) make data from a model, and (2) make models from data.
+The latter is often called <B>imaging</B>.
+<P><P>
+Imagine the earth had just one point reflector at (<I>x<SUB>0</SUB></I>,<I>z<SUB>0</SUB></I>).
+This reflector explodes at <I>t</I>=0.
+The data at <I>z</I>=0 is a function of location <I>x</I> and travel time <I>t</I>
+would be an impulsive signal along 
+the hyperbolic trajectory <I>t<SUP>2</SUP></I> = ((<I>x</I>-<I>x<SUB>0</SUB></I>)<SUP>2</SUP>+<I>z<SUB>0</SUB></I><SUP>2</SUP>)/<I>v<SUP>2</SUP></I>.
+Imagine the earth had more point reflectors in it.
+The data would then be a superposition of more hyperbolic arrivals.
+A dipping bed could be represented as points along a line in (<I>x</I>,<I>z</I>).
+The data from that dipping bed must be
+a superposition of many hyperbolic arrivals.
+<P><P>
+Now let us take the opposite point of view:
+we have data and we want to compute a model.
+This is called ``<B>migration</B>''.
+Conceptually, 
+the simplest approach to migration is also based on the idea of
+an impulse response.
+Suppose we recorded data that was zero everywhere
+except at one point (<I>x<SUB>0</SUB></I>,<I>t<SUB>0</SUB></I>).
+Then the earth model should be a spherical mirror
+centered at (<I>x<SUB>0</SUB></I>,<I>z<SUB>0</SUB></I>) because this model produces the required data,
+namely, no received signal except when the sender-receiver pair
+are in the center of the semicircle.
+<P><P>
+This observation plus the superposition principle
+suggests an algorithm for making earth images:
+For each location (<I>x</I>,<I>t</I>) on the data mesh <I>d</I>(<I>x</I>,<I>t</I>) add in
+a semicircular mirror of strength <I>d</I> into the model <I>m</I>(<I>x</I>,<I>z</I>).
+You need to add in a semicircle for every value of (<I>t</I>,<I>x</I>).
+Notice again we use the same equation <I>t<SUP>2</SUP></I> = (<I>x<SUP>2</SUP></I>+<I>z<SUP>2</SUP></I>)/<I>v<SUP>2</SUP></I>.
+This equation is the ``conic section''.
+A slice at constant <I>t</I> is a circle in (<I>x</I>,<I>z</I>).
+A slice at constant <I>z</I> is a hyperbola in (<I>x</I>,<I>t</I>).
+<P><P>
+Examples are shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node3.html#fig:dip">2</A>.
+Points making up a line reflector diffract to a line reflection, and
+how points making up a line reflection migrate to a line reflector.
+<P><CENTER>
+<A NAME="fig:dip">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/krch/Gif/dip.gif" width=450 ALT = "dip"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/krch/Gif/dip.gif">dip</A>
+<BR>
+Figure 2</STRONG> 
+        Left is a superposition of many hyperbolas.
+        The top of each hyperbola lies along a straight line.
+        That line is like a reflector, but instead of using a continuous line,
+        it is a sequence of points.
+        Constructive interference gives an apparent reflection off to the side.
+        Right shows a superposition of semicircles.
+        The bottom of each semicircle lies along a line that
+        could be the line of an observed plane wave.
+        Instead the plane wave is broken into point arrivals,
+        each being interpreted as coming from a semicircular mirror.
+        Adding the mirrors yields a more steeply dipping reflector.
+<P>
+<BR>
+ <A HREF="../Gif/dip_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Besides the semicircle superposition migration method,
+there is another migration method
+that produces a similar result conceptually,
+but it has more desirable results numerically.
+This is the ``<B>adjoint modeling</B>'' idea.
+In it, we sum the data over a hyperbolic
+trajectory to find a value in model space that is located
+at the apex of the hyperbola.
+This is also called the ``<B>pull</B>'' method of migration.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node4.html#SECTION00121000000000000000">
+Tutorial Kirchhoff code</A>
+<LI><A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node5.html#SECTION00122000000000000000">
+Kirchhoff artifacts</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html39"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node4.html">Tutorial Kirchhoff code</A>
+<B> Up:</B> <A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node1.html">Kirchhoff migration</A>
+<B> Previous:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/krch/paper_html/node2.html">THE EXPLODING REFLECTOR CONCEPT</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

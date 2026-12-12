@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Differentiator</TITLE>
+<META NAME="description" CONTENT="Differentiator">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node12.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html190"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html188"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html191"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html">Gaussian examples</A>
+<B> Up:</B> <A NAME="tex2html189"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">FOURIER AND Z-TRANSFORM</A>
+<B> Previous:</B> <A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node12.html">Unit circle</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00132000000000000000">
+Differentiator</A>
+</H2>
+<P><P>
+Calculus defines the differential of a time function like this
+
+<P ALIGN="CENTER"><IMG WIDTH="272" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img59.gif"
+ ALT="\begin{displaymath}
+{d\ \over dt}\ f(t) \eq \lim_{\Delta t \rightarrow 0}
+ { f(t) \ - \ f(t-\Delta t) \over \Delta t}\end{displaymath}"></P>
+Computationally, we think of a differential
+as a finite difference,
+namely, a function is delayed a bit
+and then subtracted from its original self.
+Expressed as a <I>Z</I>-transform,
+the finite difference operator is (1-<I>Z</I>)
+with an implicit <IMG WIDTH="44" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img43.gif"
+ ALT="$\Delta t=1$">.In the language of filters,
+the time derivative is the filter (+1,-1).
+<P><P>
+The filter (1-<I>Z</I>) is often simply called a
+``<B>differentiator</B>.''
+It is displayed in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node13.html#fig:ddt">6</A>.
+Notice its amplitude spectrum increases with frequency.
+<P><CENTER>
+<A NAME="fig:ddt">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/ddt.gif" width=450 ALT = "ddt"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/ddt.gif">ddt</A>
+<BR>
+Figure 6</STRONG> 
+	A discrete representation of the first-derivative operator.
+	The filter (1,-1) is plotted on the left, and
+	on the right is an amplitude response, i.e.,
+	|1-<I>Z</I>| versus <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img24.gif"
+ ALT="$\omega$">.<P>
+<BR>
+ <A HREF="../Gif/ddt_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Theoretically, the amplitude spectrum of a time derivative
+operator increases linearly with frequency.
+Here is why.
+Begin from Fourier representation of a time function (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html#eqn:inverseFT">15</A>).
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="219" HEIGHT="95" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img60.gif"
+ ALT="\begin{eqnarray}
+b(t) &=& \sum_j \, B_j \, e^{-i\omega_j t}
+\\ {d\ \over dt}\ 
+b(t) &=& \sum_j \, -i \omega_j B_j \, e^{-i\omega_j t}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(23)</TD></TR>
+</TABLE>
+and notice that where the original function
+has Fourier coefficients <I>B</I><SUB><I>j</I></SUB>,
+the time derivative
+has Fourier coefficients <IMG WIDTH="41" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img61.gif"
+ ALT="$-i\omega B_j$">.<P><P>
+In Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node13.html#fig:ddt">6</A> we notice the spectrum
+begins looking like a linear function of <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img24.gif"
+ ALT="$\omega$">,but at higher frequencies, it curves.
+This is because at high frequencies,
+a finite difference is different from a differential.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html190"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html188"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html191"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node14.html">Gaussian examples</A>
+<B> Up:</B> <A NAME="tex2html189"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">FOURIER AND Z-TRANSFORM</A>
+<B> Previous:</B> <A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node12.html">Unit circle</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

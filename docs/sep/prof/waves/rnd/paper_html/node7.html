@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>My rise-time form of the uncertainty principle</TITLE>
+<META NAME="description" CONTENT="My rise-time form of the uncertainty principle">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node8.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html120"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html114"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html121"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node8.html">Proof</A>
+<B> Up:</B> <A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">TIME-FREQUENCY RESOLUTION</A>
+<B> Previous:</B> <A NAME="tex2html115"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node6.html">Gabor's proof of the</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00115000000000000000">
+My rise-time form of the uncertainty principle</A>
+</H2>
+<P><P>
+A similar and possibly more basic concept
+than the product of time and frequency spreads
+is the relationship between spectral <B>bandwidth</B>
+and the ``<B>rise time</B>'' of a system-response function.
+The rise time <IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$">of a system response is defined
+as follows:
+when we kick a physical system with an impulse function,
+it usually responds rapidly,
+rising to some maximum level,
+and then dropping off more slowly toward zero.
+The quantitative value of the rise time is generally, and
+somewhat arbitrarily,
+taken to be the span between
+the time of excitation and the time at which the system
+response is more than halfway up to its maximum.
+<P><P>
+``Tightness&quot; (nearness to equality)
+in the inequality (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html#eqn:4-1-1">1</A>) is associated
+with minimum phase.
+``Slackness&quot; (remoteness from equality)
+in the (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html#eqn:4-1-1">1</A>)
+would occur if a filter with an additional all-pass component
+were used.
+Slackness could also be caused by
+a decay time that is more rapid than the rise time,
+or by other combinations
+of rises and falls, such as random combinations.
+Physical systems generally
+respond rapidly compared to the rate at which they later decay.
+Focusing our attention on such systems,
+we can now seek to derive the inequality 
+(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html#eqn:4-1-1">1</A>) applied to rise time and bandwidth.
+<P><P>
+The first step is to choose
+a definition for rise time.
+I have found a tractable definition of <B>rise time</B> to be
+<A NAME="eqn:4-1-2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-1-2">&#160;</A><IMG WIDTH="176" HEIGHT="50"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img23.gif"
+ ALT="\begin{displaymath}
+{1 \over \Lambda T}
+\eq
+{\int^{\infty}_0 {1 \over t}\, b(t)^2\, dt
+\over
+\int^{\infty}_0 b(t)^2\, dt}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+where <I>b</I>(<I>t</I>) is the response function under consideration.
+Equation
+(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node7.html#eqn:4-1-2">3</A>)
+defines <IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$">by the first negative moment.
+Since this is unfamiliar, consider two examples.
+Taking <I>b</I>(<I>t</I>) to be a step function,
+recognize that the numerator integral diverges,
+giving the desired <IMG WIDTH="50" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img24.gif"
+ ALT="$\Lambda T = 0$"> rise time.
+As a further example,
+take <I>b</I>(<I>t</I>)<SUP>2</SUP> to grow linearly from zero to <I>t<SUB>0</SUB></I> and then vanish.
+Then the rise time <IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$"> is <I>t<SUB>0</SUB></I>/2, again reasonable.
+It is curious that <I>b</I>(<I>t</I>) could grow as <IMG WIDTH="19" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img25.gif"
+ ALT="$\sqrt{t}$">,which rises with infinite slope at <I>t</I>=0,
+and not cause <IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$">to be pushed to zero.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html122"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node8.html#SECTION00115100000000000000">
+Proof</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html120"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html114"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html121"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node8.html">Proof</A>
+<B> Up:</B> <A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html">TIME-FREQUENCY RESOLUTION</A>
+<B> Previous:</B> <A NAME="tex2html115"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node6.html">Gabor's proof of the</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,108 @@
+\sepreport
+\def\SEPCLASSLIB{../../../prof/sepclasslib}
+%\parindent=0pt
+\def\figdir{.}
+\def\CAKEDIR{.}
+\email{bob@sep,christin@sep}
+
+
+\title{Computer Exercise: Layer Matrices}
+\author{Due Wednesday, December 6}
+
+\mhead{Name: Faust}
+
+\boxit{
+In this exercise you will be  working with layer matrices.  You will be
+asked to go to  $A(Z)$ from the reflection coefficient and the inverse. 
+}
+
+
+\mhead{ASSIGNMENT}
+This assignment will currently work on the HPs, the SGI, and the RS6000.
+The assignment resides in  {\tt hw5}.
+To get started, go to this directory by typing {\tt cd hw5}. 
+The interactive exercise will start up when you type {\tt gmake}.
+Begin the exercise by editing this document and entering your name in 
+the appropriate place:
+\syscall{{\bf vi paper.tex}}{xterm -e vi paper.tex} or
+\syscall{{\bf emacs paper.tex}}{emacs paper.tex}.
+\par
+This exercise follows closely chapter 8 of FGDP.  You will be
+asked to invert for the reflection coefficient given $A(Z)$ in equation
+8.40.   In the second part of the lab you will calculate $A(Z)$ using the
+reflection coefficient series obtained in the first part of the exercise.
+\mhead{PART 1}
+
+For the first part of the exercise edit the program inverse.rs 
+(\syscall{{\bf vi}}{xterm -e vi inverse.rs} or
+\syscall{{\bf emacs}}{emacs inverse.rs}) in order
+to recover the reflection coefficient series from $A(Z)$, equation (8.58). 
+The standard
+input can be seen in Figure \FIG{initAz}.  The result of your program
+will be seen in Figure \FIG{coef}.
+
+\activeplot{initAz}{width=4.0in}{.}{Input $A(Z)$ series}
+\activeplot{coef}{width=4.0in}{.}{Reflection coefficient series,
+output of inverse.rs}
+\shead{Testing}
+\begin{itemize}
+\item \syscall{{\bf compile}}{gmake inverse.x}
+\item \syscall{{\bf run}}{gmake out.H}
+\item \syscall{{\bf view results}}{gmake results.inv}
+\item \syscall{{\bf include results}}{gmake include.inv}
+\item \syscall{{\bf revert back}}{gmake revert.inv}
+\end{itemize}
+
+\shead{Question}
+Hypothesize on what type of geologic environment this reflection series
+might come from. Land or Marine?  Can you say anything about
+possible oil targets?  (Aren't you glad
+we don't deal with 1-D?)
+\mhead{Part 2}
+
+In the second part you will be performing the forward operation (8.56),
+in other words calculating  $A(Z)$
+from the reflection coefficient series obtained in the first part
+of the exercise.
+\par
+In addition calculate the reflected wave $R(Z)$.
+
+For the second part of the exercise alter forward.rs
+(\syscall{{\bf vi}}{xterm -e vi forward.rs} or
+\syscall{{\bf emacs}}{emacs forward.rs}) so that:
+\begin{itemize}
+\item {\it aout} contains the prediction error filter $A(Z)$
+\item standard output contains the reflection coefficient series
+\end{itemize}
+
+\activeplot{OutputAz}{width=4.0in}{.}{Output of forward.rs, should be identical
+to Figure 1}
+\activeplot{Reflect}{width=4.0in}{.}{Modeled reflection coefficient series.}
+\shead{Testing}
+\begin{itemize}
+\item \syscall{{\bf compile}}{gmake forward.x}
+\item \syscall{{\bf run}}{gmake in2.H}
+\item \syscall{{\bf view results}}{gmake results.for}
+\item \syscall{{\bf includes results}}{gmake include.for}
+\item \syscall{{\bf revert back}}{gmake revert.for}
+\end{itemize}
+
+\shead{Questions}
+\begin{itemize}
+\item The key to these simple  algorithms is the
+ bootstrapping solution of equation 8.48 for $A(Z)$.  Is a similar solution
+possible in the calculation of $R(Z)$. 
+\begin{itemize}
+\item If so, prove it.
+\item If not, why not.
+\end{itemize}
+\item Explain what you are seeing in $R(Z)$.  Is it what you initially expected?
+Why doesn't it more closely emulate the reflection coefficient series?
+\end{itemize}
+{\bf Warning: Strictly following the code in the book will lead to problems}
+\newpage
+\mhead{forward.rs}
+\listing{forward.rs}
+\newpage
+\mhead{inverse.rs}
+\listing{inverse.rs}

@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Convolution with Z-transform</TITLE>
+<META NAME="description" CONTENT="Convolution with Z-transform">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html">Convolution equation and program</A>
+<B> Up:</B> <A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">SAMPLED DATA AND Z-TRANSFORMS</A>
+<B> Previous:</B> <A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node3.html">Linear superposition</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00112000000000000000">
+Convolution with Z-transform</A>
+</H2>
+Now suppose there was an explosion at <I>t</I> = 0,
+a half-strength implosion at <I>t</I> = 1,
+and another, quarter-strength explosion at <I>t</I> = 3.
+This sequence of events determines a ``source'' time series,
+<IMG WIDTH="105" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img13.gif"
+ ALT="$x_t = (1, -{1 \over 2}, 0, {1 \over 4})$">.The <I>Z</I>-transform of the source is
+<IMG WIDTH="140" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img14.gif"
+ ALT="$X(Z) = 1 - {1 \over 2}Z + {1 \over 4}Z^3$">.The observed <I>y</I><SUB><I>t</I></SUB> for this sequence of explosions and implosions
+through the seismometer has a <I>Z</I>-transform <I>Y</I>(<I>Z</I>), given by
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:1-1-2">&#160;</A><A NAME="eqn:1-1-2">&#160;</A><A NAME="eqn:1-1-2">&#160;</A><IMG WIDTH="306" HEIGHT="110" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img15.gif"
+ ALT="\begin{eqnarray}
+Y(Z) &\eq & B(Z) - {Z \over 2}\, B(Z) + {Z^3 \over 4}\, B(Z) \n...
+ ...2} + {Z^3 \over 4} \right)\, B(Z) \nonumber \\  &\eq & X(Z)\, B(Z)\end{eqnarray}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(4)</TD></TR>
+</TABLE>
+The last equation
+shows <B>polynomial multiplication</B> as the
+underlying basis of time-invariant linear-system theory,
+namely that the output <I>Y</I>(<I>Z</I>) can be expressed as the input <I>X</I>(<I>Z</I>) times
+the impulse-response <B>filter</B> <I>B</I>(<I>Z</I>).
+When signal values are insignificant
+except in a ``small'' region on the time axis,
+the signals are called ``<B>wavelet</B>s.''
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html">Convolution equation and program</A>
+<B> Up:</B> <A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">SAMPLED DATA AND Z-TRANSFORMS</A>
+<B> Previous:</B> <A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node3.html">Linear superposition</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

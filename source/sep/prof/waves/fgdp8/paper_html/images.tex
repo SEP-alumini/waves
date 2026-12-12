@@ -1,0 +1,526 @@
+\batchmode
+\documentclass[11pt,minimal,article]{sep2e}
+\makeatletter
+\usepackage{jfc,makeidx,html}
+\makeindex
+
+\def\figdir{nop/../Fig}
+
+\def\A{\sqrt{Z}}
+
+
+\makeatother
+\ifx\AtBeginDocument\undefined \newcommand{\AtBeginDocument}[1]{}\fi
+\newenvironment{tex2html_wrap}{}{}
+\newbox\sizebox
+\setlength{\hoffset}{0pt}\setlength{\voffset}{0pt}
+\addtolength{\textheight}{\footskip}\setlength{\footskip}{0pt}
+\addtolength{\textheight}{\topmargin}\setlength{\topmargin}{0pt}
+\addtolength{\textheight}{\headheight}\setlength{\headheight}{0pt}
+\addtolength{\textheight}{\headsep}\setlength{\headsep}{0pt}
+\setlength{\textwidth}{349pt}
+\newwrite\lthtmlwrite
+\makeatletter
+\let\realnormalsize=\normalsize
+\topskip=0pt
+\def\preveqno{}\let\real@float=\@float \let\realend@float=\end@float
+\def\@float{\let\@savefreelist\@freelist\real@float}
+\def\end@float{\realend@float\global\let\@freelist\@savefreelist}
+\let\real@dbflt=\@dbflt \let\end@dblfloat=\end@float
+\let\@largefloatcheck=\relax
+\def\@dbflt{\let\@savefreelist\@freelist\real@dbflt}
+\def\adjustnormalsize{\def\normalsize{\mathsurround=0pt \realnormalsize\parindent=0pt\abovedisplayskip=0pt\belowdisplayskip=0pt}\normalsize}
+\def\lthtmltypeout#1{{\let\protect\string\immediate\write\lthtmlwrite{#1}}}%
+\newcommand\lthtmlhboxmathA{\adjustnormalsize\setbox\sizebox=\hbox\bgroup}%
+\newcommand\lthtmlvboxmathA{\adjustnormalsize\setbox\sizebox=\vbox\bgroup%
+ \let\ifinner=\iffalse }%
+\newcommand\lthtmlboxmathZ{\@next\next\@currlist{}{\def\next{\voidb@x}}%
+ \expandafter\box\next\egroup}%
+\newcommand\lthtmlmathtype[1]{\def\lthtmlmathenv{#1}}%
+\newcommand\lthtmllogmath{\lthtmltypeout{l2hSize %
+:\lthtmlmathenv:\the\ht\sizebox::\the\dp\sizebox::\the\wd\sizebox.\preveqno}}%
+\newcommand\lthtmlfigureA[1]{\let\@savefreelist\@freelist
+       \lthtmlmathtype{#1}\lthtmlvboxmathA}%
+\newcommand\lthtmlfigureZ{\lthtmlboxmathZ\lthtmllogmath\copy\sizebox
+       \global\let\@freelist\@savefreelist}%
+\newcommand\lthtmldisplayA[1]{\lthtmlmathtype{#1}\lthtmlvboxmathA}%
+\newcommand\lthtmldisplayB[1]{\edef\preveqno{(\theequation)}%
+  \lthtmldisplayA{#1}\let\@eqnnum\relax}%
+\newcommand\lthtmldisplayZ{\lthtmlboxmathZ\lthtmllogmath\lthtmlsetmath}%
+\newcommand\lthtmlinlinemathA[1]{\lthtmlmathtype{#1}\lthtmlhboxmathA  \vrule height1.5ex width0pt }%
+\newcommand\lthtmlinlinemathZ{\egroup\expandafter\ifdim\dp\sizebox>0pt %
+  \expandafter\centerinlinemath\fi\lthtmllogmath\lthtmlsetmath}
+\def\lthtmlsetmath{\hbox{\vrule width0pt\vtop{\vbox{%
+  \kern.5pt\kern1.25 pt\hbox{\hglue.5pt\copy\sizebox\hglue1.25 pt}\kern.5pt%
+  \ifdim\dp\sizebox>0pt\kern1.25 pt\fi}%
+  \ifdim\hsize>\wd\sizebox \hrule depth0pt height0pt\fi}}}
+\def\centerinlinemath{\dimen1=\ht\sizebox
+  \ifdim\dimen1<\dp\sizebox \ht\sizebox=\dp\sizebox
+  \else \dp\sizebox=\ht\sizebox \fi}
+
+\def\lthtmlcheckvsize{\ifdim\ht\sizebox<\vsize\expandafter\vfill
+  \else\expandafter\vss\fi}%
+\makeatletter
+
+
+\begin{document}
+\pagestyle{empty}\thispagestyle{empty}%
+\lthtmltypeout{latex2htmlLength hsize=\the\hsize}%
+\lthtmltypeout{latex2htmlLength vsize=\the\vsize}%
+\lthtmltypeout{latex2htmlLength hoffset=\the\hoffset}%
+\lthtmltypeout{latex2htmlLength voffset=\the\voffset}%
+\lthtmltypeout{latex2htmlLength topmargin=\the\topmargin}%
+\lthtmltypeout{latex2htmlLength topskip=\the\topskip}%
+\lthtmltypeout{latex2htmlLength headheight=\the\headheight}%
+\lthtmltypeout{latex2htmlLength headsep=\the\headsep}%
+\lthtmltypeout{latex2htmlLength parskip=\the\parskip}%
+\lthtmltypeout{latex2htmlLength oddsidemargin=\the\oddsidemargin}%
+\makeatletter
+\if@twoside\lthtmltypeout{latex2htmlLength evensidemargin=\the\evensidemargin}%
+\else\lthtmltypeout{latex2htmlLength evensidemargin=\the\oddsidemargin}\fi%
+\makeatother
+
+\batchmode 
+%
+
+\inputdir{/homes/sep/prof/waves/Adm}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline442}%
+$p=\sin\theta/v$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray21}%
+\begin{eqnarray}t  & = & 1 + c
+\\t' & = & 1 + c'
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath27}%
+\begin{displaymath}Y_2 1^2 \eq Y_2 c^2 + Y_1 t^2
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray30}%
+\begin{eqnarray}0 & = & -Y_2 + Y_2 c^2 + Y_1(1 + c)^2 \nonumber \\0 & = &  Y_2 (c - 1)   + Y_1(1 + c)   \nonumber \\0 & = & (Y_2 + Y_1)c  + (Y_1 - Y_2)    \nonumber \\c & = & {Y_2 - Y_1 \over Y_2 + Y_1}
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath37}%
+\begin{displaymath}c' \eq -c
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray41}%
+\begin{eqnarray}\mbox{Energy transmitted} \over \mbox{Energy incident}
+& = & {Y_1 t^2 \over Y_2 1^2} \eq {Y_1 \over Y_2}
+      \left( 1 + {Y_2 - Y_1 \over Y_1 + Y_2} \right) ^2 \nonumber \\& = & {Y_1 \over Y_2} \left( {2 \; Y_2 \over Y_1 + Y_2} \right) ^2
+  \eq   {4 \; {Y_1} \; {Y_2} \over (Y_1 + Y_2)^2}
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray59}%
+\begin{eqnarray}P & = & D + U
+\\W & = & (D - U)Y
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray63}%
+\begin{eqnarray}D & = & {P + W/Y \over 2}
+\\U & = & {P - W/Y \over 2}
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline570}%
+$1+X+X^2+X^3+\cdots = 1/(1-X)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{eqnarraystar95}%
+\begin{eqnarraystar}t_2 t_1 [1 + c_1 c^{'}_{2}Z + (c_1 c^{'}_{2})^2 Z^2 + \cdots ]
+\eq {t_2 t_1 \over 1 - c_1 c^{'}_{2}Z} 
+\end{eqnarraystar}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray109}%
+\begin{eqnarray}U' & = & tU + c'D' \nonumber \\D  & = & cU + t'D'
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{eqnarraystar113}%
+\begin{eqnarraystar}- tU \quad \quad & = & -U' + c'D' \\- cU + D         & = & \qquad \quad t'D'
+\end{eqnarraystar}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{eqnarraystar115}%
+\begin{eqnarraystar}\left[
+\begin{array}{ll}
+  -t & 0 \\  -c & 1 \end{array} \right]
+\; \left[
+\begin{array}{c}
+  U \\  D \end{array} \right]
+\eq \left[
+\begin{array}{rl}
+ -1 & c' \\  0 & t' \end{array} \right]
+\; \left[
+\begin{array}{c}
+ U \\ D \end{array} \right]'
+\end{eqnarraystar}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{eqnarraystar129}%
+\begin{eqnarraystar}\left[
+      \begin{array}{c}
+        U \\        D \end{array} \right]
+& = & {1 \over -t} \left[
+      \begin{array}{lr}
+        1 &  0 \\        c & -t \end{array} \right]
+\; \left[
+      \begin{array}{rl}
+        -1 & c' \\         0 & t' \end{array} \right]
+\; \left[
+      \begin{array}{c}
+        U \\        D \end{array} \right]' \\& = & {1 \over -t} \left[
+     \begin{array}{lc}
+      -1 & c' \\      -c & cc' - tt' \end{array} \right]
+\; \left[
+      \begin{array}{c}
+        U \\        D \end{array} \right]'
+\end{eqnarraystar}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath151}%
+\begin{displaymath}\left[
+\begin{array}{c}
+  U \\  D \end{array} \right]
+\eq {1 \over t} \left[
+\begin{array}{cc}
+ 1 & c \\  c & 1 \end{array} \right]
+\; \left[
+\begin{array}{c}
+  U \\  D \end{array} \right]'
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{eqnarraystar171}%
+\begin{eqnarraystar}\left[
+\begin{array}{c}
+  U \\  D \end{array} \right]_{k+1}
+\eq {1 \over t_k} \left[
+\begin{array}{ll}
+  1    & c_k \\  c_k  & 1   \end{array} \right]
+\; \left[
+\begin{array}{c}
+  U \\  D \end{array} \right]'_{k} \nonumber
+\end{eqnarraystar}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline592}%
+$Z = e^{i\omega T}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline596}%
+$\sqrt{Z}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath186}%
+\begin{displaymath}\left[
+\begin{array}{l}
+  U \\  D  \end{array}  \right]'_k
+\eq \left[
+\begin{array}{cc}
+  1/\sqrt{Z}& 0  \\  0    & \sqrt{Z}\end{array}  \right]
+\; \left[
+\begin{array}{c}
+  U \\  D \end{array} \right]_k
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray201}%
+\begin{eqnarray}\left[
+    \begin{array}{c}
+      U \\      D \end{array} \right]_{k+1}
+& = & {1 \over t_k} \left[
+    \begin{array}{cc}
+      1   & c_k \\      c_k & 1   \end{array} \right]
+\; \left[
+    \begin{array}{cc}
+      1/\sqrt{Z}& 0   \\      0    & \sqrt{Z}\end{array} \right]
+\; \left[
+    \begin{array}{c}
+      U \\      D \end{array} \right]_k \nonumber \\*
+& = & {1\over t_k} \left[
+    \begin{array}{ll}
+        1/\sqrt{Z}& c_k \sqrt{Z}\\      c_k/\sqrt{Z}&     \sqrt{Z}\end{array} \right]
+\; \left[
+    \begin{array}{c}
+      U \\      D \end{array} \right]_k \nonumber \\*
+  \left[
+    \begin{array}{c}
+      U \\      D \end{array} \right]_{k+1}
+& = & {1 \over \sqrt{Z}{t_k}} \left[
+    \begin{array}{cc}
+      1   & c_kZ \\      c_k & Z    \end{array} \right] 
+\; \left[
+    \begin{array}{c}
+      U \\      D \end{array} \right]_k
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline606}%
+$\omega$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath239}%
+\begin{displaymath}\mbox{flux} (\omega) 
+\eq Y_k \left[ U(Z) \bar{U} \left( {1 \over Z} \right)
+- D(Z) \bar{D} \left( {1 \over Z} \right) \right]_{k+1}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath251}%
+\begin{displaymath}Y_{k+1}
+\left[ U \left( {1\over Z} \right) U(Z)
+     - D \left( {1\over Z} \right) D(Z)
+\right]_{k+1}
+\eq Y_k 
+\left[
+  U \left( {1 \over Z} \right) U(Z)
+- D \left( {1 \over Z} \right) D(Z)
+\right]_k
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{eqnarraystar265}%
+\begin{eqnarraystar}Y_1 
+  \left\{ R 
+  \left( {1\over Z} \right) R(Z)
+- \left[ 1 + R \left( {1\over Z} \right) \right]
+[1 + R(Z)] \right\}
+\eq - Y_k E \left( {1\over Z} \right) E(Z) 
+\end{eqnarraystar}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath270}%
+\begin{displaymath}1 + R \left( {1 \over Z} \right)
++ R(Z)
+\eq {Y_k \over Y_1}\ E \left( {1 \over Z} \right) E(Z)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath286}%
+\begin{displaymath}Y_1
+\left[ X \left( {1\over Z} \right) X(Z)
+- X \left( {1\over Z} \right) X(Z) \right]
+\eq Y_k \left[
+1 - P(Z)P \left( {1 \over Z} \right) \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath291}%
+\begin{displaymath}1 \eq P(Z)P \left( {1 \over Z} \right)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray299}%
+\begin{eqnarray}\left[
+      \begin{array}{c}
+      U \\      D \end{array} \right] _3
+& = & {1 \over \sqrt{Z}t_2}
+  \left[  
+      \begin{array}{lc}
+      1   & Zc_2 \\      c_2 & Z    \end{array} \right]
+\; {1 \over \sqrt{Z}t_1}
+  \left[
+      \begin{array}{lc}
+      1   & Zc_1 \\      c_1 & Z    \end{array} \right]
+\; \left[
+      \begin{array}{c}
+      U \\      D \end{array} \right] _1 \nonumber \\*
+& = & {1 \over \sqrt{Z}^2 t_1t_2}
+   \left[
+      \begin{array}{lr}
+      1 + Zc_1c_2 & Zc_1 + Z^2c_2 \\      c_2 + Zc_1  & Zc_1c_2 + Z^2 \end{array} \right]
+\; \left[
+      \begin{array}{c}
+      U \\      D \end{array} \right] _1
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath324}%
+\begin{displaymath}\left[
+      \begin{array}{c}
+      U \\      D \end{array} \right] _{k+1}
+\eq
+{1 \over \sqrt{Z}^k \prod^k_{j=1}\,t_j}
+\; \left[
+      \begin{array}{ll}
+      F(Z) & Z^k G \left( {1 \over Z} \right) \\[6pt]
+      G(Z) & Z^k F \left( {1 \over Z} \right)  \end{array} \right]
+  \left[
+      \begin{array}{c}
+      U \\      D \end{array} \right] _1
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath349}%
+\begin{displaymath}\left[
+    \begin{array}{c}
+      1    \\      C(Z) \end{array} \right]
+\eq {1 \over \sqrt{Z}^k \Pi t}
+\; \left[
+    \begin{array}{ll}
+      F(Z) & Z^kG \left( {1 \over Z} \right) \\[6pt]
+      G(Z) & Z^kF \left( {1 \over Z} \right) \end{array} \right]
+\; \left[
+    \begin{array}{c}
+      T(Z) \\      0    \end{array} \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath365}%
+\begin{displaymath}T(Z) \eq {\sqrt{Z}^k \Pi t \over F(Z)}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath370}%
+\begin{displaymath}C(Z) \eq {G(Z)T(Z) \over \sqrt{Z}^k \Pi t} \eq {G(Z) \over F(Z)}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline652}%
+$Z=e^{i\omega}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath380}%
+\begin{displaymath}\left[
+    \begin{array}{c}
+      0    \\      E(Z) \end{array} \right]
+\eq {1 \over \sqrt{Z}^k \Pi t}
+\; \left[
+    \begin{array}{ll}
+      F(Z) & Z^kG \left( {1 \over Z} \right) \\[6pt]
+      G(Z) & Z^kF \left( {1 \over Z} \right) \end{array} \right]
+\; \left[
+    \begin{array}{c}
+      -R   \\      1 + R \end{array} \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath395}%
+\begin{displaymath}R(Z) \eq + {Z^k G(1/Z) \over F(Z) - Z^k G(1/Z)}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline670}%
+$(c_1, c_2, c_3, \cdots)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline672}%
+$c_1 = {1 \over 2}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline674}%
+$c_2 = -{1 \over 2}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline676}%
+$c_3 = {1 \over 3}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline706}%
+$P(Z) \bar{P}(1/Z) = 1$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline712}%
+$1 + R(1/Z) + R(Z) = (\mbox{scale factor}) X(Z) X(1/Z)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+
+\end{document}

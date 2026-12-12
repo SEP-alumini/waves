@@ -1,0 +1,172 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Spectra in terms of Z-transforms</TITLE>
+<META NAME="description" CONTENT="Spectra in terms of Z-transforms">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node23.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node23.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node23.html">Two ways to compute</A>
+<B> Up:</B> <A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">CORRELATION AND SPECTRA</A>
+<B> Previous:</B> <A NAME="tex2html275"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">CORRELATION AND SPECTRA</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00161000000000000000">
+Spectra in terms of Z-transforms</A>
+</H2>
+Let us look at spectra in terms of <I>Z</I>-transforms.
+Let a <B>spectrum</B> be denoted <IMG WIDTH="28" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img121.gif"
+ ALT="$S(\omega)$">, where
+<A NAME="eqn:1-5-3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1-5-3">&#160;</A><IMG WIDTH="267" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img122.gif"
+ ALT="\begin{displaymath}
+S(\omega) \eq \vert B(\omega)\vert^2 \eq \overline{B(\omega)}B(\omega)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(38)</TD></TR>
+</TABLE>
+Expressing this in terms of a three-point <I>Z</I>-transform, we have
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><IMG WIDTH="384" HEIGHT="115" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img123.gif"
+ ALT="\begin{eqnarray}
+S(\omega) & = & (\bar{b}_0+\bar{b}_1 e^{-i\omega} + 
+ \bar{b}_2...
+ ... b_2Z^2 ) \\ S(Z) & = & \overline{B} \left(\frac{1}{Z}\right) B(Z)\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(39)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(40)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(41)</TD></TR>
+</TABLE>
+It is interesting to multiply out
+the polynomial <IMG WIDTH="46" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img124.gif"
+ ALT="$\bar{B}(1/Z)$"> with <I>B</I>(<I>Z</I>) in order
+to examine the coefficients of <I>S</I>(<I>Z</I>):
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:1-5-8">&#160;</A><A NAME="eqn:1-5-8">&#160;</A><A NAME="eqn:1-5-8">&#160;</A><IMG WIDTH="577" HEIGHT="76" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img125.gif"
+ ALT="\begin{eqnarray}
+S(Z) &=& \frac{\bar{b}_2b_0}{Z^2} + 
+ \frac{(\bar{b}_1b_0 + \ba...
+ ...) &=& \frac{s_{-2}}{Z^2} + \frac{s_{-1}}{Z} + s_0 + s_1Z + s_2 Z^2\end{eqnarray}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(42)</TD></TR>
+</TABLE>
+The coefficient <I>s</I><SUB><I>k</I></SUB> of <I>Z</I><SUP><I>k</I></SUP> is given by
+<A NAME="eqn:1-5-9">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1-5-9">&#160;</A><IMG WIDTH="139" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img126.gif"
+ ALT="\begin{displaymath}
+s_k \eq \sum_{i} \bar{b}_i b_{i+k}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(43)</TD></TR>
+</TABLE>
+Equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node22.html#eqn:1-5-9">43</A>) is the
+<B>autocorrelation</B> formula.
+The autocorrelation
+value <I>s</I><SUB><I>k</I></SUB> at lag 10 is <I>s<SUB>10</SUB></I>.
+It is a measure of the similarity of <I>b</I><SUB><I>i</I></SUB>
+with itself shifted 10 units in time.
+In the most
+frequently occurring case, <I>b</I><SUB><I>i</I></SUB> is real; 
+then, by inspection of (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node22.html#eqn:1-5-9">43</A>),
+we see that the autocorrelation coefficients are real,
+and <I>s</I><SUB><I>k</I></SUB>=<I>s</I><SUB>-<I>k</I></SUB>.
+<P><P>
+Specializing to a real time series gives
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=5 ALIGN="CENTER" NOWRAP><A NAME="eqn:1-5-13">&#160;</A><A NAME="eqn:1-5-14">&#160;</A><A NAME="eqn:1-5-13">&#160;</A><A NAME="eqn:1-5-14">&#160;</A><A NAME="eqn:1-5-14">&#160;</A><A NAME="eqn:1-5-13">&#160;</A><IMG WIDTH="356" HEIGHT="160" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img127.gif"
+ ALT="\begin{eqnarray}
+S(Z) & = & s_0 + s_1\left(Z+\frac{1}{Z} \right) +
+ s_2\left(Z^2...
+ ...os k\omega
+\\ S(\omega ) & = & \mbox{cosine transform of }\;\; s_k\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(44)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(45)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(46)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(47)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(48)</TD></TR>
+</TABLE>
+This proves a classic theorem that for real-valued signals
+can be simply stated as follows:
+<P><P>
+<P>
+<TABLE BORDER>
+<TD>
+ For any real signal, the cosine transform of the <B>autocorrelation</B>
+	equals the magnitude squared of the Fourier transform.
+<P></TD>
+</TABLE>
+</P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node23.html">Two ways to compute</A>
+<B> Up:</B> <A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">CORRELATION AND SPECTRA</A>
+<B> Previous:</B> <A NAME="tex2html275"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">CORRELATION AND SPECTRA</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

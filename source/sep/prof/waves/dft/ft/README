@@ -1,0 +1,6 @@
+I should banish fft, since ftu replaced it in the library.
+
+I see tslowerft.r won't link any more because some
+subroutine names and arguments have changed.
+
+I should also set up the speed tests.

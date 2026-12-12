@@ -1,0 +1,630 @@
+\chapter{Downward continuation of waves}
+\label{paper:dwnc}
+
+\section{DIPPING WAVES}
+
+\par
+We begin with equations to describe
+a dipping plane wave 
+in a medium of constant velocity.
+
+Figure~\ref{fig:front} shows a ray moving down into the earth
+at an angle $ \theta $ from the vertical.
+\activesideplot{front}{width=3.3in}{NR}{
+        Downgoing ray and wavefront.
+        }
+%was \activesideplot{front}{width=3.0in}{NR}{
+Perpendicular to the ray is a \bx{wavefront}.
+By elementary geometry the angle between the wave\bx{front}
+and the earth's surface
+is also  $ \theta $.
+The \bx{ray} increases its length at a speed  $v$.
+The speed that is observable on the earth's surface is the intercept
+of the wavefront with the earth's surface.
+This speed, namely  $ v / \sin \theta $,  is faster than  $v$.
+Likewise, the speed of the intercept of the wavefront and
+the vertical axis is  $ v / \cos \theta $.
+A mathematical expression for a straight line
+like that shown to be the wavefront in Figure~\ref{fig:front} is
+\begin{equation}
+z \ \ =\ \  z_0 \ -\  x \  \tan \, \theta
+\label{eqn:2.1}
+\end{equation}
+\par
+In this expression  $ z_0 $  is the intercept between the wavefront
+and the vertical axis.
+To make the intercept move downward, replace it by the
+appropriate velocity times time:
+\begin{equation}
+z \ \ =\ \  {v \, t \over  \cos \, \theta } \ -\  x \  \tan \, \theta
+\label{eqn:2.2}
+\end{equation}
+Solving for time gives
+\begin{equation}
+t(x,z) \ \ =\ \  {z\over v }\ \cos\,\theta \ +\  {x \over v }\  \sin \, \theta
+\label{eqn:txz}
+\end{equation}
+Equation~(\ref{eqn:txz}) tells the time that the wavefront will pass any
+particular location  $(x , z)$.
+The expression for a shifted waveform
+of arbitrary shape is  $ f(t - t_0 ) $.
+Using (\ref{eqn:txz}) to define the time shift $ t_0 $ gives an expression for
+a wavefield that is some waveform moving on a \bx{ray}.
+\begin{equation}
+\hbox{moving wavefield} \ \ =\ \ 
+f\left( \ t\ -\  {x \over v}\ \sin\,\theta \ -\ {z\over v}\ \cos\,\theta\right)
+\label{eqn:mvwv}
+\end{equation}
+
+\subsection{Snell waves}
+\par
+In reflection seismic surveys the velocity
+contrast between shallowest and deepest
+reflectors ordinarily exceeds a factor of two.
+Thus depth variation of velocity is almost always included
+in the analysis of field data.
+Seismological theory needs to consider waves
+that are just like plane waves except that they bend
+to accommodate the velocity stratification  $v(z)$.
+Figure~\ref{fig:airplane} shows this in an idealized geometry:
+waves radiated from the horizontal flight of a supersonic airplane.
+\activeplot{airplane}{width=6.0in}{NR}{
+        Fast airplane radiating a sound wave into the earth.
+        From the figure you can deduce that
+        the horizontal speed of the wavefront
+        is the same at depth  $z_1$  as it is at depth  $z_2$.
+        This leads (in isotropic media) to Snell's law.
+        }
+% was \activeplot{airplane}{height=2.5in}{NR}{
+The airplane passes location $x$ at time $t_0(x)$
+flying horizontally at a constant speed.
+Imagine an earth of horizontal plane layers.
+In this model there is nothing to distinguish any point
+on the $x$-axis from any other point on the $x$-axis.
+But the seismic velocity varies from layer to layer.
+There may be reflections, head waves, shear waves, converted waves,
+anisotropy, and multiple reflections.
+Whatever the picture is, it moves along with the airplane.
+A picture of the wavefronts near the airplane moves along with the airplane.
+The top of the picture and the bottom of the picture both move laterally at
+the same speed even if the earth velocity increases with depth.
+If the top and bottom didn't go at the same speed,
+the picture would become distorted,
+contradicting the presumed symmetry of translation.
+This horizontal speed, or rather its inverse  ${\partial t_0}/{\partial x}$,
+has several names.
+In practical work it is called the
+{\em  \bx{stepout}.}
+In theoretical work it is called the
+{\em  \bx{ray parameter}}.
+It is very important to note that  ${\partial t_0}/{\partial x}$
+does not change with depth,
+even though the seismic velocity does change with depth.
+In a constant-velocity medium, the angle of a wave
+does not change with depth.
+In a stratified medium,
+${\partial t_0}/{\partial x}$  does not change with depth.
+\par
+Figure~\ref{fig:frontz} illustrates the differential geometry of the wave.
+\activeplot{frontz}{height=1.8in}{NR}{
+        Downgoing fronts and rays in stratified medium  $v(z)$.
+        The wavefronts are horizontal translations of one another.
+%       (SPARC PRINTER ERROR ON THIS FIGURE.  IEI page 58.)
+        }
+The diagram shows that
+\begin{eqnarray}
+{\partial t_0 \over \partial x} \ \ \ &=&\ \ \  { \sin \, \theta  \over v }
+\label{eqn:5iei4a}
+\\
+{\partial t_0 \over \partial z} \ \ \ &=&\ \ \  { \cos \, \theta  \over v }
+\label{eqn:5iei4b}
+\end{eqnarray}
+These two equations define two (inverse) speeds.
+The first is a horizontal speed,
+measured along the earth's surface,
+called the
+{\em 
+horizontal \bx{phase velocity}.
+}
+The second is a vertical speed, measurable in a borehole, called the
+{\em 
+vertical phase velocity.
+}
+Notice that both these speeds
+{\em  exceed}
+the velocity  $v$  of wave propagation in the medium.
+Projection of wave
+{\em  fronts}
+onto coordinate axes gives speeds larger than  $v$,
+whereas projection of
+{\em  rays}
+onto coordinate axes gives speeds smaller than $v$.
+The inverse of the phase velocities is called the
+{\em  \bx{stepout}}
+or the 
+{\em  \bx{slowness}.}
+\par
+\bx{Snell's law} relates the angle of a wave
+in one layer with the angle in another.
+The constancy of equation (\ref{eqn:5iei4a}) in depth is really just
+the statement of Snell's law.
+Indeed, we have just derived Snell's law.
+All waves in seismology propagate in a
+velocity-stratified medium.  So they cannot be called
+plane waves.  But we need a name for waves that are
+near to plane waves.  A %
+{\em  \bx{Snell wave} %
+} will be defined to be the generalization of a plane wave
+to a stratified medium  $v(z)$.
+A plane wave that happens to enter a medium
+of depth-variable velocity  $v(z)$  gets changed into a Snell wave.
+While a plane wave has an angle of propagation, a
+Snell wave has instead a %
+{\em  \bx{Snell parameter} %
+} $p\,=\,{\partial t_0}/{\partial x}$.
+\par
+It is noteworthy that
+Snell's parameter  $p\,=\,{\partial t_0}/{\partial x}$  is directly
+observable at the surface,
+whereas neither  $v$  nor  $\theta$  is directly observable.
+Since  $p\,=\,{\partial t_0}/{\partial x}$  is not only observable,
+but constant in depth, it is customary to use it
+to eliminate  $\theta$  from equations (\ref{eqn:5iei4a}) and (\ref{eqn:5iei4b}):
+\begin{eqnarray}
+{\partial t_0  \over \partial x} \ \ \ &=&\ \ \ {\sin\,\theta  \over v }\eq p
+\label{eqn:5iei5a}
+\\
+{\partial t_0  \over \partial z}\ \ \ &=&\ \ \ 
+{\cos\,\theta  \over v }\eq \sqrt{
+ {1 \over v (z)^2}\ -\ p^2  }
+\label{eqn:5iei5b}
+\end{eqnarray}
+
+\subsection{Evanescent waves}
+Suppose the velocity increases to infinity at infinite depth.
+Then equation (\ref{eqn:5iei5b}) tells us that something
+strange happens when we reach the depth for which
+$p^2$ equals $1/v(z)^2$.
+That is the depth at which the ray turns horizontal.
+Below this critical depth
+the seismic wavefield damps exponentially with increasing depth.
+Such waves are called \bx{evanescent}.
+For a physical example of an evanescent wave,
+forget the airplane and think about a moving bicycle.
+For a bicyclist, the slowness $p$ is so large that it dominates $1/v(z)^2$
+for all earth materials.
+The bicyclist does not radiate a wave,
+but produces a ground deformation
+that decreases exponentially into the earth.
+To radiate a wave,
+a source must move faster than the material velocity.
+
+
+\section{DOWNWARD CONTINUATION}
+Given a vertically upcoming plane wave
+at the earth's surface,
+say $u(t,x,z=0)=u(t) {\rm const}(x)$,
+and an assumption that the earth's velocity is
+vertically stratified, i.e.~$v=v(z)$,
+we can presume that the upcoming wave down in the earth
+is simply time-shifted from what we see on the surface.
+(This assumes no multiple reflections.)
+Time shifting can be represented as a linear operator in the time domain
+by representing it as convolution with an impulse function.
+In the frequency domain, time shifting is simply multiplying
+by a complex exponential.
+This is expressed as
+\begin{eqnarray}
+u( t    ,z) &=& u(     t,z=0) \ast \delta( t+z/v) \\
+U(\omega,z) &=& U(\omega,z=0) \ e^{-i\omega z/v}
+\end{eqnarray}
+
+\subsection{Continuation of a dipping plane wave.}
+Next consider a plane wave \bx{dip}ping at some angle $\theta$.
+It is natural to imagine continuing such a wave back along a ray.
+Instead, we will continue the wave straight down.
+This requires the assumption that the plane wave is a perfect one,
+namely that the same waveform is observed at all $x$.
+Imagine two sensors in a vertical well bore.
+They should record the same signal except for
+a time shift that depends on the angle of the wave.
+Notice that the arrival time difference between sensors
+at two different depths is greatest for vertically propagating waves,
+and the time difference drops to zero for horizontally propagating waves.
+So the time shift $\Delta t$ is $v^{-1} \cos\theta\,\Delta z$
+where $\theta$ is the angle between the wavefront and the earth's surface
+(or the angle between the well bore and the ray).
+Thus an equation to \bx{downward continue} the wave is
+\begin{eqnarray}
+U( \omega , \theta ,z+\Delta z)
+ &=&
+U( \omega , \theta ,z) \ 
+ \exp ( \,  -i \omega \, \Delta t)
+                                                        \\
+U( \omega , \theta ,z+\Delta z)
+ &=&
+U( \omega , \theta ,z) \ 
+ \exp \left(
+         \,  -i \omega \,
+         {\Delta z \cos\theta \over v}\  
+\right)
+\label{eqn:dctheta}
+\end{eqnarray}
+Equation~(\ref{eqn:dctheta})
+is a downward continuation formula for any angle $\theta$.
+We can generalize
+the method to media where the velocity is a function of depth.
+Evidently we can apply equation~(\ref{eqn:dctheta})
+for each layer of thickness $\Delta z$,
+and allow the velocity vary with $z$.
+This is a well known approximation that handles the timing correctly
+but keeps the amplitude constant (since $|e^{i\phi}|=1$)
+when in real life,
+the amplitude should vary
+because of reflection and transmission coefficients.
+Suffice it to say that in practical earth imaging,
+this approximation is almost universally satisfactory.
+\par
+In a stratified earth,
+it is customary to eliminate the angle $\theta$ which is depth variable,
+and change it to the Snell's parameter $p$ which is constant for all depths.
+Thus the downward continuation equation for any Snell's parameter is
+\begin{equation}
+U( \omega , p,z+\Delta z)
+ \eq
+U( \omega , p,z) \ 
+ \exp \left( \,  -\  {i \omega \Delta z \over v(z) } \
+\sqrt{1-p^2v(z)^2}  \right)
+\label{eqn:dcp}
+\end{equation}
+\par
+It is natural to wonder where in real life
+we would encounter a \bx{Snell wave} that we could downward continue
+with equation~(\ref{eqn:dcp}).
+The answer is that any wave from real life
+can be regarded as a sum of waves propagating in all angles.
+Thus a field data set should first be decomposed
+into Snell waves of all values of $p$,
+and then equation~(\ref{eqn:dcp})
+can be used to downward continue each $p$,
+and finally the components for each $p$ could be added.
+This process akin to Fourier analysis.
+We now turn to Fourier analysis as a method of downward continuation
+which is the same idea but
+the task of decomposing data into Snell waves
+becomes the task of decomposing data into sinusoids along the $x$-axis.
+
+\subsection{Downward continuation with Fourier transform}
+
+\sx{Fourier downward continuation}
+\par
+One of the main ideas in Fourier analysis
+is that an impulse function
+(a delta function)
+can be constructed by the superposition of sinusoids
+(or complex exponentials).
+In the study of time series this construction is used for the
+{\em 
+impulse response
+}
+of a filter.
+In the study of functions of space,
+it is used to make a physical point source
+that can manufacture the downgoing waves
+that initialize the reflection seismic experiment.
+Likewise observed upcoming waves can be Fourier transformed over $t$ and $x$.
+
+\par
+Recall that a plane wave carrying
+an arbitrary waveform is given by
+equation~(\ref{eqn:mvwv}).
+Specializing the arbitrary function to be
+the real part of the function  $ \exp [ - i \omega (t-t_0 ) ]$  gives
+\begin{equation}
+\hbox{moving cosine wave} \ \ =\ \  \cos
+\left[ \  \omega \left(  {x \over v }\  \sin \, \theta \ +\ 
+{z \over v }\  \cos \, \theta \ -\  t \   \right) \   \right]
+\label{eqn:2iei5}
+\end{equation}
+
+Using Fourier integrals on time functions we encounter the
+{\em  \bx{Fourier kernel}}
+$\exp(-i\omega t)$.
+To use Fourier integrals on the
+space-axis  $x$  the spatial angular frequency must be defined.
+Since we will ultimately encounter many space axes
+(three for shot, three for geophone, also the midpoint and offset),
+the convention will be to use a
+subscript on the letter  $k$  to denote the
+axis being Fourier transformed.
+So  $ k_x $  is the angular spatial frequency on
+the $x$-axis and  $ \exp ( i k_x x ) $  is
+its Fourier kernel.
+For each axis and Fourier kernel there is the question of the 
+sign before the $i$.
+The sign convention used here is the one used in most physics books,
+namely, the one that agrees with equation~(\ref{eqn:2iei5}).
+With this convention, a wave moves in the
+{\em  positive}
+direction along the space axes.
+Thus the Fourier kernel for  $(x , z , t)$-space
+will be taken to be
+\begin{equation}
+\hbox{Fourier kernel} \ =\  
+%\ \ =\ \ 
+e^{ i \, k_x x} \  e^{ i \, k_z z} \  e^{ - \, i \omega t} 
+\ = \ 
+\exp [ i ( k_x x  \ +\  k_z z \ -\  \omega t ) ]
+\label{eqn:2iei6}
+\end{equation}
+\par
+Now for the whistles, bells, and trumpets.
+Equating (\ref{eqn:2iei5}) to the real part of (\ref{eqn:2iei6}),
+physical angles and velocity are related to Fourier components.
+The Fourier kernel has the form of a plane wave.
+These relations should be memorized!
+\begin{equation}
+\vbox{\offinterlineskip
+  \def\tablerule{\noalign{\hrule}}
+  \hrule
+  \halign {&\vrule#&
+    \strut\quad\hfil#\quad\cr
+    height10pt &\multispan3 &\cr
+    &\multispan3 {\hfil\rm Angles and Fourier Components}\hfil&\cr
+    height10pt &\multispan3 &\cr
+    \tablerule
+    height10pt &\omit    &&\omit  &\cr
+    &$\sin \theta =\displaystyle {\strut v\ k_x \over \omega}$
+          &&$\cos \theta = \displaystyle {\strut v\ k_z \over \omega}$ &\cr
+   height10pt &\omit    &&\omit  &\cr
+  } 
+  \hrule}
+\label{eqn:sincos}
+\end{equation}
+\par\noindent
+A point in $(\omega,k_x,k_z)$-space is a plane wave.
+The one-dimensional Fourier kernel extracts frequencies.
+The multi-dimensional Fourier kernel extracts (monochromatic) plane waves.
+
+\par
+Equally important is what comes next.
+Insert the angle definitions into the familiar
+relation  $ \sin^2 \theta + \cos^2  \theta = 1 $.
+This gives a most important relationship:
+\begin{equation}
+k_x^2 \ +\  k_z^2 \ \ =\ \  { \omega^2   \over  v^2 }
+\label{eqn:wavedisp}
+\end{equation}
+The importance of (\ref{eqn:wavedisp}) is that it enables
+us to make the distinction between
+an arbitrary function and a chaotic function
+that actually is a wavefield.
+Imagine any function  $u(t,x,z)$.
+Fourier transform it to  $U(\omega , k_x , k_z ) $.
+Look in the  $ ( \omega , k_x , k_z ) $-volume for any nonvanishing
+values of  $U$.
+You will have a wavefield if and only if
+all nonvanishing $U$ have coordinates that satisfy (\ref{eqn:wavedisp}).
+Even better,
+in practice the $(t,x)$-dependence at $z=0$ is usually known,
+but the $z$-dependence is not.
+Then the $z$-dependence is found by assuming $U$ is a wavefield,
+so the $z$-dependence is inferred from (\ref{eqn:wavedisp}).
+\par
+Equation~(\ref{eqn:wavedisp}) also achieves fame as the
+``dispersion relation of the scalar \bx{wave equation},''
+a topic developed more fully in IEI.
+
+\subsection{Linking Snell waves to Fourier transforms}
+To link \bx{Snell wave}s to Fourier transforms we merge
+equations~(\ref{eqn:5iei4a}) and~(\ref{eqn:5iei4b})
+with equations~(\ref{eqn:sincos}).
+To do this, move with the wave by setting the phase
+to be constant, say zero,
+so $0= i ( k_x x   +  k_z z  -  \omega t )$
+and form the derivative of $t$ by $x$ and by $z$.
+\begin{eqnarray}
+{k_x \over \omega} \eq
+{\partial t_0 \over \partial x} \ \ \ &=&\ \ \  { \sin \, \theta  \over v }
+                   \eq p
+\label{eqn:kxofvp}
+\\
+{k_z \over \omega} \eq
+{\partial t_0 \over \partial z} \ \ \ &=&\ \ \  { \cos \, \theta  \over v }
+                   \eq { \sqrt{1-p^2 v^2} \over v}
+\label{eqn:kzofvp}
+\end{eqnarray}
+
+The basic \bx{downward continuation} equation
+for upcoming waves in Fourier space
+follows from equation~(\ref{eqn:dcp}) by eliminating $p$ by using
+equation~(\ref{eqn:kxofvp}).
+For analysis of real seismic data
+we introduce a minus sign because 
+equation~(\ref{eqn:kzofvp}) refers to downgoing waves
+and observed data is made from up-coming waves.
+\begin{equation}
+U( \omega , k_x ,z+\Delta z)
+ \eq
+U( \omega , k_x ,z) \ 
+ \exp \left( \, -\  {i \omega \Delta z \over v} \ 
+\sqrt{ 1  -\ {v^2k_x^2  \over \omega^2 }\  } \   \right)
+\label{eqn:dckxw}
+\end{equation}
+In Fourier space we delay signals by multiplying by
+$e^{i\omega \Delta t}$,
+analogously, equation~(\ref{eqn:dckxw}) says
+we downward continue signals into the earth
+by multiplying by $e^{i k_z \Delta z}$.
+Multiplication in the Fourier domain
+means convolution in time which can be depicted by the engineering diagram
+in Figure~\ref{fig:inout}.
+\activeplot{inout}{width=5.0in}{NR}{
+        Downward continuation of a downgoing wavefield.
+        }
+\par
+Downward continuation is a product relationship
+in both the $\omega$-domain and the $k_x$-domain.
+Thus it is a convolution in both time and $x$.
+What does the filter look like in the time and space domain?
+It turns out like a cone, that is,
+it is roughly an impulse function
+of  $x^2+z^2 - v^2 t^2$.
+More precisely, it is the Huygens secondary wave source
+that was exemplified by ocean waves entering a gap through a storm barrier.
+Adding up the response of multiple gaps in
+the barrier would be convolution over  $x$.
+
+\par
+Migration is more than downward continuation of wave fields.
+You start with a surface data set $d(t,x)$
+and downward continue it to all depth $z$ getting $d(t,x,z)$.
+Then you have the earth image by selecting the wavefield
+at time $t=0$ by the \bx{exploding reflector} concept.
+
+\par
+In practice, the downward continuation is done in the frequency domain.
+Recall to find the zero frequency component $F(\omega=0)$
+we sum over all time $t$.
+Interchanging time domain and frequency domain,
+we realize that to find the exploding reflector signal at zero time $f(t=0)$
+we can simply sum over all frequencies $\omega$.
+
+\par
+A nuisance of using Fourier transforms in migration and modeling
+is that spaces become periodic.
+This is demonstrated in Figure~\ref{fig:diag}.
+Anywhere an event exits the frame at a side, top, or bottom boundary,
+the event immediately emerges on the opposite side.
+In practice, the unwelcome effect of \bx{periodicity}
+is generally ameliorated by \bx{padding} zeros around the data and the model.
+
+\activeplot{diag}{width=6.0in,height=2.5in}{ER}{
+        A reflectivity model on the left
+        and synthetic data using a Fourier method on the right.
+        }
+
+
+\section{DOWNWARD CONTINUATION AND IMAGING}
+By now you are probably wondering what good are downward-continued
+seismic waves.
+The answer is that once we know the wavefields inside the earth
+we can do many seismic data analysis tasks.
+The obvious one is migration.
+We can do it better than Kirchhoff.
+Given the upcoming wave at the earth surface $\hbox{Wave}(t,x,z=0)$, pushing
+it down to all $z$ in the earth gives us $\hbox{Wave}(t,x,z)$.
+The exploding reflector idea is that the source
+is on the reflectors at $t=0$.
+Thus we construct images with
+\begin{equation}
+\hbox{Image}\ ( x , z )\ \eq\ \ \hbox{Wave}\ ( t=0 , x , z )
+\label{eqn:1.2}
+\end{equation}
+There is a curious symmetry between the input and output
+of the imaging process:
+\begin{center}
+\begin{tabular}{ccc}
+  {\rm observations} & & {\rm model} \\
+  \begin{tabular}{|c|} \hline
+  \\    \ $z = 0$ \ \\    \\  all$\ t$  \\
+  \\    \hline
+  \end{tabular}
+  &\begin{tabular}{c}
+    {\rm migration} \\ $\longrightarrow$ \\ $\longleftarrow$
+       \\ \rm{diffraction}  \\
+   \end{tabular}
+  &\begin{tabular}{|c|} \hline
+   \\    \ $t = 0$ \  \\    \\  all$\ z$  \\
+   \\   \hline
+   \end{tabular}
+\end{tabular}
+\end{center}
+\par\vspace{1.0\baselineskip}
+Diffraction
+\sx{diffraction}
+is sometimes regarded as the natural process that creates
+and enlarges hyperboloids.
+{\em  Migration}
+\sx{migration, defined}
+is the computer process that does the reverse.
+\par
+Compared to the \bx{Kirchhoff} method,
+\bx{downward continuation} methods offer several advantages:
+(1) we handle $v(z)$ media exactly without calculating any ray paths;
+(2) we get the correct amplitude versus angle;
+(3) we automatically include various phase shifts and wave phenomena;
+(4) interpolation and aliasing artifacts are much reduced.
+
+
+
+
+
+%\section{A MATLAB PROGRAM FOR DOWNWARD CONTINUATION}
+%The \bx{matlab} program \texttt{wave} below produces a \bx{movie}.
+%It shows a wave propagating from the surface downward.
+%My plan is to clean it up and make
+%it into a little lab.
+%Meanwhile, you can find a copy at
+%\par\noindent
+%\texttt{http://sepwww.stanford.edu/sep/jon/trash/wave.m}
+%\par\noindent
+%Find a machine that runs Matlab.
+%Copy \texttt{wave.m} to it.
+%Invoke matlab by typing \texttt{matlab}
+%At the prompt, type \texttt{wave},
+%and see the movie.
+%
+%\par
+%
+%\footnotesize
+%\begin{verbatim}
+%%  Wave Movies for MATLAB (thanks to JianLiang Qian)
+%%  : downgoing spherical wave by dispersion relation
+%clear
+%nt=12; nx=48; nz=96; nw=2; nlam=4; dx=2; dz=1; v=1; 
+%% allocate memory
+%pp=zeros(nz,nx,nt);
+%q =zeros(nx,1);
+%qx=zeros(nx,1);
+%tqb= zeros(nx,nt);
+%bshift = zeros(1,nt); % column vector
+%% some parameters 
+%lambda = nz*dz/nlam;
+%pi2 = 2.*3.141592;
+%dw  = v*pi2/lambda;
+%dt  = pi2/(nt*dw);    x0 = nx*dx/3;    z0 = nz*dz/2;
+%kx0 = -0.5*pi2/dx;   dkx = pi2/(nx*dx);
+%% Generate the data for the movies 
+%for iw = 1:nw                      % superimpose nw frequencies
+%  w=  iw*dw;   wov = w/v;          % frequency / velocity
+%% initial conditions for a collapsing spherical wave
+%  qx(1:nx)=exp( 0.-i*wov*sqrt( z0*z0+((1:nx)*dx-x0).*((1:nx)*dx-x0) ) );
+%  bshift = exp( 0.0-i*w*dt*(1:nt) );
+%  for iz = 1:nz                    % extrapolation in depth
+%    q=fftshift(fft(fftshift(qx))); % to Spatial freq. domain
+%    for ikx=2:nx
+%      kx = kx0+(ikx-1)*dkx;  wkx= (kx/wov)*(kx/wov);
+%      if( wkx <= 1.0) 
+%       q(ikx)=exp(i*wov*sqrt(1.0-wkx)*dz)*q(ikx);
+%      end
+%    end 
+%    qx =fftshift( ifft( fftshift( q)));    % back to space domain 
+%    tqb= qx*bshift;                        % an update matrix
+%    tqb= reshape(tqb,1,nx,nt);             % 2d array to 3d array
+%    pp(iz,:,:)= pp(iz,:,:) + tqb(1,:,:);   % to use 3d array addition
+%  end
+%end
+%%
+%% play the movie:(Thanks to Tapan)
+%h=imagesc(real(pp(:,:,1)));
+%colormap gray;
+%set(h,'erasemode','none');
+%for k=1:6*nt
+%  index=mod(k,nt)+1;
+%  set(h,'cdata',real(pp(:,:,index)));
+%  drawnow;
+%end
+%\end{verbatim}
+%\normalsize
+%

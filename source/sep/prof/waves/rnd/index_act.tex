@@ -1,0 +1,1594 @@
+\inputdir{/homes/sep/prof/waves/Adm}
+\batchmode
+\def\figdir{nop/../Fig}
+% copyright (c) 1991 Jon Claerbout
+
+\chapter{Resolution and random signals}
+\label{paper:rand}
+
+\footnote{
+A more detailed and analytic version of this chapter is on the web at
+http://sep.stanford.edu/sep/prof/
+in my book,
+Earth Soundings Analysis:
+Processing versus Inversion.
+}The
+accuracy of measurements on observed signals
+is limited not only by practical realities,
+but also by certain fundamental principles.
+The most famous example included in this chapter
+is the \bx{time-bandwidth} product
+in Fourier-transformation theory,
+called the ``\bx{uncertainty principle}.''
+
+\par
+Observed signals often look random
+and are often modeled by filtered random numbers.
+In this chapter we will see many examples of signals
+built from random numbers
+and discover how the nomenclature of statistics applies
+to them.
+Fundamentally, this chapter characterizes ``\bx{resolution},''
+resolution of frequency and arrival time,
+and the statistical resolution of signal amplitude and power
+as functions of time and frequency.
+
+\par
+We will see $\sqrt{n}$ popping up everywhere.
+This $\sqrt{n}$ enters our discussion when we look at spectra
+of signals built from random numbers.
+Also, signals that are theoretically uncorrelated
+generally appear to be weakly correlated
+at a level of $1/\sqrt{n}$, where $n$
+is the number of independent points in the signal.
+
+\par
+Measures of resolution
+(which are variously called
+\bx{variance}s,
+\bx{tolerance}s,
+uncertainties,
+\bx{bandwidth}s,
+\bx{duration}s,
+\bx{spread}s,
+\bx{rise time}s,
+spans, etc.)
+often interact with one another, so that
+experimental change to reduce one
+must necessarily increase another or some combination of the others.
+In this chapter we examine basic cases
+where such conflicting interactions occur.
+
+\par
+To avoid confusion I introduce the unusual notation $\Lambda$
+where $\Delta$ is commonly used.
+Notice that the letter $\Lambda$ resembles the letter $\Delta$,
+and $\Lambda$ connotes length without being confused with wavelength.
+Lengths on the time and frequency axes are defined as follows:
+\begin{tabbing}
+indent \= dt,,df,space \=  description.conjugate.conjugate.conjugate \= \kill
+\>$dt$, $df$			\>mesh intervals in time and frequency \\
+\>$\Delta  t$, $\Delta  f$	\>mesh intervals in time and frequency \\
+\>$\Delta  T$  $\Delta  F$	\>extent of time and frequency axis\\
+\>$\Lambda T$, $\Lambda F$      \>time duration and
+					spectral \bx{bandwidth} of a signal
+\end{tabbing}
+
+\par
+There is no mathematically tractable
+and universally acceptable definition
+for time span $\Lambda T$
+and \bx{spectral bandwidth} $\Lambda F$.
+A variety of defining equations are easy to write,
+and many are in general use.
+The main idea is that the time span
+$\Lambda T$ or the frequency span $\Lambda F$
+should be able to include most of the energy
+but need not contain it all.
+The time duration of a damped exponential function is infinite
+if by duration we mean the span of nonzero function values.
+However, for practical purposes
+the time span is generally defined as the time required
+for the amplitude to decay to $e^{-1}$ of its original value.
+For many functions the span is defined
+by the span between points
+on the time or frequency axis
+where the curve (or its envelope) drops to half of the maximum value.
+Strange as it may sound,
+there are certain concepts about the behavior of
+$\Lambda T$ and
+$\Lambda F$
+that seem appropriate for ``all'' mathematical choices
+of their definitions,
+yet these concepts can be proven only for special choices.
+
+\section{TIME-FREQUENCY RESOLUTION}
+
+\par
+A consequence of Fourier transforms being
+built from $e^{i\omega t}$ is that
+narrowing a function in one domain
+widens it in the other domain.
+Scaling $\omega$ implies inverse scaling of $t$ to keep
+the product $\omega t$ constant.
+A pure sinusoidal wave has a clearly defined frequency,
+but it is spread over the infinitely long time axis.
+At the other extreme is
+an impulse function
+(often called a delta function),
+which is nicely compressed to a point
+on the time axis but contains a mixture of all frequencies.
+In this section we examine how the width of a function
+in one domain relates to that in the other.
+
+By the end of the section,
+we will formalize this into an inequality:
+
+\boxit{
+	For any signal,
+	the time duration $\Lambda T$ and the spectral bandwidth $\Lambda F$
+	are related by
+	\begin{equation}
+	\Lambda F \; \Lambda T \quad \geq \quad 1 \label{eqn:4-1-1}
+	\end{equation}
+	This \bx{inequality} is the \bx{uncertainty principle}.
+	}
+
+\par
+Since we are unable to find a precise and convenient analysis
+for the definitions of $\Lambda F$ and $\Lambda T$,
+the inequality~(\ref{eqn:4-1-1}) is not strictly true.
+What is important is that
+rough equality in (\ref{eqn:4-1-1}) is observed for many simple functions,
+but for others the inequality can be extremely slack (far from equal).
+Strong {\em  inequality} arises from \bx{all-pass filter}s.
+\sx{filter ! all-pass}
+A phase shifting (all-pass) filter leaves the spectrum unchanged,
+and hence $\Lambda F$ unchanged, 
+but it can spread out the signal arbitrarily,
+increasing $\Lambda T$ arbitrarily.
+Some people say that the \bx{Gaussian} function has the minimum product
+in ~(\ref{eqn:4-1-1}), but that really depends on a particular method
+of measuring $\Lambda F$ and $\Lambda T$.
+
+\subsection{A misinterpretation of the uncertainty principle}
+\par
+It is easy to misunderstand the uncertainty principle.
+An oversimplification of it is to say that it is
+``impossible to know the frequency at any particular time.''
+This oversimplification leads us to think about a \bx{truncated sinusoid},
+such as in Figure~\ref{fig:windcos}.
+We know the frequency exactly,
+so $\Lambda F$ seems zero,
+whereas $\Lambda T$ is finite,
+and this seems to violate (\ref{eqn:4-1-1}).
+But what the figure shows is that the truncation of the sinusoid
+has broadened the frequency band.
+More particularly, the impulse function in the frequency domain
+has been convolved by the sinc function that is the Fourier transform
+of the truncating rectangle function.%
+\activeplot{windcos}{width=6in}{NR}{
+	Windowed sinusoid and its Fourier transform.
+\todo{Redo with cosine on right edge.}
+	}
+
+\subsection{Measuring the time-bandwidth product}
+\sx{time-bandwidth product}
+\par
+Now examine Figure~\ref{fig:uncertain}, which contains
+sampled \bx{Gaussian} functions and their Fourier transforms.
+The Fourier transform of a Gaussian
+is well known to be another Gaussian function, as the plot confirms.
+I adjusted the width of each Gaussian so that the widths
+would be about equal in both domains.
+The Gaussians were sampled at various values of $n$,
+increasing in steps by a factor of 4.
+You can measure the width dropping by a factor of 2 at each step.
+For those of you who have already learned about the
+uncertainty principle,
+it may seem paradoxical that the function's width is dropping
+in both time and frequency domains.
+
+\activesideplot{uncertain}{width=3in}{NR}{
+	Sampled Gaussian functions and their Fourier transforms
+	for vectors of length $n$ = 16, 64, and 256.
+	}
+
+\par
+The resolution of the paradox is that the
+physical length of the time axis or the frequency axis
+is varying as we change $n$
+(even though the plot length is scaled to a constant on the page).
+We need to associate a physical mesh with the computational mesh.
+%A method of associating physical and computational meshes
+%was described in chapter \ref{dft/paper:dft} on page~\pageref{'mesh'}.
+In real physical space as well as in Fourier transform space,
+the object remains a constant size as the mesh is refined.
+\par
+Let us read from Figure~\ref{fig:uncertain} values for
+the widths $\Lambda F$ and $\Lambda T$.
+On the top row, where $N=16$, I pick a width of about 4 points,
+and this seems to include about 90\%
+of the area under the function.
+For this signal (with the widths roughly equal in both domains)
+it seems that
+$\Lambda T = \sqrt{N} dt$ and $\Lambda F = \sqrt{N}df$.
+Using the relation between $dt$ and $df$ found
+in equation (\ref{cs/eqn:dtdf}),
+which says that $dt\,df= 1/N$,
+the product becomes
+$\Lambda T \Lambda F$ = 1.
+
+\par
+We could also confirm the inequality (\ref{eqn:4-1-1}) by
+considering simple functions
+for which we know the analytic transforms---for example,
+an impulse function in time.
+Then $\Lambda T = dt$, and the Fourier transform occupies
+the entire frequency band
+from minus to plus the Nyquist frequency $\pm.5/dt$ Hz,
+i.e.,~$\Lambda F = 1/dt$.
+Thus again, the product is $\Lambda T \Lambda F$ =  1.
+
+\subsection{The uncertainty principle in physics}
+\par
+The inequality (\ref{eqn:4-1-1}) derives the name
+``\bx{uncertainty principle}''
+from its interpretation in \bx{quantum mechanics}.
+Observations of subatomic particles
+show they behave like waves with spatial frequency
+proportional to particle momentum.
+The classical laws of mechanics
+enable prediction of the future of a mechanical system
+by extrapolation from the currently known position and momentum.
+But because of the wave nature of matter,
+with momentum proportional to spatial frequency,
+such prediction requires simultaneous knowledge
+of both the location and the spatial frequency of the wave.
+This is impossible, as we see from (\ref{eqn:4-1-1});
+hence the word ``uncertainty.''
+
+\subsection{Gabor's proof of the uncertainty principle}
+\par
+Although it is easy to verify the uncertainty principle in many special cases,
+it is not easy to deduce it.
+The difficulty begins from finding a definition of the width
+of a function that leads to a tractable analysis.
+One possible definition uses a second moment;
+that is, $\Lambda T$ is defined by
+\begin{equation}
+(\Lambda T)^2 \eq { \int  \ t^2 \, b(t)^2\, dt
+             \over \int           b(t)^2\, dt }
+\label{eqn:2nd_moment}
+\end{equation}
+The spectral bandwidth $\Lambda F$ is defined likewise.
+With these definitions,
+Dennis \bx{Gabor} prepared a widely reproduced proof.
+I will omit his proof here;
+it is not an easy proof;
+it is widely available;
+and the definition
+(\ref{eqn:2nd_moment})
+seems inappropriate
+for a function we often use,
+the \bx{sinc} function, i.e.,~the FT of a step function.
+Since the sinc function drops off as $t^{-1}$,
+its width $\Lambda T$ defined with
+(\ref{eqn:2nd_moment})
+is infinity,
+which is unlike the more human measure of width,
+the distance to the first axis crossing.
+
+\subsection{My rise-time form of the uncertainty principle}
+\par
+A similar and possibly more basic concept
+than the product of time and frequency spreads
+is the relationship between spectral \bx{bandwidth}
+and the ``\bx{rise time}'' of a system-response function.
+The rise time $\Lambda T$
+of a system response is defined
+as follows:
+when we kick a physical system with an impulse function,
+it usually responds rapidly,
+rising to some maximum level,
+and then dropping off more slowly toward zero.
+The quantitative value of the rise time is generally, and
+somewhat arbitrarily,
+taken to be the span between
+the time of excitation and the time at which the system
+response is more than halfway up to its maximum.
+
+\par
+``Tightness" (nearness to equality)
+in the inequality (\ref{eqn:4-1-1}) is associated
+with minimum phase.
+``Slackness" (remoteness from equality)
+in the (\ref{eqn:4-1-1})
+would occur if a filter with an additional all-pass component
+were used.
+Slackness could also be caused by
+a decay time that is more rapid than the rise time,
+or by other combinations
+of rises and falls, such as random combinations.
+Physical systems generally
+respond rapidly compared to the rate at which they later decay.
+Focusing our attention on such systems,
+we can now seek to derive the inequality 
+(\ref{eqn:4-1-1}) applied to rise time and bandwidth.
+\par
+The first step is to choose
+a definition for rise time.
+I have found a tractable definition of \bx{rise time} to be
+\begin{equation}
+{1 \over \Lambda T}
+\eq
+{\int^{\infty}_0 {1 \over t}\, b(t)^2\, dt
+\over
+\int^{\infty}_0 b(t)^2\, dt}  
+\label{eqn:4-1-2}
+\end{equation}
+where $b(t)$ is the response function under consideration.
+Equation
+(\ref{eqn:4-1-2})
+defines $\Lambda T$
+by the first negative moment.
+Since this is unfamiliar, consider two examples.
+Taking $b(t)$ to be a step function,
+recognize that the numerator integral diverges,
+giving the desired $\Lambda T = 0$ rise time.
+As a further example,
+take $b(t)^2$ to grow linearly from zero to $t_0$ and then vanish.
+Then the rise time $\Lambda T$ is $t_0/2$, again reasonable.
+It is curious that $b(t)$ could grow as $\sqrt{t}$,
+which rises with infinite slope at $t=0$,
+and not cause $\Lambda T$
+to be pushed to zero.
+
+\subsubsection{Proof}
+We omit the details
+of the proof of the rise time form of the uncertainty principle
+which are found in PVI
+and mention instead a few insights found along with the proof.
+The ``slack'' in the uncertainty principle relates
+to comparing the duration of a signal $\Lambda T$ to the
+duration of its autocorrelation $\Lambda T_{\rm auto}$.
+Generally speaking,
+it is easy to find a long signal that has short autocorrelation.
+Just take an arbitrary short signal
+and convolve it using a lengthy all-pass filter.
+Conversely, we cannot get a long autocorrelation function
+from a short signal.
+A good example is the autocorrelation of a rectangle function,
+which is a triangle.
+The triangle appears to be twice as long,
+but considering that the triangle tapers down,
+it is reasonable to assert that the $\Lambda T$'s are the same.
+Thus, we conclude that
+\begin{equation}
+\Lambda T_{\rm auto} \label{eqn:4-1-10}
+\quad \leq \quad
+\Lambda T
+\end{equation}
+From this inequality may be proven the inequality
+in the uncertainty relation
+\begin{equation}
+\Lambda T \ \Lambda F \quad \geq \quad 1 \label{eqn:4-1-11}
+\end{equation}
+
+%\par
+%Looking back over the proof, I feel that the basic
+%time-bandwidth idea is in the {\em  equality}~(\ref{eqn:wide}).
+%I regret that the verbalization of this idea, boxed following,
+%is not especially enlightening.
+%The {\em  inequality} arises from
+%$\Lambda T_{\rm auto} < \Lambda T$,
+%which is a simple idea.
+%
+%\boxit{The inverse moment of the normalized spectrum of an analytic signal
+%equals the imaginary part of the mean of its autocorrelation.
+%}
+%
+%\begin{exer}
+%\item
+%Consider $B(Z) = [1 - (Z/Z_0)^n]/(1 -Z/Z_0)$ as $Z_0$ goes to
+%the unit circle.
+%Sketch the signal and its squared amplitude.
+%Sketch the frequency function and its squared amplitude.
+%Choose $\Lambda F$ and $\Lambda T$.
+%\item
+%A time series made up of two frequencies can be written as
+%$$b_t = A \cos \omega_1 t + B\sin \omega_1 t + C \cos \omega_2 t + D\sin
+%\omega_2 t$$
+%Given $\omega_1$, $\omega_2$, $b_0$, $b_1$, $b_2$, and $b_3$,
+%show how to calculate
+%the amplitude and phase angles of the two sinusoidal components.
+%\end{exer}
+
+\section{FT OF RANDOM NUMBERS}
+\sx{random numbers, FT}
+\par
+Many real signals are complicated and barely comprehensible.
+In experimental work, we commonly transform such data.
+To better understand what this means, 
+it will be worthwhile to examine signals made from \bx{random} numbers.
+
+\par
+Figure~\ref{fig:nrand} shows discrete Fourier transforms of random numbers.
+The basic conclusion to be drawn from this figure
+is that transforms of random numbers
+look like more random numbers.%
+\activeplot{nrand}{width=6in}{NR}{
+	Fourier cosine transforms of vectors containing random numbers.
+	N is the number of components in the vector.
+	}
+A random series containing all frequencies
+is called a ``white-noise" series,
+because the color white is made from roughly equal amounts of all colors.
+Any series made by independently chosen random numbers is
+said to be an ``independent" series.
+An independent series must be white,
+but a white series need not be independent.
+
+Figure~\ref{fig:pad} shows Fourier transforms of random numbers
+surrounded by zeros (or zero padded).
+\activeplot{pad}{width=6in}{NR}{
+	Zero-padded random numbers and their FTs.
+	}
+Since all the vectors of random numbers are the same length
+(each has 1024 points, including both sides of the even function
+with the even part (513 points) shown),
+the transforms are also the same length.
+The top signal has less randomness than the second trace
+(16 random numbers versus 64).
+Thus the top FT is smoother than the lower ones.
+Although I introduced this figure as if the left panel were
+the time domain and the right panel were frequency,
+you are free to think of it the opposite way.  This is more clear.
+With the left-hand signal being a frequency function,
+where higher frequencies are present,
+the right-hand signal oscillates faster.
+
+\subsection{Bandlimited noise }
+Figure~\ref{fig:shift} shows bursts of 25 random numbers at various shifts,
+and their Fourier transforms.
+You can think of either side of the figure as the time domain
+and the other side as the frequency domain.
+%(See page~\pageref{'plot_format'} for a description
+%of the different ways of interpreting plots of one side
+%of Fourier-transform pairs of even functions.)
+I like to think of the left side as the Fourier domain and the right
+side as the signals.
+Then the signals seem to be sinusoids of a constant frequency
+(called the ``center" frequency)
+and of an amplitude that is modulated at a slower rate
+(called the ``\bx{beat}'' frequency).
+Observe that the center frequency is
+related to the {\em  location} of the random bursts,
+and that the beat frequency
+is related to the {\em  bandwidth} of the noise burst.%
+\activeplot{shift}{width=6in}{NR}{
+	Shifted, zero-padded random numbers
+	in bursts of 25 numbers.
+	Left and right related by cosine transform.
+\todo{Remake with all bursts identical.}
+	}
+
+\par
+You can also think of Figure~\ref{fig:shift} as having one-sided
+frequency functions on the left, and the right side
+as being the {\em  real part} of the signal.
+The real parts are cosinelike, whereas the imaginary parts
+(not shown) are sinelike and have the same envelope function
+as the cosinelike part.
+
+\par
+You might have noticed that the bottom plot in 
+Figure~\ref{fig:shift},
+which has Nyquist-frequency modulated beats,
+seems to have about
+twice as many beats as the two plots above it.
+This can be explained as an end effect.
+The noise burst near the \bx{Nyquist} frequency
+is really twice as wide as shown,
+because it is mirrored about the Nyquist frequency
+into negative frequencies.
+Likewise, the top figure is not modulated at all,
+but the signal itself has a frequency
+that matches the beats on the bottom figure.
+
+\section{TIME-STATISTICAL RESOLUTION}
+%\footnote{I would like to thank Gilles \bx{Darche}
+%for carefully reading
+%this chapter and pointing out some erroneous assertions in FGDP.
+%If there are any mistakes in the text now,
+%I probably introduced them after his reading.}
+If we flipped a fair coin 1000 times,
+it is unlikely that we would get exactly 500 heads and 500 tails.
+More likely the number of heads would lie somewhere between
+400 and 600.
+Or would it lie in another range?
+The theoretical value, called the ``\bx{mean}" or the
+``\bx{expectation}," is 500.
+The value from our experiment in actually flipping a fair coin
+is called the ``\bx{sample mean}.''
+How much difference $\Lambda m$ should we expect
+between the sample mean $\hat m$ and the true mean $m$?
+Both the coin flips $x$ and our sample mean $\hat m$
+are {\em  random variables}.
+Our 1000-flip experiment could be repeated many times and would
+typically give a different $\hat m$ each time.
+This concept will be formalized
+in section 11.3.5. as
+the ``\bx{variance of the sample mean},'' which is
+the expected squared difference between the true mean
+and the mean of our sample.
+
+\par
+The problem of estimating the \bx{statistic}al parameters of 
+a time series, such as its mean, also appears in seismic 
+processing. Effectively, we deal with seismic traces of
+finite duration, extracted from infinite sequences whose
+parameters can only be estimated from the finite set of 
+values available in these seismic traces. Since the 
+knowledge of these parameters, such as signal-to-noise 
+ratio, can play an important role during the processing,
+it can be useful not only to estimate them, but also
+to have an idea of the error made in this estimation.
+
+\subsection{Ensemble}
+The ``true value'' of the mean could be defined
+as the mean that results when the coin is flipped
+$n$ times, when $n$ is conceived of as going to infinity.
+A more convenient definition of true value
+is that the experiment is imagined
+as having been done separately
+under identical conditions
+by an infinite number of people (an ``\bx{ensemble}'').
+The ensemble may seem a strange construction;
+nonetheless, much literature in statistics and the natural sciences
+uses the ensemble idea.
+Let us say that the ensemble is defined by
+a probability as a function of time.
+Then the ensemble idea enables us to define a time-variable mean
+(the sum of the values found by the ensemble
+weighted by the probabilities)
+for, for example, coins that change with time.
+
+\subsection{Expectation and variance}
+A conceptual average over the ensemble,
+or \bx{expectation},
+is denoted by the symbol $\E$.
+The index for summation over the ensemble is never shown explicitly;
+every random variable is presumed to have one.
+Thus, the true mean at time $t$ is defined as ${m_x}(t)=\E(x_t)$.
+The mean can vary with time:
+\begin{equation}
+m_x(t) \eq \E[x(t)]  \label{eqn:4-2-2}
+\end{equation}
+The ``\bx{variance}'' $\sigma^2$
+is defined to be the power after the mean is removed, i.e.,
+\begin{equation}
+\sigma_x(t)^2 \eq  \E\, [(x(t) - m_x(t))^2]
+\label{eqn:4-2-4}
+\end{equation}
+(Conventionally, $\sigma^2$ is referred to as the variance,
+and $\sigma$ is called the
+``\bx{standard deviation}.'')
+
+\par
+For notational convenience, it is customary to write
+$m(t)$,  $\sigma(t)$, and $x(t)$ simply as
+$m$, $\sigma$, and $x_t$,
+using the verbal context to specify whether
+$m$ and $\sigma$
+are time-variable or constant.
+For example, the standard deviation of the seismic
+amplitudes on a seismic trace before correction of spherical
+divergence decreases with time, since these amplitudes are expected 
+to be ``globally'' smaller as time goes on.
+
+\par
+When manipulating algebraic expressions, remember that
+the symbol $\E$ behaves like a summation sign, namely,
+\begin{equation}
+\E \quad \equiv \quad
+(\lim N \rightarrow \infty) \quad {1 \over N} \sum^N_1 \label{eqn:4-2-5}
+\end{equation}
+Note that the summation index is not given,
+since the sum is over the ensemble, not time.
+To get some practice with the expectation symbol $\E$, we
+can reduce equation~(\ref{eqn:4-2-4}):
+\begin{equation}
+\sigma_x^2
+\eq  \E\, [(x_t - m_x)^2]
+\eq  \E(x_t^2) \ - \ 2 m_x \E(x_t) + m_x^2
+\eq  \E(x_t^2) \ - \ m_x^2
+\label{eqn:evar}
+\end{equation}
+Equation~(\ref{eqn:evar})
+says that the energy is the variance plus the squared mean.
+
+\subsection{Probability and independence}
+A random variable $x$ can be described by a
+\bx{probability} $p(x)$ that
+the amplitude $x$ will be drawn.
+In real life we almost never know the probability function,
+but theoretically, if we do know it, we can compute the
+\bx{mean} value using
+\begin{equation}
+m \eq E(x) \eq \int \ x\, p(x) \, dx
+\end{equation}
+
+\par
+``\bxbx{Statistical independence}{statistical independence}''
+is a property of two or more random numbers.
+It means the samples are drawn independently,
+so they are unrelated to each other.
+In terms of probability functions,
+the independence of random variables $x$ and $y$
+is expressed by
+\begin{equation}
+p(x,y) \eq p(x) \, p(y)
+\end{equation}
+From these, it is easy to show that
+\begin{equation}
+\E(xy) \eq \E(x) \E(y)
+\end{equation}
+
+\subsection{Sample mean}
+Now let $x_t$ be a time series made up of identically distributed 
+random numbers: $m_x$ and $\sigma_x$ do not depend on time.
+Let us also suppose that they are {\em  independently} chosen; this
+means in particular that for any different times $t$ and $s$ ($t\neq s$):
+\begin{equation}
+\E(x_t x_s) \eq \E(x_t) \E(x_s)
+\end{equation}
+Suppose we have a sample of $n$ points of $x_t$ and are
+trying to determine the value of $m_x$.
+We could make an estimate $\hat m_x$ of the mean $m_x$ with the formula
+\begin{equation}
+\hat m_x \eq {1 \over n} \sum^n_{t = 1} x_t \label{eqn:4-2-6}
+\end{equation}
+
+\par
+A somewhat more elaborate method of estimating the mean
+would be to take a weighted average.
+Let $w_t$ define a set of weights normalized so that
+\begin{equation}
+\sum w_t \eq 1 \label{eqn:4-2-7}
+\end{equation}
+With these weights, the more elaborate estimate $\hat{m}$ of the mean is
+\begin{equation}
+\hat m_x \eq \sum w_t \, x_t \label{eqn:4-2-8}
+\end{equation}
+Actually (\ref{eqn:4-2-6}) is just a special case of (\ref{eqn:4-2-8});
+in (\ref{eqn:4-2-6}) the
+weights are $w_t = 1/n$.
+
+\par
+Further, the weights could be {\em  convolved} on the random time series,
+to compute {\em  local} averages of this time series, thus smoothing it.
+The weights are simply a filter response where the filter coefficients happen
+to be positive and cluster together.
+Figure~\ref{fig:walk} shows an example: a \bx{random walk} function
+with itself smoothed locally.%
+\activeplot{walk}{width=6in}{NR}{
+	Random walk and itself smoothed (and shifted downward).
+	}
+
+\subsection{Variance of the sample mean}
+Ordinarily I like to squeeze all the equations out of my books,
+but I include them here because they show why
+random fluctions so often involve
+the square root of the number of variables.
+When you hear, for example, that a survey of the voters has
+a 3\% accuracy, you can deduce that the surveyors spoke with about
+$1000 = 1/.03^2$ voters.
+
+\par
+Formally now, we calculate how far the estimated mean
+$\hat{m}$ is likely to be from the true mean $m$ for a sample of length $n$.
+This difference is the
+\bx{variance of the sample mean}
+and is given by $(\Lambda m)^2=\sigma_{\hat m}^2$, where
+\begin{eqnarray}
+\sigma_{\hat m}^2 
+            &= & \E\, [(\hat{m} - m)^2] \label{eqn:4-2-9} \\
+            &= & \E\, \left\{ [(\sum w_t x_t) - m]^2 \right\} \label{eqn:4-2-10}
+\end{eqnarray}
+Now use the fact that $m = m\sum w_t = \sum w_t m$:
+\begin{eqnarray}
+\sigma_{\hat m}^2 
+&= &\E\, \left\{ \left[\sum_t w_t (x_t - m) \right]^2 \right\} \label{eqn:4-2-11}\\
+&= &\E\, \left\{ \left[\sum_t w_t (x_t - m) \right] \,
+   \left[\sum_s w_s (x_s - m) \right] \right\} \label{eqn:4-2-12}\\
+&= &\E\,  \left[\sum_t \sum_s w_t w_s (x_t - m)(x_s - m) \right]  
+       \label{eqn:4-2-13}
+\end{eqnarray}
+The step from (\ref{eqn:4-2-12}) to
+(\ref{eqn:4-2-13}) follows because
+\begin{equation}
+(a_1+a_2+a_3)\,
+(a_1+a_2+a_3)
+\eq
+{\rm sum \; of}  \quad
+\left[ 
+  \begin{array}{ccc}
+   a_1 a_1 & a_1 a_2  & a_1 a_3 \\
+   a_2 a_1 & a_2 a_2  & a_2 a_3 \\
+   a_3 a_1 & a_3 a_2  & a_3 a_3
+  \end{array}
+\right] 
+\end{equation}
+The expectation symbol $\E$ can be regarded as another summation,
+which can be done after, as well as before, the sums on $t$ and $s$, so
+\begin{equation}
+ \sigma_{\hat m}^2 
+\eq \sum_t \sum_s w_t \, w_s\,
+\E\, \left[ (x_t - m)(x_s - m) \right]  
+       \label{eqn:4-2-14}
+\end{equation}
+If $t\neq s$, since $x_t$ and $x_s$ are independent of each other,
+the expectation $\E[(x_t - m)(x_s - m)]$ will vanish.
+If $s = t$, then the expectation is the variance defined by (\ref{eqn:4-2-4}).
+Expressing the result in terms of the Kronecker delta, $\delta_{ts}$
+(which equals unity if $t=s$, and vanishes otherwise) gives
+\begin{eqnarray}
+ \sigma_{\hat m}^2 
+  &= & \sum_t \sum_s w_t \, w_s \,  \sigma_x^2 \delta_{ts}
+							\label{eqn:4-2-15}\\
+ \sigma_{\hat m}^2 
+  &= & \sum_t w^2_t \, \sigma_x^2
+							\label{eqn:4-2-16}  \\
+ \sigma_{\hat m} 
+  &= & \sigma_x \  \sqrt{ \sum_t w^2_t }	\label{eqn:4-2-17}
+\end{eqnarray}
+
+\boxit{
+	For $n$ weights,
+	each of size $1/n$,
+	the \bx{standard deviation of the sample mean} is
+	\begin{equation}
+		\Lambda m_x \eq \sigma_{\hat m_x} \eq
+		\sigma_x \ \sqrt{ \sum^n_{t=1} \left( {1 \over n}\right)^2 } \eq
+		{\sigma_x \over \sqrt{n} }
+		\label{eqn:vsm}
+	\end{equation}
+	}
+
+This is the most important property of random numbers
+that is not intuitively obvious.
+Informally, the result (\ref{eqn:vsm}) says this:
+given a sum $y$ of terms with random polarity,
+whose theoretical mean is zero, then
+\begin{equation}
+y \eq \underbrace{\pm 1 \pm 1 \pm 1 \cdots}_{n\ {\rm terms}}
+\end{equation}
+The sum $y$ is a random variable whose
+standard deviation is $\sigma_y=\sqrt{n}=\Lambda y$.
+An experimenter who does not know the mean is zero
+will report that the mean of $y$ is $\E (y) = \hat y \pm \Lambda y$,
+where $\hat y$ is the experimental value.
+
+\par
+If we are trying to estimate the mean of a random series
+that has a time-variable mean, then we face a basic dilemma.
+\sx{mean, time-variable}
+Including many numbers in the sum in order to make
+$\Lambda m$ small
+conflicts with the possibility of seeing $m_t$ change during the measurement.
+
+\par
+The
+``\bx{variance of the sample variance}'' arises in many contexts.
+Suppose we want to measure the storminess of the ocean.
+We measure water level as a function of time and subtract the mean.
+The storminess is the variance about the mean.
+We measure the storminess in one minute and call it a sample storminess.
+We compare it to other minutes and other locations and we find
+that they are not all the same.
+To characterize these differences,
+we need the {\em  variance of the sample variance}
+$\sigma_{\hat \sigma^2}^2$.
+
+Some of these quantities can be computed theoretically,
+but the computations become very cluttered
+and dependent on assumptions that may not be valid in practice,
+such as that the random variables are independently
+drawn and that they have a Gaussian probability function.
+Since we have such powerful computers,
+we might be better off ignoring the theory
+and remembering the basic principle that a function
+of random numbers is also a random number.
+We can use simulation to estimate the function's mean and variance.
+
+Basically
+we are always faced with the same dilemma:
+if we want to have an accurate estimation of the variance,
+we need a large number of samples,
+which limits the possibility of measuring a time-varying variance.
+
+\begin{exer}
+
+\item Suppose the mean of a sample of random numbers is estimated by a
+triangle weighting function, i.e.,
+$$\hat{m} \eq  s \sum^n_{i = 0} (n - i)\, x_i $$
+Find the scale factor $s$ so that $\E(\hat{m}) = m$.
+Calculate $\Lambda m$.
+Define a reasonable $\Lambda T$.
+Examine the uncertainty relation.
+
+\item A random series $x_t$ with a possibly time-variable mean
+may have the mean estimated by the feedback equation
+$$\hat{m}_t \eq  (1 - \epsilon) \hat{m}_{t-1} + b x_t$$
+
+\begin{description}
+\item[a.] Express $\hat{m}_t$ as a function of $x_t, x_{t-1}, \ldots ,$
+and not $\hat{m}_{t - 1}$.
+
+\item[b.] What is $\Lambda T$, the effective averaging time?
+
+\item[c.] Find the scale factor $b$ so that if $m_t = m$,
+then $\E(\hat{m}_t) = m.$
+
+\item[d.] Compute the random error
+$\Lambda m = \sqrt{\E(\hat{m} - m)^2 } $.
+({\sc hint:} $\Lambda m$ goes to
+$\sigma \sqrt{\epsilon/2 }$ as $\epsilon \rightarrow 0$.)
+
+\item[e.] What is $(\Lambda m)^2 \Lambda T$ in this case?
+
+\end{description}
+
+\end{exer}
+
+\section{SPECTRAL FLUCTUATIONS}
+Recall the basic model of time-series analysis,
+namely, random numbers passing through a filter.
+A sample of input, filter, and output amplitude spectra
+is shown in Figure~\ref{fig:filter}.%
+\activesideplot{filter}{width=3in}{NR}{
+	Random numbers into a filter.
+	Top is a spectrum of random numbers.
+	Middle is the spectrum of a filter.
+	Bottom is the spectrum of filter output.
+	}
+From the spectrum of the output we can guess the spectrum of the filter,
+but the figure shows there are some limitations
+in our ability to do so.
+Let us analyze this formally.
+\par
+Observations of sea level over a long period of time
+can be summarized in terms of a few statistical averages,
+such as the mean height $m$ and the variance $\sigma^2$.
+Another important kind of statistical average
+for use on geophysical time series
+is the
+``\bx{power spectrum}."
+Many mathematical models
+explain only statistical averages of data and not the data itself.
+To recognize certain \bx{pitfall}s
+and understand certain fundamental limitations
+on work with power spectra,
+we first consider the idealized example of random numbers.
+
+\activeplot{auto}{width=6in}{NR}{
+	Autocorrelation and spectra of random numbers.
+	}
+
+\par
+Figure~\ref{fig:auto} shows a signal that is a burst of noise;
+its Fourier transform, and the transform squared;
+and its inverse transform, the autocorrelation.
+\sx{autocorrelation, random noise}
+Here the FT squared is the same
+as the more usual FT times its complex conjugate---because
+the noise-burst signal is even, its FT is real.
+\par
+Notice that the \bx{autocorrelation} has a big spike at zero lag.
+This spike represents the correlation of the random numbers with themselves.
+The other lags are much smaller.
+They represent the correlation of the noise burst with itself shifted.
+Theoretically,
+the noise burst is {\em  not} correlated with itself shifted:
+these small fluctuations result
+from the finite extent of the noise sample.
+\par
+Imagine many copies of Figure~\ref{fig:auto}.
+Ensemble averaging would amount to adding these other autocorrelations
+or, equivalently, adding these other spectra.
+The fluctuations aside the central lobe of the autocorrelation
+would be destroyed by
+ensemble averaging, and
+the fluctuations in the spectrum would be smoothed out.
+The
+\bx{expectation of the autocorrelation}
+is that it is an impulse at zero lag.
+The \bx{expectation of the spectrum}
+is that it is a constant, namely,
+\begin{equation}
+\E[\hat S(Z)] \eq S(Z) \eq {\rm const}
+\end{equation}
+
+%\subsection{Paradox: $N \rightarrow \infty$ vs. the ensemble average}
+\subsection{Paradox: large n vs. the ensemble average}
+\par
+Now for the paradox.
+Imagine $n \rightarrow \infty$ in Figure~\ref{fig:auto}.
+Will we see the same limit as results from the \bx{ensemble average}?
+Here are two contradictory points of view:
+\begin{itemize}
+\item
+For increasing $n$,
+the fluctuations on the nonzero autocorrelation lags get smaller,
+so the autocorrelation should tend to an impulse function.
+Its Fourier transform, the spectrum, should tend to a constant.
+\item
+On the other hand, for increasing $n$,
+as in Figure~\ref{fig:nrand},
+the spectrum does not get any smoother,
+because the FTs should still look like random noise.
+\end{itemize}
+We will see that the first idea contains a false assumption.
+The autocorrelation does tend to an impulse,
+but the fuzz around the sides cannot be ignored---although
+the fuzz tends to zero amplitude,
+it also tends to infinite extent,
+and the product of zero with infinity here
+tends to have the same energy as the central impulse.
+
+\par
+To examine this issue further,
+let us discover how these autocorrelations decrease
+to zero with $n$ (the number of samples).
+Figure~\ref{fig:fluct} shows the autocorrelation samples as a function of $n$
+in steps of $n$ increasing by factors of four.
+Thus $\sqrt{n}$ increases by factors of two.%
+\activeplot{fluct}{width=6in}{NR}{
+	Autocorrelation as a function of number of data points.
+	The random-noise-series (even) lengths are
+	60, 240, 960.
+	}
+Each autocorrelation in the figure was normalized at zero lag.
+We see the sample variance for nonzero lags of the autocorrelation
+dropping off as $\sqrt{n}$.
+We also observe that the ratios between the values for the first nonzero
+lags and the value at lag zero roughly fit $1/\sqrt{n}$.
+Notice also that the fluctuations drop off with lag.
+The drop-off goes to zero at a lag equal to the sample length,
+because the number of terms in the autocorrelation
+diminishes to zero at that lag.
+A first impression is that the autocorrelation fits a triangular envelope.
+More careful inspection, however, shows
+that the triangle bulges upward at wide offsets,
+or large values of $k$
+(this is slightly clearer in Figure~\ref{fig:auto}).
+Each of these observations has an analytic explanation found in \bx{PVI}.
+
+%Let us explain all these observations.
+%Each lag of the autocorrelation is defined as
+%\begin{equation}
+%s_k \eq \sum_{t=1}^{n-k}x_tx_{t+k} 
+%\end{equation}
+%where $(x_t)$ is a sequence of zero-mean
+%{\em  independent} random variables.
+%Thus, the expectations of the autocorrelations can be easily computed:
+%\begin{eqnarray}
+%\E(s_0) &\eq& \sum_1^n\E(x_t^2) \eq n\sigma^2_x \\
+%\E(s_k) &\eq& \sum_1^{n-k}\E(x_t)\E(x_{t+k}) \eq 0  \mbox{\hspace{0.5cm}(for $k\geq 1$)}
+%\end{eqnarray}
+%In Figure~\ref{fig:fluct},
+%the value at lag zero is more or less $n\sigma^2_x$
+%(before normalization),
+%the deviation being more or less the standard deviation
+%(square root of the variance) of $s_0$.
+%On the other hand, 
+%for $k\geq 1$,
+%as $\E(s_k)=0$, the value of the autocorrelation is directly 
+%the deviation of $s_k$,
+%i.e., ~something close to its standard deviation.
+%
+%We now have to compute the variances of the $s_k$.
+%Let us write
+%\begin{equation}
+%s_k \eq
+%\sum_{t=1}^{n-k}y_k(t)
+%\mbox{\hspace{1.0cm}(where $y_k(t) = x_tx_{t+k}$)}
+%\end{equation}
+%So: $s_k=(n-k){\hat m_{y_k}}$, where ${\hat m_{y_k}}$ is the sample mean
+%of $y_k$ with $n-k$ terms. If $k\neq 0$, $\E(y_k)=0$, and we apply 
+%(\ref{eqn:vsm}) to ${\hat m_{y_k}}$:
+%\begin{equation}
+%\E ({\hat m_{y_k}}^2) \eq {\sigma^2_{y_k} \over n-k}
+%\end{equation}
+%The computation of $\sigma^2_{y_k}$ is straightforward:
+%\begin{equation}
+%\sigma^2_{y_k} \eq  \E(x^2_tx^2_{t+k}) \eq
+%\E(x_t^2)\E(x_{t+k}^2) \eq
+%\sigma^4_x \;, 
+%\end{equation}
+%Thus, for the autocorrelation $s_k$:
+%\begin{equation}
+%\E(s_k^2) \eq
+%(n-k)\sigma^2_{y_k} \eq
+%(n-k)\sigma^4_x \eq
+%{n-k\over n^2}(\E(s_0))^2
+%\end{equation}
+%Finally, as $\E(s_k)=0$, we get
+%\begin{equation}
+%\sigma_{s_k} \eq \sqrt{E(s_k^2)}  \eq \E(s_0) \  {\sqrt{n-k} \over n} 
+%\label{eqn:vsvcor}
+%\end{equation}
+%This result explains the properties observed in Figure~\ref{fig:fluct}.
+%As $n\rightarrow\infty$,
+%all the nonzero lags tend to zero compared to the zero lag,
+%since $\sqrt{n-k}/n$ tends to zero.
+%Then, the first lags 
+%($k<<n$) yield the ratio
+%$1/\sqrt{n}$ between the autocorrelations and the 
+%value at lag zero.
+%Finally, the autocorrelations do not decrease linearly with $k$,
+%because of $\sqrt{n-k}$.
+%\par
+%We can now explain the paradox.
+%The energy of the nonzero lags will be
+%\begin{equation}
+%{\cal E} \eq
+%\sum_{k\neq 0}\E(s_k^2) \eq
+%{(\E(s_0))^2\over n^2}\sum_{k=1}^n(n-k) \eq
+%(\E(s_0))^2{n(n-1)\over n^2}
+%\end{equation}
+%Hence there is a conflict between the decrease to
+%zero of the autocorrelations
+%and the increasing number of nonzero lags,
+%which themselves prevent
+%the energy from decreasing to zero.
+%The autocorrelation does not {\em  globally} tend to an impulse function.
+%
+%In the frequency domain, the spectrum $S(\omega)$ is now
+%\begin{equation}
+%S(\omega ) \eq  {1\over n}(s_0 +s_1 \cos\omega + s_2 \cos 2 \omega + \cdots)
+%\end{equation}
+%So $\E[S(\omega)]=(1/n)\E[s_0]=\sigma_x^2$,
+%and the {\em  average} spectrum is a constant,
+%independent of the frequency.
+%However, as the $s_k$ fluctuate
+%more or less like $\E[s_0]/\sqrt{n}$,
+%and as their count in $S(\omega)$ 
+%is increasing with $n$,
+%we will observe that $S(\omega)$ will also fluctuate, 
+%and indeed,
+%\begin{equation}
+%S(\omega ) \eq {1\over n}\E[s_0] \pm {1\over n}\E[s_0]
+%	\eq \sigma^2_x\pm\sigma^2_x
+%\end{equation}
+%This explains why the spectrum remains fuzzy:
+%the fluctuation is independent of the number of samples,
+%whereas the autocorrelation seems to tend to an impulse.
+%In conclusion,
+%the expectation (ensemble average) of the spectrum
+%is not properly estimated by letting $n \rightarrow \infty$ in a sample.
+
+\subsection{An example of the bandwidth/reliability tradeoff}
+
+Letting $n$ go to infinity
+does not take us to the expectation $\hat{S} = \sigma^2$.
+The problem is, as we increase $n$,
+we increase the
+\bx{frequency resolution} but not the
+\bx{statistical resolution}
+(i.e., the fluctuation around $\hat{S}$).
+To increase the statistical resolution,
+we need to simulate ensemble averaging.
+There are two ways to do this:
+\begin{enumerate}
+\item
+Take the sample of $n$ points
+and break it into $k$ equal-length segments of $n/k$ points each.
+Compute an $S(\omega)$ for each segment and then average all $k$
+of the $S(\omega)$ together.
+The variance of the average spectrum 
+is equal to the variance of each spectrum ($\sigma_x^2$) {\em  divided} by
+the number of segments,
+and so the fluctuation is substantially reduced.
+\item
+Form $S(\omega)$ from the $n$-point sample.
+Replace each of the $n/2$ independent amplitudes
+by an average over its $k$ nearest neighbors.
+This could also be done by tapering the autocorrelation.
+\end{enumerate} %
+\activeplot{taper}{width=6in}{NR}{
+	Spectral smoothing by tapering the autocorrelation.
+	$\Lambda T$ is constant and specified on the top row.
+	Successive rows show $\Lambda F$ increasing while
+	$\Lambda S$ decreases.
+	The width of a superimposed box roughly gives
+	$\Lambda F$, and its height roughly gives
+	$\Lambda S$.
+	}
+The second method is illustrated in Figure~\ref{fig:taper}.
+This figure shows a \bx{noise burst} of 240 points.
+Since the signal is even,
+the burst is effectively 480 points wide,
+so the autocorrelation is 480 points from center to end: the 
+number of samples will be the same for all cases.
+The spectrum is very rough.
+Multiplying the autocorrelation by a triangle function effectively
+smooths the spectrum by a sinc-squared function, thus reducing the 
+\bx{spectral resolution} ($1/\Lambda F$). Notice that $\Lambda F$
+is equal here to the width of the sinc-squared function, which is
+inversely proportional to the length of the triangle ($\Lambda T_{\rm auto}$).
+
+\par
+However, the first taper takes the autocorrelation width from 480 lags 
+to 120 lags.
+Thus the spectral fluctuations $\Lambda S$ should drop by a factor of 2,
+since the count of terms $s_k$ in $S(\omega)$ is 
+reduced to 120 lags.
+The width of the next weighted autocorrelation
+width is dropped from 480 to 30 lags.
+Spectral roughness should consequently drop
+by another factor of 2.
+In all cases,
+the {\em  average} spectrum is unchanged,
+since the first lag of the autocorrelations is unchanged.
+This implies a reduction
+in the relative spectral fluctuation proportional to the square root
+of the length of the triangle ($\sqrt{\Lambda T_{\rm auto}}$).
+
+\par
+Our conclusion follows:
+\par\noindent
+
+\boxit{
+	The trade-off among \bx{resolution}s of
+	time, frequency,
+	and spectral amplitude is
+	\begin{equation}
+	\Lambda F \, \Lambda T\, \left( {\Lambda S \over S}\right)^2
+	\quad > \quad 1
+	  \label{eqn:4-3-9}
+	\end{equation}
+	}
+
+\subsection{Spectral estimation}
+In Figure~\ref{fig:taper} we did not care about \bx{spectral resolution},
+since we knew theoretically that the spectrum was white.
+But in practice we do not have such foreknowledge.
+Indeed, the random factors we deal with in nature rarely are white.
+A widely used model for naturally occurring random functions,
+such as microseism, or sometimes reflection seismograms,
+is \bx{white noise} put into a filter.
+The spectra for an example of this type are shown in Figure~\ref{fig:filter}.
+We can see that smoothing the envelope
+of the power spectrum of the output
+gives an estimate of the spectrum of the filter.
+But we also see that the estimate may need even more smoothing.
+
+\section{CROSSCORRELATION AND COHERENCY}
+With two time series we can see how
+crosscorrelation and coherency are related.
+
+\subsection{Correlation}
+``\bxbx{Correlation}{correlation}"
+is a concept similar to cosine.
+A cosine measures the angle between two vectors.
+It is given by the dot product of the two vectors
+divided by their magnitudes:
+\begin{equation}
+c \eq { ({\bf x} \cdot {\bf y})
+\over
+\sqrt{ ({\bf x} \cdot {\bf x}) ({\bf y} \cdot {\bf y}) } }
+\end{equation}
+
+This is the
+\bxbx{sample normalized correlation}{correlation ! sample normalized}.
+%we first encountered on page~\pageref{'normalized_correlation'}
+%as a quality measure of fitting one image to another.
+
+\par
+Formally, the
+\bxbx{normalized correlation}{correlation ! normalized}
+is defined using
+$x$ and $y$ as zero-mean, scalar, random variables
+instead of sample vectors.
+The summation is thus an \bx{expectation} instead of a dot product:
+\begin{equation}
+c \eq {\E(xy) \over \sqrt{ \E(x^2)\, \E(y^2) }  }
+\end{equation}
+
+\par
+A practical difficulty arises
+when the \bx{ensemble averaging} is simulated over a sample.
+The problem occurs with small samples
+and is most dramatically illustrated when we deal with
+a sample of only one element.
+Then the sample correlation is
+\begin{equation}
+\hat{c} \eq {xy \over |x| \, |y|} \eq \pm 1
+\end{equation}
+regardless of what value the random number $x$
+or the random number $y$ should take.
+For any $n$, the sample correlation $\hat{c}$ scatters away from zero.
+Such scatter is called ``bias."
+The topic of bias and variance of coherency estimates is a complicated one,
+but a rule of thumb seems to be to expect bias and variance
+of $\hat{c}$ of about $1/\sqrt{n}$ for samples of size $n$.
+Bias, no doubt, accounts for many false ``discoveries,''
+since cause-and-effect is often inferred from correlation.
+
+\subsection{Coherency}
+The concept of ``\bx{coherency}'' in time-series analysis
+is analogous to correlation.
+Taking $x_t$ and $y_t$ to be time series,
+we find that they may have a mutual relationship 
+which could depend on time delay, scaling, or even filtering.
+For example, perhaps $Y(Z) = F(Z) X(Z) + N(Z)$,
+where $F(Z)$ is a filter and
+$n_t$ is unrelated noise.
+The generalization of the correlation concept is to define
+coherency by
+\begin{equation}
+C \eq {\E\left[ X \left( {1 \over Z}\right) \, Y(Z) \right] \over
+\sqrt{\E(\overline {X} X)\, \E(\overline {Y} Y) } }
+\end{equation}
+\par
+{\em  \bxbx{Correlation}{correlation}} is a real scalar.
+{\em  \bxbx{Coherency}{coherency}} is a complex function of frequency;
+it expresses the frequency dependence of correlation.
+In forming an estimate of coherency, it is
+always essential to simulate ensemble averaging.
+Note that if the ensemble averaging were to be omitted,
+the coherency (squared) calculation would give
+\begin{equation}
+|C|^2 \eq \overline{C} C \eq {(\overline{\overline{X} Y})
+(\overline{X} Y) \over (\overline{X} X)
+(\overline{Y} Y)} \eq 1
+\end{equation}
+which states that the coherency squared is unity, independent of the data.
+Because correlation scatters away from zero,
+we find that coherency squared is
+biased away from zero.
+
+%\subsection{The covariance matrix of multiple signals}
+%A useful model of {\em  single}-channel time-series analysis is that random
+%numbers $x_t$ enter a filter $f_t$ and come out as a signal $y_t$.
+%			\sx{time-series analysis ! multi-channel}
+%A useful model of {\em  multiple}-channel
+%\bx{time-series analysis}---with two channels, for example---is to
+%start with independent random
+%numbers in both the
+%$x_1(t)$ channel and the
+%$x_2(t)$ channel.
+%Then we need {\em  four} filters,
+%$f_{11}(t)$,
+%$f_{12}(t)$,
+%$f_{21}(t)$, and
+%$f_{22}(t)$,
+%which produce two output signals defined by the $Z$-transforms
+%\begin{eqnarray}
+%Y_1(Z) &=& B_{11}(Z)X_1(Z) + B_{12}(Z)X_2(Z) \\
+%Y_2(Z) &=& B_{21}(Z)X_1(Z) + B_{22}(Z)X_2(Z)
+%\end{eqnarray}
+%These signals have realistic characteristics.
+%Each has its own spectral color.
+%Each has a partial relationship to the other
+%which is characterized by a spectral amplitude and phase.
+%Typically we begin by examining the \bx{covariance matrix}.
+%For example, consider two time series, $y_1(t)$ and $y_2(t)$.
+%Their $Z$-transforms are $Y_1(Z)$ and $Y_2(Z)$.
+%Their covariance matrix is
+%\begin{equation}
+%\left[ 
+%  \begin{array}{cc}
+%	\E[ \overline{Y_1}(1/Z) Y_1(Z)]  &  \E[ \overline{Y_1}(1/Z) Y_2(Z)] \\
+%	\E[ \overline{Y_2}(1/Z) Y_1(Z)]  &  \E[ \overline{Y_2}(1/Z) Y_2(Z)]
+%  \end{array}
+%\right] 
+%\eq
+%\E
+%\left(
+%  \left[ 
+%    \begin{array}{c}
+%  	\overline{Y_1}(1/Z) \\
+%  	\overline{Y_2}(1/Z) 
+%    \end{array}
+%  \right] 
+%  \ 
+%  \left[ 
+%    \begin{array}{cc}
+%  	Y_1(Z) &   Y_2(Z)
+%    \end{array}
+%  \right] 
+%\right) 
+%\label{eqn:covar}
+%\end{equation}
+%Here $Z$-transforms represent the components of the matrix
+%in the frequency domain.
+%In the time domain, each of the four elements in the matrix
+%of (\ref{eqn:covar}) becomes a \bx{Toeplitz} matrix,
+%a matrix of correlation functions
+%(see page~\pageref{'Toeplitz'}).
+%\par
+%The expectations in equation~(\ref{eqn:covar})
+%are specified by theoretical assertions
+%or estimated by sample averages
+%or some combination of the two.
+%Analogously to spectral \bx{factorization},
+%the covariance matrix can be factored into two parts,
+%$\bold U'\bold U$,
+%where $\bold U$ is an upper triangular matrix.
+%The factorization might be done by the well known \bx{Cholesky} method.
+%The factorization is a multichannel generalization
+%of spectral factorization
+%and raises interesting questions about minimum-phase
+%that are partly addressed in FGDP.
+%
+%\subsection{Bispectrum}
+%The ``bispectrum" is another statistic
+%that is used to search for nonlinear interactions.
+%For a Fourier transform $F(\omega)$, it is
+%defined by
+%\begin{equation}
+%B(\omega_1,\omega_2) \eq
+%\E [ F(\omega_1) F(\omega_2) \overline{F(\omega_1+\omega_2)}]
+%\end{equation}
+%A statistic defined analogously is the ``bispectral coherency."
+%In seismology, signals rarely have adequate duration
+%for making sensible bispectral estimates from time averages.
+%
+%\section{SMOOTHING IN TWO DIMENSIONS}
+%
+%In previous sections we assumed that we were using
+%one-dimensional models, and smoothing was easy.
+%Working in two dimensions is nominally much more costly,
+%but some tricks are available to make things easier.
+%Here I tell you my favorite trick for \bx{smoothing} in two dimensions.
+%You can convolve with a two-dimensional (almost) Gaussian weighting function
+%{\em  of any area} for a cost of only sixteen additions per output point.
+%(You might expect instead a cost proportional to the area.)
+%
+%\subsection{Tent smoothing}
+%\par
+%First recall triangular smoothing in one dimension
+%with subroutine \texttt{triangle()} \vpageref{/prog:triangle}.
+%This routine is easily adapted to two dimensions.
+%First we smooth in the direction of the 1-axis for all values
+%of the 2-axis.
+%Then we do the reverse,
+%convolve on the 2-axis for all values of the 1-axis.
+%Now recall that smoothing with a rectangle is especially fast,
+%because we do not need to add all the points within the rectangle.
+%We merely adapt a shifted rectangle by adding a point at one end
+%and subtracting a point at the other end.
+%In other words,
+%the cost of smoothing is independent of the width of the rectangle.
+%And no multiplies are required.
+%To get a triangle, we smooth twice with rectangles.
+%
+%\par
+%Figure~\ref{fig:pyram} shows
+%the application of triangle smoothers on two pulses in a plane.
+%The plane was first convolved with a triangle on the 1-axis
+%and then with another triangle on the 2-axis.
+%This takes each impulse and smooths it into an interesting pyramid
+%that I call a tent.%
+%\activeplot{pyram}{width=6in}{NR}{
+%	Two impulses in two dimensions filtered with a triangle function
+%	along each spatial axis.
+%	Left: bird's-eye view.
+%	Right: contours of constant altitude $z$.
+%	}
+%The expected side-boundary effect is visible on the foreground tent.
+%In the contour plot (of the same 120 by 40 mesh), we
+%see that the cross section of the tent is rectangular near the base
+%and diamond shaped near the top.
+%The altitude of the $j$th tent face is $z = a(x-x_j)(y-y_j)$,
+%where $(x_j, y_j)$ is the location of a corner and $a$ is a scale.
+%The tent surface is parabolic (like $z=x^2$) along $x=y$
+%but linear along lines parallel to the axes.
+%A contour of constant $z$ is the (hyperbolic) curve $y = a+b/(x+c)$
+%(where $a$, $b$, and $c$ are different constants on each of the four faces).
+%\label{'2Dgauss'}
+%
+%\subsection{Gaussian mounds}
+%In Figure~\ref{fig:mound}
+%we see the result of applying tent smoothing twice.%
+%\activeplot{mound}{width=6in}{ER}{
+%	Two impulses in two dimensions filtered
+%	twice on each axis with a triangle function.
+%	Left: bird's-eye view.
+%	Right: contours of constant altitude $z$.
+%	}
+%Notice that the contours, instead of being diamonds and rectangles,
+%have become much more circular.
+%The reason for this is briefly as follows:
+%convolution of a rectangle with itself many times
+%approachs the limit of a \bx{Gaussian} function.
+%(This is a well-known result called the
+%``\bx{central-limit theorem}.''
+%It is explained in section~\ref{probability and convolution}.)
+%It happens that the convolution of a triangle with itself
+%is already a good approximation to the Gaussian function
+%$z(x)= e^{-x^2}$.
+%The convolution in $y$ gives $z(x,y)=e^{-x^2-y^2}= e^{-r^2}$,
+%where $r$ is the radius of the circle.
+%When the triangle on the 1-axis differs in width
+%from the triangle on the 2-axis,
+%then the circles become ellipses.
+%
+%\subsection{Speed of 2-D Gaussian smoothing}
+%\par
+%This approximate Gaussian smoothing in two dimensions is very fast.
+%Only eight add-subtract pairs are required per output point,
+%and no multiplies at all are required except for final scaling.
+%The compute time is independent of the widths of the Gaussian(!).
+%(You should understand this if you understood
+%that one-dimensional convolution with a rectangle
+%requires just one add-subtract pair per output point.)
+%Thus this technique should be useful in
+%two-dimensional slant stack.
+%
+%\begin{exer}
+%
+%\item
+%Deduce that a 2-D filter based on the subroutine
+%\texttt{triangle()} \vpageref{/prog:triangle}
+%which produces the 2-D quasi-Gaussian mound in
+%Figure~\ref{fig:mound}
+%has a gain of unity at zero (two-dimensional) frequency
+%(also known as $(k_x,k_y)=0$).
+%
+%\item
+%Let the 2-D quasi-Gaussian filter be known as $F$.
+%Sketch the spectral response of $F$.
+%
+%\item
+%Sketch the spectral response of $1-F$ and suggest a use for it.
+%
+%\item
+%The tent filter can be implemented by smoothing first on the 1-axis
+%and then on the 2-axis.
+%The conjugate operator smooths first on the 2-axis
+%and then on the 1-axis.
+%The tent-filter operator should be self-adjoint
+%(equal to its conjugate),
+%unless some complication arises at the sides or corners.
+%How can a dot-product test be used to see
+%if a tent-filter program is self-adjoint?
+%
+%\end{exer}
+%
+%\section{PROBABILITY AND CONVOLUTION}
+%\label{probability and convolution}
+%
+%One way to obtain \bx{random} integers from a known \bx{probability} function
+%is to write integers on slips of paper and place them in a hat.
+%Draw one slip at a time.
+%After each drawing, replace the slip in the hat.
+%The probability of drawing the integer $i$
+%is given by the ratio $a_i$ of the number of slips
+%containing the integer $i$ divided by the total number of slips.
+%Obviously the sum over $i$ of $a_i$ must be unity.
+%Another way to get random integers
+%is to throw one of a pair of dice.
+%Then all $a_i$ equal zero except
+%$a_1 = a_2 = a_3 = a_4 = a_5 = a_6 = {1 \over 6}$.
+%The probability that the integer $i$ will occur
+%on the first drawing and the integer $j$ will occur
+%on the second drawing is $a_i a_j$.
+%If we draw two slips or throw a pair of dice,
+%then the probability that
+%the sum of $i$ and $j$ equals $k$ is
+%the sum of all the possible ways this can happen:
+%\begin{equation}
+%c_k \eq \sum_i a_i a_{k-i} \label{eqn:4-5-1}
+%\end{equation}
+%Since this equation is a \bx{convolution},
+%we may look into the meaning of the $Z$-transform
+%\begin{equation}
+%A(Z) \eq \cdots a_{-1} Z^{-1} + a_0 + a_1 Z + a_2 Z^2 + \cdots
+% \label{eqn:4-5-2}
+%\end{equation}
+%In terms of $Z$-transforms,
+%the probability that $i$ plus $j$ equals $k$ is 
+%simply the coefficient of $Z^k$ in
+%\begin{equation}
+%C(Z) \eq A(Z)\, A(Z) \label{eqn:4-5-3}
+%\end{equation}
+%
+%\boxit{The probability density of a {\em  sum}
+%	of random numbers is the {\em  convolution} of their
+%	probability density functions.}
+%
+%\begin{exer}
+%\item
+%A random-number generator provides random integers 2, 3, and 6 with
+%probabilities
+%$p(2)=1/2$,
+%$p(3)=1/3$, and
+%$p(6)=1/6$.
+%What is the probability that any given integer $n$
+%is the sum of three of these random numbers?
+%({\sc hint}: Leave the result in the form of coefficients
+%of a complicated polynomial.)
+%\end{exer}
+%
+%
+%\section{THE CENTRAL-LIMIT THEOREM}
+%The \bx{central-limit theorem} of probability and statistics
+%is perhaps the most important theorem
+%in these fields of study.
+%A derivation of the theorem
+%explains why the \bx{Gaussian} probability function
+%is so frequently encountered in nature;
+%not just in physics but also in the biological and social sciences.
+%No experimental scientist should be unaware
+%of the basic ideas behind this theorem.
+%Although the central-limit theorem is deep
+%and is even today the topic of active research,
+%we can quickly go to the basic idea.
+%
+%\par
+%From equation (\ref{eqn:4-5-3}),
+%if we add $n$ random numbers,
+%the probability that the sum of them equals $k$
+%is given by the coefficient of $Z^k$ in
+%\begin{equation}
+%G(Z) \eq A(Z)^n
+%\label{eqn:4-5-4}
+%\end{equation}
+%The central-limit theorem says that as $n$ goes to infinity, the
+%polynomial $G(Z)$ goes to a special form,
+%almost regardless of the specific polynomial $A(Z)$.
+%The specific form is such that a graph of the 
+%coefficients of $G(Z)$ comes closer and closer to fitting under the envelope
+%of the bell-shaped Gaussian function.
+%This happens because, if we raise any function to a high enough power,
+%eventually all we can see is the highest value of the function
+%and its immediate environment,
+%i.e., the second derivative there.  % TEMPORARY COMMENT OUT.
+%We already saw an example of this in Figure~\ref{cs-gauss}.
+%Exceptions to the central-limit theorem arise
+%(1) when there are multiple maxima of the same height,
+%and (2) where the second derivative vanishes at the maximum.
+%
+%\par
+%\activeplot{clim}{width=6in}{ER}{
+%	Left: wiggle plot style.  Middle: perspective.  Right: contour.
+%	}
+%Although the central-limit theorem tells us
+%that a Gaussian function is the limit as $n \rightarrow \infty$,
+%it does not say anything about how fast the limit is attained.
+%To test this, I plotted the coefficients of
+%%$(.25/Z+.5+.25Z)^n$
+%$({1\over 4Z}+{1\over 2}+{1\over 4}Z)^n$
+%for large values of $n$.
+%This signal is made up of
+%scaled \bx{binomial coefficients}.
+%To keep signals in a suitable amplitude scale,
+%I multiplied them by $\sqrt{n}$.
+%Figure~\ref{fig:clim} shows views
+%of the coefficients of
+%%$\sqrt{n}(.25/Z+.5+.25Z)^n$ (horizontal axis)
+%$\sqrt{n}({1\over 4Z}+{1\over 2}+{1\over 4} Z)^n$ (horizontal axis)
+%versus $\sqrt{n}$ (vertical axis).
+%We see that scaling by $\sqrt{n}$ has kept
+%signal peak amplitudes constant.
+%We see also that the width of the signal increases linearly
+%with $\sqrt{n}$.
+%The contours of constant amplitude show that the various orders
+%\todo{Robust estimation in robust.tex}
+%are self-similar with the width stretching.
+%
+%\boxit{Sums of independently chosen random variables tend to have
+%	Gaussian probability density functions.}
+%
+%
+%
+%
+%
+%
+%
+%
+

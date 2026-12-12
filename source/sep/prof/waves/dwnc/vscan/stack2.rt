@@ -1,0 +1,12 @@
+
+# stack with pre and post multiplying weights
+#
+subroutine stack2(conj,ad,slow,o1,d1,o2,d2,wt,n1,n2, wz,    modl    ,data      )
+integer  i2,      conj,ad,                    n1,n2
+real x,               slow(n1),o1,d1,o2,d2,wt(n1,n2),wz(n1),modl(n1),data(n1,n2)
+call conjnull(    conj,ad,                                  modl,n1 ,data,n1*n2)
+do i2= 1, n2 {	             x= o2 + d2*(i2-1)
+	call nmow(1,1, slow, n1, x, o1, d1, wt(1,i2), wz, modl, data(1,i2))
+	}
+return; end
+

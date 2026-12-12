@@ -1,0 +1,226 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>SYMMETRIES</TITLE>
+<META NAME="description" CONTENT="SYMMETRIES">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node20.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html249"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html250"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node20.html">Laying out a mesh</A>
+<B> Up:</B> <A NAME="tex2html248"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">Convolution and Spectra</A>
+<B> Previous:</B> <A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node18.html">Inverse Z-transform</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00150000000000000000">
+SYMMETRIES</A>
+</H1>
+Next we examine odd/even <B>symmetries</B>
+to see how they are affected in Fourier transform.
+The even part <I>e</I><SUB><I>t</I></SUB> of a signal <I>b</I><SUB><I>t</I></SUB> is defined as
+<A NAME="eqn:10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:10">&#160;</A><IMG WIDTH="127" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img99.gif"
+ ALT="\begin{displaymath}
+e_t \eq {b_t + b_{-t} \over 2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(32)</TD></TR>
+</TABLE>
+The odd part is
+<A NAME="eqn:11">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:11">&#160;</A><IMG WIDTH="127" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img100.gif"
+ ALT="\begin{displaymath}
+o_t \eq {b_t - b_{-t} \over 2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(33)</TD></TR>
+</TABLE>
+By adding (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html#eqn:10">32</A>) and (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html#eqn:11">33</A>), we see that
+a function is the sum of its even and odd parts:
+<A NAME="eqn:12">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:12">&#160;</A><IMG WIDTH="113" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img101.gif"
+ ALT="\begin{displaymath}
+b_t \eq e_t + o_t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(34)</TD></TR>
+</TABLE>
+<P><P>
+Consider a simple, real, even signal
+such as (<I>b<SUB>-1</SUB></I>, <I>b<SUB>0</SUB></I>, <I>b<SUB>1</SUB></I>) = (1, 0, 1).
+Its transform
+<IMG WIDTH="199" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img102.gif"
+ ALT="$Z + 1/Z = e^{i\omega}+e^{-i\omega} = 2\cos \omega$">is an even function of 
+<IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img24.gif"
+ ALT="$\omega$">, since <IMG WIDTH="104" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img103.gif"
+ ALT="$\cos \omega = \cos (-\omega)$">.<P><P>
+Consider the real, odd signal (<I>b<SUB>-1</SUB></I>, <I>b<SUB>0</SUB></I>, <I>b<SUB>1</SUB></I>) = (-1, 0, 1).
+Its transform <IMG WIDTH="119" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img104.gif"
+ ALT="$Z - 1/Z = 2i\sin\omega$"> is imaginary and odd,
+since <IMG WIDTH="112" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img105.gif"
+ ALT="$\sin \omega = -\sin(-\omega)$">.<P><P>
+Likewise, the transform of the imaginary even function (<I>i</I>, 0, <I>i</I>)
+is the imaginary even function <IMG WIDTH="47" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img106.gif"
+ ALT="$i2 \cos \omega$">.Finally, the transform of the imaginary odd function (-<I>i</I>, 0, <I>i</I>)
+is real and odd.
+<P><P>
+Let <I>r</I> and <I>i</I> refer to real and imaginary,
+<I>e</I> and <I>o</I> to even and odd,
+and lower-case and upper-case letters to time and frequency functions.
+A summary of the symmetries
+of Fourier transform is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html#fig:reRE">10</A>.<P><CENTER>
+<A NAME="fig:reRE">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/reRE.gif">reRE</A>
+<BR>
+Figure 10</STRONG> 
+	Odd functions swap real and imaginary.
+	Even functions do not get mixed up with complex numbers.
+<TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/reRE.gif" width=150 ALT = "reRE"></TD>
+</TABLE>
+ <A HREF="../Gif/reRE_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+More elaborate signals can be made
+by adding together the three-point functions we have considered.
+Since sums of even functions are even,
+and so on,
+the diagram in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html#fig:reRE">10</A>
+applies to all signals.
+An arbitrary signal is made from these four parts only,
+i.e., the function has the form
+<IMG WIDTH="166" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img107.gif"
+ ALT="$b_t = ( {\rm re} + {\rm ro})_t + i ( {\rm ie} + {\rm io})_t$">.On transformation of <I>b</I><SUB><I>t</I></SUB>,
+each of the four individual parts transforms according to the table.
+<P><P>
+Most ``industry standard'' methods of Fourier transform
+set the zero frequency
+as the first element in the vector array holding the transformed signal,
+as implied by equation&nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-3">26</A>).
+This is a little inconvenient, as we saw a few pages back.
+The Nyquist frequency is then the first point past the middle
+of the even-length array,
+and the negative frequencies lie beyond.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node19.html#fig:even">11</A>
+shows an example of an <B>even function</B> as it is customarily stored.<P><CENTER>
+<A NAME="fig:even">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/even.gif" width=450 ALT = "even"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/even.gif">even</A>
+<BR>
+Figure 11</STRONG> 
+	Even functions as customarily stored
+	by ``industry standard'' FT programs.
+<P>
+<BR>
+ <A HREF="../Gif/even_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+You can learn about Fourier transformation by studying
+math equations in a book.
+You can also learn by experimenting with a program
+where you can ``draw'' a function in the time domain
+(or frequency domain) and instantly see
+the result in the other domain.
+The best way to learn about FT is to combine the
+above two methods.
+Spend at least an hour at the web site:
+<P><P>
+        <TT>http://sepwww.stanford.edu/oldsep/hale/FftLab.html</TT>
+<P><P>
+which contains the interactive Java FT laboratory written by Dave Hale.
+This program applies equations
+(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-3">26</A>) and   (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node15.html#eqn:3-5">27</A>).
+</OL>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html251"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node20.html#SECTION00151000000000000000">
+Laying out a mesh</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html249"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html250"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node20.html">Laying out a mesh</A>
+<B> Up:</B> <A NAME="tex2html248"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">Convolution and Spectra</A>
+<B> Previous:</B> <A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node18.html">Inverse Z-transform</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

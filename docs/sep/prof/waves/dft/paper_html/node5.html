@@ -1,0 +1,162 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Signs in Fourier transforms</TITLE>
+<META NAME="description" CONTENT="Signs in Fourier transforms">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node6.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node6.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node6.html">Examples of 2-D FT</A>
+<B> Up:</B> <A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">TWO-DIMENSIONAL FT</A>
+<B> Previous:</B> <A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">TWO-DIMENSIONAL FT</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00121000000000000000">
+Signs in Fourier transforms</A>
+</H2>
+<P><P>
+<A NAME="_sign_convention_">&#160;</A>In Fourier transforming  <I>t</I>-, <I>x</I>-, and <I>z</I>-coordinates,
+we must choose
+a sign convention for each coordinate.
+Of the two alternative <B>sign convention</B>s,
+electrical engineers have chosen one and physicists another.
+While both have good reasons for their choices,
+our circumstances more closely resemble those of physicists,
+so we will use their convention.
+For the <EM>inverse</EM> Fourier transform, our choice is
+<A NAME="eqn:6.1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6.1">&#160;</A><IMG WIDTH="441" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img12.gif"
+ ALT="\begin{displaymath}
+p(t,x,z) \eq \int \int \int \ e^{ -i \omega t \,+\, ik_x x \,+\, ik_z z}
+\ P ( \omega , k_x , k_z ) \ d \omega \, dk_x \, dk_z\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+For the <EM>forward</EM> Fourier transform,
+the space variables carry a <EM>negative</EM> sign, and
+time carries a <EM>positive</EM> sign.
+<P><P>
+Let us see the reasons why electrical engineers have made
+the opposite choice,
+and why we go with the physicists.
+Essentially, engineers transform only the time axis,
+whereas physicists transform both time and space axes.
+Both are simplifying their lives by their choice
+of sign convention,
+but physicists complicate their time axis
+in order to simplify
+their many space axes.
+The engineering choice minimizes the number of minus signs
+associated with the time axis, because for engineers,
+<I>d</I>/<I>dt</I> is associated with <IMG WIDTH="14" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img13.gif"
+ ALT="$i\omega$"> instead of,
+as is the case for us and for physicists,
+with <IMG WIDTH="26" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img4.gif"
+ ALT="$-i\omega$">.We confirm this with equation&nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node5.html#eqn:6.1">2</A>).
+Physicists and geophysicists deal with many more independent variables
+than time.
+Besides the obvious three space axes
+are their mutual combinations, such as midpoint and offset.
+<P><P>
+You might ask,
+why not make <EM>all</EM> the signs positive in equation&nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node5.html#eqn:6.1">2</A>)?
+The reason is that in that case
+waves would not move in a positive direction along the space axes.
+This would be especially unnatural when the space axis was a radius.
+Atoms, like geophysical sources,
+always radiate from a point to infinity,
+not the other way around.
+Thus, in equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node5.html#eqn:6.1">2</A>) the sign of the spatial frequencies
+must be opposite that of the temporal frequency.
+<P><P>
+The only good reason I know to choose the
+engineering convention
+is that we might compute with an
+array processor built and microcoded by engineers.
+Conflict of sign convention is not a problem
+for the programs that transform complex-valued 
+time functions to complex-valued frequency functions,
+because there the sign convention is under the user's control.
+But sign conflict does make a difference when we use any program
+that converts real-time functions to complex frequency functions.
+The way to live in both worlds is to imagine
+that the frequencies produced by such a program
+do not range from   to  <IMG WIDTH="21" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img14.gif"
+ ALT="$+ \pi$"> as
+the program description says, but from   to  <IMG WIDTH="21" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img15.gif"
+ ALT="$- \pi$">.Alternately, we could always take the complex conjugate of the transform,
+which would swap the sign of the <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img10.gif"
+ ALT="$\omega$">-axis.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node6.html">Examples of 2-D FT</A>
+<B> Up:</B> <A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">TWO-DIMENSIONAL FT</A>
+<B> Previous:</B> <A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">TWO-DIMENSIONAL FT</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The slow FT code</TITLE>
+<META NAME="description" CONTENT="The slow FT code">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">TWO-DIMENSIONAL FT</A>
+<B> Up:</B> <A NAME="tex2html39"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node2.html">SLOW PROGRAM FOR INVERTIBLE</A>
+<B> Previous:</B> <A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node2.html">SLOW PROGRAM FOR INVERTIBLE</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00111000000000000000">
+The slow FT code</A>
+</H2>
+The <TT>slowft()</TT> routine exhibits features
+found in many physics and engineering programs.
+For example, the time-domain signal (which I call ``<TT>tt()</TT>&quot;),
+has <TT>nt</TT> values subscripted, from <TT>tt(1)</TT> to <TT>tt(nt)</TT>.
+The first value of this signal <TT>tt(1)</TT> is located
+in real physical time at <TT>t0</TT>.
+The time interval between values is <TT>dt</TT>.
+The value of <TT>tt(it)</TT> is at time <TT>t0+(it-1)*dt</TT>.
+I do not use ``<TT>if</TT>'' as a pointer on the frequency axis
+because <TT>if</TT> is a keyword in most programming languages.
+Instead, I count along the frequency axis with a variable named <TT>ie</TT>.<A NAME="_prog:slowft">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine slowft( adj, add, t0,dt,tt,nt,  f0,df,  ff,nf)
+integer it,ie,     adj, add,          nt,             nf
+complex cexp, cmplx,               tt(nt),         ff(nf)
+real pi2, freq, time, scale, t0,dt,        f0,df
+call adjnull(      adj, add,       tt,2*nt,        ff,2*nf)
+                        pi2   = 2. * 3.14159265;
+			scale = 1./sqrt( 1.*nt)
+                        df    = (1./dt) / nf
+                        f0    =   - .5/dt
+<P>
+do ie = 1, nf {   freq= f0 + df*(ie-1)
+do it = 1, nt {   time= t0 + dt*(it-1)
+<P>
+if( adj == 0 )
+                ff(ie)= ff(ie) + tt(it) * cexp(cmplx(0., pi2*freq*time)) * scale
+        else
+                tt(it)= tt(it) + ff(ie) * cexp(cmplx(0.,-pi2*freq*time)) * scale
+        }}
+return; end
+</PRE></FONT>
+<P>
+The total frequency band is
+<IMG WIDTH="18" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img1.gif"
+ ALT="$2\pi$"> radians per sample unit
+or <IMG WIDTH="32" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img2.gif"
+ ALT="$1/\Delta t$"> Hz.
+Dividing the total interval by the number of points <TT>nf</TT> gives <IMG WIDTH="21" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img3.gif"
+ ALT="$\Delta f$">.We could choose the frequencies to run from 0 to <IMG WIDTH="18" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img1.gif"
+ ALT="$2\pi$"> radians/sample.
+That would work well for many applications,
+but it would be a nuisance for applications such as differentiation
+in the frequency domain, which require multiplication by <IMG WIDTH="26" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/img4.gif"
+ ALT="$-i\omega$">including the <B>negative frequencies</B>
+as well as the positive.
+So it seems more natural to begin at the most negative frequency
+and step forward to the most positive frequency.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node4.html">TWO-DIMENSIONAL FT</A>
+<B> Up:</B> <A NAME="tex2html39"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node2.html">SLOW PROGRAM FOR INVERTIBLE</A>
+<B> Previous:</B> <A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dft/paper_html/node2.html">SLOW PROGRAM FOR INVERTIBLE</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Convolution equation and program</TITLE>
+<META NAME="description" CONTENT="Convolution equation and program">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node6.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node4.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node6.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html108"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html106"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html109"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node6.html">Negative time</A>
+<B> Up:</B> <A NAME="tex2html107"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">SAMPLED DATA AND Z-TRANSFORMS</A>
+<B> Previous:</B> <A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node4.html">Convolution with Z-transform</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00113000000000000000">
+Convolution equation and program</A>
+</H2>
+What do we actually do in a computer
+when we multiply two <I>Z</I>-transforms together?
+The filter 2 + <I>Z</I> would be represented in a computer by the
+storage in memory of the coefficients (2, 1).
+Likewise, for 1 - <I>Z</I>, the numbers (1, -1) would be stored.
+The polynomial multiplication program should
+take these inputs and produce the sequence (2, -1, -1).
+Let us see how the computation proceeds in a general case, say
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:1-1-5">&#160;</A><A NAME="eqn:1-1-6">&#160;</A><A NAME="eqn:1-1-5">&#160;</A><A NAME="eqn:1-1-6">&#160;</A><A NAME="eqn:1-1-6">&#160;</A><A NAME="eqn:1-1-5">&#160;</A><IMG WIDTH="520" HEIGHT="43" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img16.gif"
+ ALT="\begin{eqnarray}
+X(Z)\, B(Z) &\eq & Y(Z)
+\\ (x_0 + x_1 Z + x_2 Z^2 + \cdots )\, (b_0 + b_1 Z + b_2 Z^2) &\eq &
+y_0 + y_1 Z + y_2 Z^2 + \cdots\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(6)</TD></TR>
+</TABLE>
+Identifying coefficients of successive powers of <I>Z</I>, we get
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=6 ALIGN="CENTER" NOWRAP><A NAME="eqn:1-1-7">&#160;</A><A NAME="eqn:1-1-7">&#160;</A><A NAME="eqn:1-1-7">&#160;</A><IMG WIDTH="225" HEIGHT="143" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img17.gif"
+ ALT="\begin{eqnarray}
+y_0 &\eq & x_0 b_0 \nonumber \\ y_1 &\eq & x_1 b_0 + x_0 b_1 \n...
+ ...nonumber \\  &\eq & \cdots\cdots\cdots\cdots\cdots\cdots \nonumber\end{eqnarray}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(7)</TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+</TABLE>
+In matrix form this looks like
+<A NAME="eqn:contran2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:contran2">&#160;</A><IMG WIDTH="285" HEIGHT="146"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img18.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{c}
+ y_0 \\  
+ y_1 \\  
+ y_2 \\  
+ y_3...
+ ...
+\begin{array}
+{c}
+ b_0 \\  
+ b_1 \\  
+ b_2 \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+The following equation, called the
+``convolution equation,''
+carries the spirit of the group shown in (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html#eqn:1-1-7">7</A>):
+<A NAME="eqn:conv">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:conv">&#160;</A><IMG WIDTH="139" HEIGHT="51"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img19.gif"
+ ALT="\begin{displaymath}
+y_k \eq \sum^{N_b}_{i = 0} x_{k - i} b_i\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+</TABLE>
+To be correct in detail when we associate equation
+(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html#eqn:conv">9</A>)
+with the group
+(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html#eqn:1-1-7">7</A>),
+we should also assert that either
+the input <I>x</I><SUB><I>k</I></SUB> vanishes before <I>k</I>=0 or
+<I>N</I><SUB><I>b</I></SUB> must be adjusted so that the sum does not extend before <I>x<SUB>0</SUB></I>.
+These end conditions are expressed more conveniently
+by defining <I>j</I>=<I>k</I>-<I>i</I> in equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html#eqn:conv">9</A>)
+and eliminating <I>k</I> getting
+<A NAME="eqn:convprog">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:convprog">&#160;</A><IMG WIDTH="138" HEIGHT="51"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img20.gif"
+ ALT="\begin{displaymath}
+y_{j+i} \eq \sum^{N_b}_{i = 0} x_j b_i\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+A convolution program based on equation (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node5.html#eqn:convprog">10</A>)
+including end effects on both ends,
+is <TT>convolve()</TT>.
+<A NAME="_prog:convolve">&#160;</A> <FONT COLOR="#800080"><PRE>
+#       convolution:    Y(Z) = X(Z) * B(Z)
+#
+subroutine convolve( nb, bb, nx, xx, yy )
+integer nb      # number of coefficients in filter
+integer nx      # number of coefficients in input
+                # number of coefficients in output will be nx+nb-1
+real    bb(nb)  # filter coefficients
+real    xx(nx)  # input trace
+real    yy(1)   # output trace
+integer ib, ix, iy, ny
+ny = nx + nb -1
+call null( yy, ny)
+do ib= 1, nb
+        do ix= 1, nx
+                yy( ix+ib-1) = yy( ix+ib-1) + xx(ix) * bb(ib)
+return; end
+</PRE></FONT>
+ This program is written in a language called Ratfor,
+a ``rational'' dialect of Fortran.
+It is similar to the Matlab language.
+You are not responsible for anything in this program,
+but, if you are interested,
+more details in the last chapter of PVI<A NAME="tex2html1"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/footnode.html#135"><SUP><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/foot_motif.gif"></SUP></A>,
+the book that I condensed this from.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html108"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html106"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html109"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node6.html">Negative time</A>
+<B> Up:</B> <A NAME="tex2html107"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">SAMPLED DATA AND Z-TRANSFORMS</A>
+<B> Previous:</B> <A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node4.html">Convolution with Z-transform</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

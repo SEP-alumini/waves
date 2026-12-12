@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>TIME-FREQUENCY RESOLUTION</TITLE>
+<META NAME="description" CONTENT="TIME-FREQUENCY RESOLUTION">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node3.html">A misinterpretation of the</A>
+<B> Up:</B> <A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">Resolution and random signals</A>
+<B> Previous:</B> <A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">Resolution and random signals</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+TIME-FREQUENCY RESOLUTION</A>
+</H1>
+<P><P>
+A consequence of Fourier transforms being
+built from <IMG WIDTH="21" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img11.gif"
+ ALT="$e^{i\omega t}$"> is that
+narrowing a function in one domain
+widens it in the other domain.
+Scaling <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img12.gif"
+ ALT="$\omega$"> implies inverse scaling of <I>t</I> to keep
+the product <IMG WIDTH="15" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img13.gif"
+ ALT="$\omega t$"> constant.
+A pure sinusoidal wave has a clearly defined frequency,
+but it is spread over the infinitely long time axis.
+At the other extreme is
+an impulse function
+(often called a delta function),
+which is nicely compressed to a point
+on the time axis but contains a mixture of all frequencies.
+In this section we examine how the width of a function
+in one domain relates to that in the other.
+<P>
+By the end of the section,
+we will formalize this into an inequality:
+<P><P>
+<TABLE BORDER>
+<TD>
+<P>
+For any signal,
+	the time duration <IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$"> and the spectral bandwidth <IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img10.gif"
+ ALT="$\Lambda F$">	are related by
+	<A NAME="eqn:4-1-1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-1-1">&#160;</A><IMG WIDTH="118" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img14.gif"
+ ALT="\begin{displaymath}
+\Lambda F \; \Lambda T \quad \geq \quad 1
+ \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+	This <B>inequality</B> is the <B>uncertainty principle</B>.
+<P></TD>
+</TABLE>
+</P>
+<P><P>
+Since we are unable to find a precise and convenient analysis
+for the definitions of <IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img10.gif"
+ ALT="$\Lambda F$"> and <IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$">,the inequality&nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html#eqn:4-1-1">1</A>) is not strictly true.
+What is important is that
+rough equality in (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html#eqn:4-1-1">1</A>) is observed for many simple functions,
+but for others the inequality can be extremely slack (far from equal).
+Strong <EM>inequality</EM> arises from <B>all-pass filter</B>s.
+<P>
+A phase shifting (all-pass) filter leaves the spectrum unchanged,
+and hence <IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img10.gif"
+ ALT="$\Lambda F$"> unchanged, 
+but it can spread out the signal arbitrarily,
+increasing <IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$"> arbitrarily.
+Some people say that the <B>Gaussian</B> function has the minimum product
+in &nbsp;(<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node2.html#eqn:4-1-1">1</A>), but that really depends on a particular method
+of measuring <IMG WIDTH="22" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img10.gif"
+ ALT="$\Lambda F$"> and <IMG WIDTH="21" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img9.gif"
+ ALT="$\Lambda T$">.<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node3.html#SECTION00111000000000000000">
+A misinterpretation of the uncertainty principle</A>
+<LI><A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node4.html#SECTION00112000000000000000">
+Measuring the time-bandwidth product</A>
+<LI><A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node5.html#SECTION00113000000000000000">
+The uncertainty principle in physics</A>
+<LI><A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node6.html#SECTION00114000000000000000">
+Gabor's proof of the uncertainty principle</A>
+<LI><A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node7.html#SECTION00115000000000000000">
+My rise-time form of the uncertainty principle</A>
+<UL>
+<LI><A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node8.html#SECTION00115100000000000000">
+Proof</A>
+</UL></UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node3.html">A misinterpretation of the</A>
+<B> Up:</B> <A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">Resolution and random signals</A>
+<B> Previous:</B> <A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node1.html">Resolution and random signals</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

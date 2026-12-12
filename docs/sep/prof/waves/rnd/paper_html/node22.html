@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Correlation</TITLE>
+<META NAME="description" CONTENT="Correlation">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node23.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node23.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html270"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html264"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node23.html">Coherency</A>
+<B> Up:</B> <A NAME="tex2html271"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">CROSSCORRELATION AND COHERENCY</A>
+<B> Previous:</B> <A NAME="tex2html265"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">CROSSCORRELATION AND COHERENCY</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00151000000000000000">
+Correlation</A>
+</H2>
+``<B>Correlation</B>&quot;
+is a concept similar to cosine.
+A cosine measures the angle between two vectors.
+It is given by the dot product of the two vectors
+divided by their magnitudes:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="157" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img86.gif"
+ ALT="\begin{displaymath}
+c \eq { ({\bf x} \cdot {\bf y})
+\over
+\sqrt{ ({\bf x} \cdot {\bf x}) ({\bf y} \cdot {\bf y}) } }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(31)</TD></TR>
+</TABLE>
+<P>
+This is the
+<B>sample normalized correlation</B>.
+<P><P>
+Formally, the
+<B>normalized correlation</B>
+is defined using
+<I>x</I> and <I>y</I> as zero-mean, scalar, random variables
+instead of sample vectors.
+The summation is thus an <B>expectation</B> instead of a dot product:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="158" HEIGHT="43"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img87.gif"
+ ALT="\begin{displaymath}
+c \eq {\E(xy) \over \sqrt{ \E(x^2)\, \E(y^2) } }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(32)</TD></TR>
+</TABLE>
+<P><P>
+A practical difficulty arises
+when the <B>ensemble averaging</B> is simulated over a sample.
+The problem occurs with small samples
+and is most dramatically illustrated when we deal with
+a sample of only one element.
+Then the sample correlation is
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="183" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img88.gif"
+ ALT="\begin{displaymath}
+\hat{c} \eq {xy \over \vert x\vert \, \vert y\vert} \eq \pm 1\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(33)</TD></TR>
+</TABLE>
+regardless of what value the random number <I>x</I>
+or the random number <I>y</I> should take.
+For any <I>n</I>, the sample correlation <IMG WIDTH="6" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img89.gif"
+ ALT="$\hat{c}$"> scatters away from zero.
+Such scatter is called ``bias.&quot;
+The topic of bias and variance of coherency estimates is a complicated one,
+but a rule of thumb seems to be to expect bias and variance
+of <IMG WIDTH="6" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img89.gif"
+ ALT="$\hat{c}$"> of about <IMG WIDTH="37" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img2.gif"
+ ALT="$1/\sqrt{n}$"> for samples of size <I>n</I>.
+Bias, no doubt, accounts for many false ``discoveries,''
+since cause-and-effect is often inferred from correlation.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html270"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html264"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node23.html">Coherency</A>
+<B> Up:</B> <A NAME="tex2html271"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">CROSSCORRELATION AND COHERENCY</A>
+<B> Previous:</B> <A NAME="tex2html265"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node21.html">CROSSCORRELATION AND COHERENCY</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

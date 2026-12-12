@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>FOURIER SUMS</TITLE>
+<META NAME="description" CONTENT="FOURIER SUMS">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node11.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html126"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html124"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html127"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html">Superposition of sinusoids</A>
+<B> Up:</B> <A NAME="tex2html125"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">Convolution and Spectra</A>
+<B> Previous:</B> <A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node6.html">Negative time</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+FOURIER SUMS</A>
+</H1>
+<P><P>
+The world is filled with sines and cosines.
+The coordinates of a point on a spinning wheel are
+<IMG WIDTH="212" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img23.gif"
+ ALT="$(x,y) = (\cos(\omega t+\phi), \sin(\omega t+\phi))$">,where <IMG WIDTH="10" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img24.gif"
+ ALT="$\omega$"> is the angular frequency of revolution
+and <IMG WIDTH="8" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img25.gif"
+ ALT="$\phi$"> is the phase angle.
+The purest tones and the purest colors are sinusoidal.
+The movement of a pendulum is nearly sinusoidal,
+the approximation going to perfection in the limit
+of small amplitude motions.
+The sum of all the tones in any signal is its ``spectrum.''
+<P><P>
+Small amplitude signals are widespread in nature,
+from the vibrations of atoms to the sound vibrations
+we create and observe in the earth.
+Sound typically compresses air by a volume fraction of 10<SUP>-3</SUP> to 10<SUP>-6</SUP>.
+In water or solid, the compression is typically 10<SUP>-6</SUP> to 10<SUP>-9</SUP>.
+A mathematical reason why sinusoids are so common in nature is that
+laws of nature are typically expressible as partial differential equations.
+Whenever the coefficients of the differentials
+(which are functions of material properties)
+are constant in time and space,
+the equations have exponential and sinusoidal solutions that
+correspond to waves propagating in all directions.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html#SECTION00121000000000000000">
+Superposition of sinusoids</A>
+<LI><A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html#SECTION00122000000000000000">
+Sampled time and Nyquist frequency</A>
+<LI><A NAME="tex2html130"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html#SECTION00123000000000000000">
+Fourier sum</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html126"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html124"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html127"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html">Superposition of sinusoids</A>
+<B> Up:</B> <A NAME="tex2html125"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node1.html">Convolution and Spectra</A>
+<B> Previous:</B> <A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node6.html">Negative time</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

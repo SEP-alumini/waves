@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>DOWNWARD CONTINUATION AND IMAGING</TITLE>
+<META NAME="description" CONTENT="DOWNWARD CONTINUATION AND IMAGING">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node5.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node10.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html106"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html107"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node10.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html105"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node1.html">Downward continuation of waves</A>
+<B> Previous:</B> <A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node8.html">Linking Snell waves to</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+DOWNWARD CONTINUATION AND IMAGING</A>
+</H1>
+By now you are probably wondering what good are downward-continued
+seismic waves.
+The answer is that once we know the wavefields inside the earth
+we can do many seismic data analysis tasks.
+The obvious one is migration.
+We can do it better than Kirchhoff.
+Given the upcoming wave at the earth surface <IMG WIDTH="104" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img37.gif"
+ ALT="$\hbox{Wave}(t,x,z=0)$">, pushing
+it down to all <I>z</I> in the earth gives us <IMG WIDTH="75" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img38.gif"
+ ALT="$\hbox{Wave}(t,x,z)$">.The exploding reflector idea is that the source
+is on the reflectors at <I>t</I>=0.
+Thus we construct images with
+<A NAME="eqn:1.2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1.2">&#160;</A><IMG WIDTH="270" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img39.gif"
+ ALT="\begin{displaymath}
+\hbox{Image}\ ( x , z )\ \eq\ \ \hbox{Wave}\ ( t=0 , x , z )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+There is a curious symmetry between the input and output
+of the imaging process:
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3 BORDER="1"><TD ALIGN="CENTER" NOWRAP><TABLE CELLPADDING=3 BORDER="1">
+</TABLE></TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP><I>t</I> = 0</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>all<IMG WIDTH="6" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/img43.gif"
+ ALT="$\ z$"></TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+</TABLE></DIV>
+<P><P>
+<BR>
+Diffraction
+<P>
+is sometimes regarded as the natural process that creates
+and enlarges hyperboloids.
+<EM>Migration</EM>
+<P>
+is the computer process that does the reverse.
+<P><P>
+Compared to the <B>Kirchhoff</B> method,
+<B>downward continuation</B> methods offer several advantages:
+(1) we handle <I>v</I>(<I>z</I>) media exactly without calculating any ray paths;
+(2) we get the correct amplitude versus angle;
+(3) we automatically include various phase shifts and wave phenomena;
+(4) interpolation and aliasing artifacts are much reduced.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html106"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html107"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node10.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html105"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node1.html">Downward continuation of waves</A>
+<B> Previous:</B> <A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/dwnc/paper_html/node8.html">Linking Snell waves to</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

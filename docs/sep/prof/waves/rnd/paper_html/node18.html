@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Paradox: large n vs. the ensemble average</TITLE>
+<META NAME="description" CONTENT="Paradox: large n vs. the ensemble average">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node19.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node19.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html234"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html226"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html235"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node19.html">An example of the</A>
+<B> Up:</B> <A NAME="tex2html233"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">SPECTRAL FLUCTUATIONS</A>
+<B> Previous:</B> <A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">SPECTRAL FLUCTUATIONS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00141000000000000000">
+Paradox: large n vs. the ensemble average</A>
+</H2>
+<P><P>
+Now for the paradox.
+Imagine <IMG WIDTH="48" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img77.gif"
+ ALT="$n \rightarrow \infty$"> in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html#fig:auto">8</A>.
+Will we see the same limit as results from the <B>ensemble average</B>?
+Here are two contradictory points of view:
+<UL>
+<LI>
+For increasing <I>n</I>,
+the fluctuations on the nonzero autocorrelation lags get smaller,
+so the autocorrelation should tend to an impulse function.
+Its Fourier transform, the spectrum, should tend to a constant.
+<LI>
+On the other hand, for increasing <I>n</I>,
+as in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node9.html#fig:nrand">3</A>,
+the spectrum does not get any smoother,
+because the FTs should still look like random noise.
+</UL>
+We will see that the first idea contains a false assumption.
+The autocorrelation does tend to an impulse,
+but the fuzz around the sides cannot be ignored--although
+the fuzz tends to zero amplitude,
+it also tends to infinite extent,
+and the product of zero with infinity here
+tends to have the same energy as the central impulse.
+<P><P>
+To examine this issue further,
+let us discover how these autocorrelations decrease
+to zero with <I>n</I> (the number of samples).
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node18.html#fig:fluct">9</A> shows the autocorrelation samples as a function of <I>n</I>
+in steps of <I>n</I> increasing by factors of four.
+Thus <IMG WIDTH="22" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img1.gif"
+ ALT="$\sqrt{n}$"> increases by factors of two.<P><CENTER>
+<A NAME="fig:fluct">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/fluct.gif" width=450 ALT = "fluct"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/fluct.gif">fluct</A>
+<BR>
+Figure 9</STRONG> 
+	Autocorrelation as a function of number of data points.
+	The random-noise-series (even) lengths are
+	60, 240, 960.
+<P>
+<BR>
+ <A HREF="../Gif/fluct_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Each autocorrelation in the figure was normalized at zero lag.
+We see the sample variance for nonzero lags of the autocorrelation
+dropping off as <IMG WIDTH="22" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img1.gif"
+ ALT="$\sqrt{n}$">.We also observe that the ratios between the values for the first nonzero
+lags and the value at lag zero roughly fit <IMG WIDTH="37" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img2.gif"
+ ALT="$1/\sqrt{n}$">.Notice also that the fluctuations drop off with lag.
+The drop-off goes to zero at a lag equal to the sample length,
+because the number of terms in the autocorrelation
+diminishes to zero at that lag.
+A first impression is that the autocorrelation fits a triangular envelope.
+More careful inspection, however, shows
+that the triangle bulges upward at wide offsets,
+or large values of <I>k</I>
+(this is slightly clearer in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html#fig:auto">8</A>).
+Each of these observations has an analytic explanation found in <B>PVI</B>.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html234"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html226"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html235"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node19.html">An example of the</A>
+<B> Up:</B> <A NAME="tex2html233"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">SPECTRAL FLUCTUATIONS</A>
+<B> Previous:</B> <A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node17.html">SPECTRAL FLUCTUATIONS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

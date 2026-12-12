@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Sample mean</TITLE>
+<META NAME="description" CONTENT="Sample mean">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node14.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html203"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html195"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html204"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html">Variance of the sample</A>
+<B> Up:</B> <A NAME="tex2html202"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">TIME-STATISTICAL RESOLUTION</A>
+<B> Previous:</B> <A NAME="tex2html196"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node14.html">Probability and independence</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00134000000000000000">
+Sample mean</A>
+</H2>
+Now let <I>x</I><SUB><I>t</I></SUB> be a time series made up of identically distributed 
+random numbers: <I>m</I><SUB><I>x</I></SUB> and <IMG WIDTH="13" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img43.gif"
+ ALT="$\sigma_x$"> do not depend on time.
+Let us also suppose that they are <EM>independently</EM> chosen; this
+means in particular that for any different times <I>t</I> and <I>s</I> (<IMG WIDTH="31" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img44.gif"
+ ALT="$t\neq s$">):
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="179" HEIGHT="15"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img45.gif"
+ ALT="\begin{displaymath}
+\E(x_t x_s) \eq \E(x_t) \E(x_s)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+Suppose we have a sample of <I>n</I> points of <I>x</I><SUB><I>t</I></SUB> and are
+trying to determine the value of <I>m</I><SUB><I>x</I></SUB>.
+We could make an estimate <IMG WIDTH="16" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img46.gif"
+ ALT="$\hat m_x$"> of the mean <I>m</I><SUB><I>x</I></SUB> with the formula
+<A NAME="eqn:4-2-6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-2-6">&#160;</A><IMG WIDTH="130" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img47.gif"
+ ALT="\begin{displaymath}
+\hat m_x \eq {1 \over n} \sum^n_{t = 1} x_t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+<P><P>
+A somewhat more elaborate method of estimating the mean
+would be to take a weighted average.
+Let <I>w</I><SUB><I>t</I></SUB> define a set of weights normalized so that
+<A NAME="eqn:4-2-7">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-2-7">&#160;</A><IMG WIDTH="106" HEIGHT="24"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img48.gif"
+ ALT="\begin{displaymath}
+\sum w_t \eq 1\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+With these weights, the more elaborate estimate <IMG WIDTH="11" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img30.gif"
+ ALT="$\hat m$"> of the mean is
+<A NAME="eqn:4-2-8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-2-8">&#160;</A><IMG WIDTH="135" HEIGHT="24"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/img49.gif"
+ ALT="\begin{displaymath}
+\hat m_x \eq \sum w_t \, x_t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+Actually (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node15.html#eqn:4-2-6">14</A>) is just a special case of (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node15.html#eqn:4-2-8">16</A>);
+in (<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node15.html#eqn:4-2-6">14</A>) the
+weights are <I>w</I><SUB><I>t</I></SUB> = 1/<I>n</I>.
+<P><P>
+Further, the weights could be <EM>convolved</EM> on the random time series,
+to compute <EM>local</EM> averages of this time series, thus smoothing it.
+The weights are simply a filter response where the filter coefficients happen
+to be positive and cluster together.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node15.html#fig:walk">6</A> shows an example: a <B>random walk</B> function
+with itself smoothed locally.<P><CENTER>
+<A NAME="fig:walk">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/walk.gif" width=450 ALT = "walk"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/rnd/Gif/walk.gif">walk</A>
+<BR>
+Figure 6</STRONG> 
+	Random walk and itself smoothed (and shifted downward).
+<P>
+<BR>
+ <A HREF="../Gif/walk_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html203"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html195"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html204"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node16.html">Variance of the sample</A>
+<B> Up:</B> <A NAME="tex2html202"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node11.html">TIME-STATISTICAL RESOLUTION</A>
+<B> Previous:</B> <A NAME="tex2html196"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/rnd/paper_html/node14.html">Probability and independence</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

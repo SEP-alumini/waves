@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Sampled time and Nyquist frequency</TITLE>
+<META NAME="description" CONTENT="Sampled time and Nyquist frequency">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html">Fourier sum</A>
+<B> Up:</B> <A NAME="tex2html148"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">FOURIER SUMS</A>
+<B> Previous:</B> <A NAME="tex2html142"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html">Superposition of sinusoids</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00122000000000000000">
+Sampled time and Nyquist frequency</A>
+</H2>
+In the world of computers,
+time is generally mapped into integers too,
+say <IMG WIDTH="51" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img38.gif"
+ ALT="$t= n \Delta t$">.This is called ``discretizing'' or ``sampling.''
+The highest possible frequency expressible on a
+<B>mesh</B>
+is
+<IMG WIDTH="191" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img39.gif"
+ ALT="$(\cdots ,1,-1,+1,-1,+1,-1, \cdots )$">,which is the same as <IMG WIDTH="24" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img40.gif"
+ ALT="$e^{i\pi n}$">.Setting <IMG WIDTH="82" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img41.gif"
+ ALT="$e^{i \omega_{\rm max} t} = e^{i\pi n}$">,we see that the maximum frequency is
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="111" HEIGHT="32"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img42.gif"
+ ALT="\begin{displaymath}
+\omega_{\rm max} \eq {\pi \over \Delta t}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+Time is commonly given in either seconds or sample units,
+which are the same when <IMG WIDTH="44" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img43.gif"
+ ALT="$\Delta t=1$">.In applications, frequency is usually expressed in cycles per second,
+which is the same as 
+<B>Hertz</B>,
+abbreviated
+<B>Hz</B>.
+In computer work, frequency is usually specified in cycles per sample.
+In theoretical work,
+frequency is usually expressed in <B>radian</B>s
+where
+the relation between radians and cycles is <IMG WIDTH="57" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img44.gif"
+ ALT="$\omega=2\pi f$">.We use radians because, otherwise, equations are filled with <IMG WIDTH="18" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img45.gif"
+ ALT="$2\pi$">'s.
+When time is given in sample units,
+the maximum frequency has a name:
+it is the ``<B>Nyquist frequency</B>,''
+which is <IMG WIDTH="10" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img46.gif"
+ ALT="$\pi$"> radians or 1/2 cycle per sample.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node10.html">Fourier sum</A>
+<B> Up:</B> <A NAME="tex2html148"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">FOURIER SUMS</A>
+<B> Previous:</B> <A NAME="tex2html142"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html">Superposition of sinusoids</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>

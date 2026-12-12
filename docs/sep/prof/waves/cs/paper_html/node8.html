@@ -1,0 +1,192 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Superposition of sinusoids</TITLE>
+<META NAME="description" CONTENT="Superposition of sinusoids">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html131"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html">Sampled time and Nyquist</A>
+<B> Up:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">FOURIER SUMS</A>
+<B> Previous:</B> <A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">FOURIER SUMS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00121000000000000000">
+Superposition of sinusoids</A>
+</H2>
+<P><P>
+Fourier analysis is built from the complex exponential
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="199" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img26.gif"
+ ALT="\begin{displaymath}
+e^{-i \omega t} \eq \cos\omega t - i\,\sin \omega t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+A Fourier component of a time signal is a complex number,
+a sum of real and imaginary parts,
+say
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="162" HEIGHT="13"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img27.gif"
+ ALT="\begin{displaymath}
+B \eq {\rm Re\;}B + i {\rm Im\;}B\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+which is attached to some frequency.
+Let <I>j</I> be an integer
+and <IMG WIDTH="14" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img28.gif"
+ ALT="$\omega_j$"> be a set of frequencies.
+A signal <I>b</I>(<I>t</I>) can be manufactured
+by adding a collection of complex exponential signals,
+each complex exponential being scaled by a complex coefficient <I>B</I><SUB><I>j</I></SUB>,
+namely,
+<A NAME="eqn:inverseFT">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:inverseFT">&#160;</A><IMG WIDTH="171" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img29.gif"
+ ALT="\begin{displaymath}
+b(t) \eq \sum_j B_j \ e^{-i\omega_j t}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+This manufactures a <B>complex-valued signal</B>.
+How do we arrange for <I>b</I>(<I>t</I>) to be real?
+We can throw away the imaginary part, which is like
+adding <I>b</I>(<I>t</I>) to its complex conjugate <IMG WIDTH="22" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img30.gif"
+ ALT="$\overline{b}(t)$">,and then dividing by two:
+<A NAME="eqn:real">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:real">&#160;</A><IMG WIDTH="295" HEIGHT="46"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img31.gif"
+ ALT="\begin{displaymath}
+{\rm Re\;}\,b(t) \eq {1 \over 2}
+\sum_j \ 
+( B_j \ e^{-i\omega_j t} +
+ \bar B_j \ e^{ i\omega_j t}
+ )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+In other words, for each positive <IMG WIDTH="14" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img28.gif"
+ ALT="$\omega_j$"> with amplitude <I>B</I><SUB><I>j</I></SUB>,
+we add a negative <IMG WIDTH="25" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img32.gif"
+ ALT="$-\omega_j$"> with amplitude <IMG WIDTH="14" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img33.gif"
+ ALT="$\bar B_j$">(likewise, for every negative <IMG WIDTH="14" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img28.gif"
+ ALT="$\omega_j$"> ...).
+The <I>B</I><SUB><I>j</I></SUB> are called the
+``frequency function,''
+or the ``Fourier transform.''
+Loosely, the <I>B</I><SUB><I>j</I></SUB> are called the ``<B>spectrum</B>,'' though
+in formal mathematics,
+the word
+``spectrum'' is reserved for the product
+<IMG WIDTH="30" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img34.gif"
+ ALT="$\bar B_j B_j$">.The words ``<B>amplitude spectrum</B>'' universally mean
+<P><IMG WIDTH="46" HEIGHT="29" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img35.gif"
+ ALT="$\sqrt{ \bar B_j B_j}$">.<P><P>
+In practice, the collection of frequencies is almost always evenly spaced.
+Let <I>j</I> be an integer <IMG WIDTH="65" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img36.gif"
+ ALT="$\omega = j \ \Delta \omega$"> so that
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="189" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/img37.gif"
+ ALT="\begin{displaymath}
+b(t) \eq \sum_j \, B_j \, e^{-i(j \, \Delta\omega) t}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+Representing a signal by a sum of sinusoids
+is technically known as
+``inverse Fourier transformation.''
+An example of this is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node8.html#fig:cosines">5</A>.<P><CENTER>
+<A NAME="fig:cosines">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/cosines.gif" width=450 ALT = "cosines"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/waves/sep/prof/waves/cs/Gif/cosines.gif">cosines</A>
+<BR>
+Figure 5</STRONG> 
+	Superposition of two sinusoids.
+<P>
+<BR>
+ <A HREF="../Gif/cosines_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html131"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node9.html">Sampled time and Nyquist</A>
+<B> Up:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">FOURIER SUMS</A>
+<B> Previous:</B> <A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/waves/sep/prof/waves/cs/paper_html/node7.html">FOURIER SUMS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+3/1/2001
+</ADDRESS>
+</BODY>
+</HTML>
